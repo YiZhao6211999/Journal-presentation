@@ -38,7 +38,18 @@ The generated HTML includes:
 
 Follow these steps precisely:
 
-### 0. Identify Input & Create Output Folder
+### 0a. Ask for Presenter Information
+
+Before starting any processing, **ask the user** for presenter information. This ensures the title slide and ending slide display the correct names. Present the question concisely — the user may skip it:
+
+> **Presenter info:** Who is presenting and who is the supervisor? (e.g., "R2 王大明 / VS 李教授") — press Enter to skip.
+
+- If the user provides names → use them on the title slide and ending slide
+- If the user skips (empty reply or says "skip" / "略過") → check memory for saved user profile; if none found, leave presenter info blank or use a generic placeholder ("Presenter / Supervisor")
+- If an existing PPTX draft contains presenter/supervisor names → use those as defaults (still ask to confirm)
+- Only ask **once** at the beginning — do not re-ask during the workflow
+
+### 0b. Identify Input & Create Output Folder
 
 #### Detect input type
 
@@ -514,10 +525,12 @@ The visual style does not need to follow a fixed theme. Any **professional, clea
    - IntersectionObserver on `.fade-in` elements
    - Translate Y + opacity transition
 
-9. **Double-click source text popup:**
-   - **Every** `.card`, `.key-point`, and `.figure-container` content block should include a hidden `<div class="source-text">` element containing the original paper excerpt — this enables Q&A fact-checking on every slide without switching to the PDF
-   - **Double-clicking** the block opens a centered modal popup showing the source text
-   - The JS parent selector must include all block types: `.closest('.card, .key-point, .figure-container, .slide-inner')`
+9. **Double-click source text popup (MANDATORY — 100% coverage):**
+   - **CRITICAL REQUIREMENT: EVERY single content block** — every `.card`, `.key-point`, `.highlight-box`, and `.figure-container` — **MUST** include a hidden `<div class="source-text">` element containing the corresponding original paper excerpt. This is a **non-negotiable** requirement. No content block should be left without a source text popup. The user relies on this for Q&A fact-checking during the live presentation — every point must be traceable to the paper.
+   - **Coverage rule:** When generating the HTML, go through each slide systematically and ensure every card/key-point/highlight-box has a `<div class="source-text">` with a relevant excerpt. Only purely structural elements (outline items, recommendation summary table headers, ending slide decorative elements) are exempt.
+   - **Prefer direct quotes** from the PDF whenever possible. Use paraphrased summaries only when the content synthesizes multiple sections or when no single passage covers the point.
+   - **Double-clicking** any block opens a centered modal popup showing the source text
+   - The JS parent selector must include all block types: `.closest('.card, .key-point, .highlight-box, .figure-container, .slide-inner')`
    - **Two source types** distinguished by `data-type` attribute:
      - **Direct quotes** (from the PDF): `<div class="source-text"><blockquote>"Exact quote..."</blockquote></div>` — modal shows "Original Text"
      - **Paraphrased** (when PDF is not available or content is summarized): `<div class="source-text" data-type="paraphrase"><blockquote>Paraphrased content...</blockquote></div>` — modal shows "Source Text (Paraphrased)"
@@ -539,6 +552,13 @@ The visual style does not need to follow a fixed theme. Any **professional, clea
        <strong>Key point text...</strong>
        <div class="source-text" data-type="paraphrase">
          <blockquote>Paraphrased summary of the relevant paper section.</blockquote>
+       </div>
+     </div>
+     <!-- Highlight box with source text -->
+     <div class="highlight-box">
+       <strong>Note:</strong> Important note text...
+       <div class="source-text">
+         <blockquote>"Relevant quote from the paper..."</blockquote>
        </div>
      </div>
      <!-- Figure with source text -->
@@ -755,7 +775,7 @@ with open(portable_path, 'w', encoding='utf-8') as f:
 
 ### 5. Deliver
 
-1. All output files are saved inside the dedicated output folder (created in Step 0):
+1. All output files are saved inside the dedicated output folder (created in Step 0b):
    ```
    {ShortTitle}_presentation/
    ├── presentation_images/          ← extracted figures (intermediate)

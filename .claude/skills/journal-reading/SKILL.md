@@ -24,7 +24,17 @@ The slide structure should **follow the paper's own organization** — not a fix
 
 ## Workflow
 
-### 0. Identify Input & Create Output Folder
+### 0a. Ask for Presenter Information
+
+Before starting any processing, **ask the user** for presenter information. This ensures the title slide and ending slide display the correct names. Present the question concisely — the user may skip it:
+
+> **Presenter info:** Who is presenting and who is the supervisor? (e.g., "R2 王大明 / VS 李教授") — press Enter to skip.
+
+- If the user provides names → use them on the title slide and ending slide
+- If the user skips (empty reply or says "skip" / "略過") → check memory for saved user profile; if none found, leave presenter info blank or use a generic placeholder ("Presenter / Supervisor")
+- Only ask **once** at the beginning — do not re-ask during the workflow
+
+### 0b. Identify Input & Create Output Folder
 
 #### Detect input type
 

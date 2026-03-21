@@ -1076,7 +1076,7 @@ const sourceContent = document.getElementById('sourceModalContent');
 
 // Mark cards that contain source text & attach double-click
 document.querySelectorAll('.source-text').forEach(st => {
-  const parent = st.closest('.card, .key-point, .figure-container, .slide-inner');
+  const parent = st.closest('.card, .key-point, .highlight-box, .figure-container, .slide-inner');
   if (parent) {
     parent.classList.add('has-source');
     parent.addEventListener('dblclick', (e) => {
