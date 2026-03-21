@@ -10,5 +10,11 @@
 # Agent artifacts
 .agent/
 
-# Claude session transcripts
+# Claude session transcripts & local settings
 .claude/projects/
+.claude/settings.local.json
+
+# API keys & credentials
+*.env
+*api_key*
+*credentials*
