@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Journal Reading: {{SHORT_TITLE}}</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --primary: #1a5276;
+    --primary-light: #2980b9;
+    --accent: #e74c3c;
+    --bg: #f8f9fa;
+    --card-bg: #ffffff;
+    --text: #2c3e50;
+    --text-light: #7f8c8d;
+    --border: #dee2e6;
+    --highlight: #fff3cd;
+    --success: #27ae60;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+  }
+
+  body {
+    font-family: 'Inter', 'Noto Sans TC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── Navigation ── */
+  .nav {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .nav a {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: rgba(26,82,118,0.25);
+    display: block;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+  }
+  .nav a:hover, .nav a.active {
+    background: var(--primary);
+    transform: scale(1.4);
+    border-color: white;
+    box-shadow: 0 0 6px rgba(26,82,118,0.4);
+  }
+  .nav-tooltip {
+    position: absolute;
+    right: 22px;
+    background: var(--primary);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .nav a:hover .nav-tooltip { opacity: 1; }
+
+  /* ── Slide ── */
+  .slide {
+    min-height: 100vh;
+    scroll-snap-align: start;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 60px;
+    position: relative;
+  }
+  .slide-inner {
+    max-width: 1100px;
+    width: 100%;
+  }
+
+  /* ── Title Slide ── */
+  .title-slide {
+    background: linear-gradient(135deg, #1a5276 0%, #2980b9 50%, #3498db 100%);
+    color: white;
+    text-align: center;
+  }
+  .title-slide h1 {
+    font-size: 2.6em;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 16px;
+  }
+  .title-slide .subtitle {
+    font-size: 1.15em;
+    opacity: 0.9;
+    font-weight: 300;
+    margin-bottom: 30px;
+  }
+  .title-slide .meta {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    font-size: 0.95em;
+    opacity: 0.85;
+  }
+  .title-slide .journal-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 6px 18px;
+    margin-bottom: 20px;
+    font-size: 0.85em;
+    letter-spacing: 0.5px;
+  }
+  .presenter-info {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    font-size: 0.9em;
+    opacity: 0.8;
+  }
+
+  /* ── Section headers ── */
+  .section-num {
+    font-size: 0.8em;
+    color: var(--primary-light);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .slide-inner h2 {
+    font-size: 2em;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid var(--primary-light);
+    display: inline-block;
+  }
+
+  /* ── Content cards ── */
+  .card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border-left: 4px solid var(--primary-light);
+  }
+  .card h3 {
+    font-size: 1.05em;
+    color: var(--primary);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .card ul { padding-left: 20px; }
+  .card li {
+    margin-bottom: 6px;
+    line-height: 1.6;
+    font-size: 0.95em;
+  }
+  .card p { line-height: 1.7; font-size: 0.95em; }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .card-grid .card { margin-bottom: 0; }
+
+  .highlight-card {
+    border-left-color: var(--accent);
+    background: linear-gradient(135deg, #fff5f5, #ffffff);
+  }
+  .success-card {
+    border-left-color: var(--success);
+    background: linear-gradient(135deg, #f0faf4, #ffffff);
+  }
+
+  /* ── Figure display ── */
+  .figure-container {
+    text-align: center;
+    margin: 16px 0;
+  }
+  .figure-container img {
+    max-width: 100%;
+    max-height: 420px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    border: 1px solid var(--border);
+  }
+  .figure-caption {
+    font-size: 0.82em;
+    color: var(--text-light);
+    margin-top: 8px;
+    font-style: italic;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  /* ── Table styling ── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9em;
+    margin: 12px 0;
+  }
+  .data-table th {
+    background: var(--primary);
+    color: white;
+    padding: 10px 14px;
+    text-align: center;
+    font-weight: 500;
+  }
+  .data-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+  .data-table tr:nth-child(even) { background: #f4f6f9; }
+  .data-table .sig { color: var(--accent); font-weight: 600; }
+
+  /* ── Tags ── */
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.78em;
+    font-weight: 500;
+    margin: 2px 4px;
+  }
+  .tag-blue { background: #e8f4fd; color: #1a5276; }
+  .tag-red { background: #fde8e8; color: #c0392b; }
+  .tag-green { background: #e8fdf0; color: #1e8449; }
+
+  /* ── Key point box ── */
+  .key-point {
+    background: linear-gradient(135deg, #1a5276, #2980b9);
+    color: white;
+    border-radius: 12px;
+    padding: 20px 28px;
+    margin: 16px 0;
+    font-size: 1.05em;
+    line-height: 1.6;
+  }
+  .key-point strong { color: #f1c40f; }
+
+  /* ── Slide counter ── */
+  .slide-counter {
+    position: absolute;
+    bottom: 20px;
+    right: 40px;
+    font-size: 0.8em;
+    color: var(--text-light);
+    opacity: 0.6;
+  }
+  .title-slide .slide-counter { color: rgba(255,255,255,0.5); }
+
+  /* ── Progress bar ── */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: var(--primary-light);
+    z-index: 1001;
+    transition: width 0.3s;
+  }
+
+  /* ── Keyboard hint ── */
+  .kbd-hint {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.6);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none;
+    z-index: 999;
+  }
+  .kbd-hint.show { opacity: 1; }
+
+  /* ── Conclusion slide ── */
+  .conclusion-slide {
+    background: linear-gradient(135deg, #1e8449 0%, #27ae60 100%);
+    color: white;
+  }
+  .conclusion-slide h2 {
+    color: white;
+    border-bottom-color: rgba(255,255,255,0.3);
+  }
+  .conclusion-slide .section-num { color: rgba(255,255,255,0.7); }
+  .conclusion-slide .card {
+    background: rgba(255,255,255,0.12);
+    border-left-color: rgba(255,255,255,0.4);
+    color: white;
+  }
+  .conclusion-slide .card h3 { color: #f1c40f; }
+
+  /* ── Edit toolbar ── */
+  .edit-toolbar {
+    position: fixed;
+    right: 60px;
+    bottom: 20px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .edit-toolbar button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 22px;
+    font-size: 0.9em;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    transition: all 0.3s;
+    font-family: inherit;
+  }
+  .edit-toolbar button:hover {
+    background: var(--primary-light);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  }
+  .edit-toolbar button.active {
+    background: var(--accent);
+  }
+  .edit-status {
+    background: var(--accent);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-weight: 600;
+    animation: pulse-status 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse-status {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  /* ── Edit mode visual cues ── */
+  body.edit-mode [contenteditable="true"] {
+    outline: 2px dashed rgba(41,128,185,0.4);
+    outline-offset: 2px;
+    border-radius: 4px;
+    transition: outline 0.2s, background 0.2s;
+  }
+  body.edit-mode [contenteditable="true"]:focus {
+    outline: 2px solid var(--primary-light);
+    background: rgba(41,128,185,0.06);
+  }
+  body.edit-mode .figure-container {
+    position: relative;
+    cursor: pointer;
+  }
+  body.edit-mode .figure-container::after {
+    content: "Click to replace image";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.65);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.85em;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  body.edit-mode .figure-container:hover::after {
+    opacity: 1;
+  }
+  body.edit-mode .data-table td {
+    cursor: text;
+  }
+
+  /* ── Download PDF button ── */
+  .download-btn {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    z-index: 1000;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 22px;
+    font-size: 0.9em;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    transition: all 0.3s;
+    font-family: inherit;
+  }
+  .download-btn:hover {
+    background: var(--primary-light);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  }
+  .download-btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+  /* ── Print / PDF styles ── */
+  @media print {
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      color-adjust: exact !important;
+    }
+
+    body { background: white; }
+
+    .download-btn, .nav, .progress-bar, .kbd-hint, .edit-toolbar {
+      display: none !important;
+    }
+
+    html {
+      scroll-snap-type: none;
+      font-size: 12px;
+    }
+
+    .slide {
+      width: 297mm;
+      height: 210mm;
+      min-height: 210mm;
+      max-height: 210mm;
+      scroll-snap-align: none;
+      page-break-after: always;
+      page-break-inside: avoid;
+      break-after: page;
+      break-inside: avoid;
+      padding: 18px 36px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .slide:last-child { page-break-after: auto; }
+
+    .slide-inner {
+      max-width: 100%;
+      width: 100%;
+      transform-origin: top center;
+    }
+    .slide-inner h2 { font-size: 1.5em; margin-bottom: 10px; padding-bottom: 6px; }
+    .section-num { font-size: 0.7em; margin-bottom: 4px; }
+
+    .fade-in { opacity: 1 !important; transform: none !important; }
+
+    .card {
+      box-shadow: none;
+      border: 1px solid #ddd;
+      break-inside: avoid;
+      padding: 12px 16px;
+      margin-bottom: 8px;
+      border-radius: 6px;
+    }
+    .card h3 { font-size: 0.9em; margin-bottom: 4px; }
+    .card li { margin-bottom: 2px; line-height: 1.4; font-size: 0.85em; }
+    .card p { line-height: 1.4; font-size: 0.85em; }
+    .card ul { padding-left: 16px; }
+    .card-grid { gap: 8px; }
+    .two-col { gap: 12px; }
+
+    .figure-container img { max-height: 220px; box-shadow: none; border-radius: 4px; }
+    .figure-caption { font-size: 0.7em; margin-top: 4px; }
+
+    .key-point { padding: 10px 16px; margin: 8px 0; font-size: 0.85em; line-height: 1.4; border-radius: 6px; }
+
+    .data-table { font-size: 0.8em; margin: 6px 0; }
+    .data-table th { padding: 6px 8px; }
+    .data-table td { padding: 5px 8px; }
+
+    .tag { border: 1px solid currentColor; font-size: 0.7em; padding: 1px 6px; }
+    .slide-counter { position: absolute; bottom: 8px; right: 20px; font-size: 0.7em; }
+
+    .title-slide { align-items: center; }
+    .title-slide h1 { font-size: 2em; margin-bottom: 10px; }
+    .title-slide .subtitle { font-size: 0.95em; margin-bottom: 16px; }
+    .title-slide .journal-badge { font-size: 0.75em; padding: 4px 14px; margin-bottom: 12px; }
+    .title-slide .meta { font-size: 0.85em; gap: 24px; }
+    .presenter-info { margin-top: 24px; padding-top: 16px; font-size: 0.8em; }
+
+    .conclusion-slide .card { border: 1px solid rgba(255,255,255,0.3); }
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    .card-grid, .two-col { grid-template-columns: 1fr; }
+    .slide { padding: 30px 24px; }
+    .title-slide h1 { font-size: 1.8em; }
+    .nav { display: none; }
+  }
+
+  /* ── Animations ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── Source text: hidden in normal view, data lives in DOM ── */
+  .source-text { display: none; }
+
+  /* ── Source-text modal ── */
+  .source-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+  .source-modal-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .source-modal {
+    background: white;
+    border-radius: 14px;
+    max-width: 720px;
+    width: 90%;
+    max-height: 75vh;
+    overflow-y: auto;
+    padding: 28px 32px;
+    box-shadow: 0 12px 48px rgba(0,0,0,0.25);
+    transform: translateY(20px) scale(0.97);
+    transition: transform 0.25s;
+    position: relative;
+  }
+  .source-modal-overlay.open .source-modal {
+    transform: translateY(0) scale(1);
+  }
+  .source-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 1.4em;
+    cursor: pointer;
+    color: var(--text-light);
+    line-height: 1;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: background 0.2s;
+  }
+  .source-modal-close:hover { background: #f0f0f0; }
+  .source-modal-label {
+    font-size: 0.75em;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--primary-light);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .source-modal blockquote {
+    margin: 0;
+    padding: 16px 20px;
+    background: #f8f9fa;
+    border-left: 4px solid var(--primary-light);
+    font-size: 0.9em;
+    color: var(--text);
+    line-height: 1.7;
+    font-style: italic;
+    border-radius: 6px;
+    white-space: pre-wrap;
+  }
+
+  /* Double-click hint on cards with source text */
+  .has-source { cursor: default; }
+  .has-source::after {
+    content: "double-click to view original text";
+    display: block;
+    margin-top: 8px;
+    font-size: 0.72em;
+    color: var(--text-light);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .has-source:hover::after { opacity: 0.5; }
+  .figure-container.has-source { position: relative; }
+  .figure-container.has-source::after { position: absolute; bottom: 4px; left: 0; right: 0; text-align: center; }
+
+  @media print { .source-modal-overlay, .has-source::after { display: none !important; } }
+  body.presenter-mode .source-modal-overlay,
+  body.presenter-mode .has-source::after { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- Source-text modal -->
+<div class="source-modal-overlay" id="sourceModal">
+  <div class="source-modal">
+    <button class="source-modal-close" onclick="closeSourceModal()">&times;</button>
+    <div class="source-modal-label" id="sourceModalLabel">Original Text</div>
+    <blockquote id="sourceModalContent"></blockquote>
+  </div>
+</div>
+
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav" id="navDots"></nav>
+<div class="kbd-hint" id="kbdHint">Use Arrow Keys or Space to navigate slides</div>
+
+<!-- Download PDF button -->
+<button class="download-btn" onclick="downloadPDF()" title="Download PDF">
+  <svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm7-18v12.17l3.59-3.58L17 12l-5 5-5-5 1.41-1.41L12 14.17V2z"/></svg>
+  Download PDF
+</button>
+
+<!-- Edit toolbar -->
+<div class="edit-toolbar" id="editToolbar">
+  <button id="editToggleBtn" onclick="toggleEditMode()">&#9998; Edit</button>
+  <button id="saveBtn" onclick="savePresentation()" style="display:none;">&#128190; Save HTML</button>
+  <span class="edit-status" id="editStatus" style="display:none;">Editing</span>
+</div>
+<input type="file" id="imageUploadInput" accept="image/*" style="display:none;">
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SLIDE 1: Title                                           -->
+<!-- Replace {{PLACEHOLDERS}} with actual paper content        -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section class="slide title-slide" id="slide-1" data-title="Title">
+  <div class="slide-inner">
+    <div class="journal-badge">{{JOURNAL_NAME}} {{VOLUME}}: {{PAGE}}, {{YEAR}}</div>
+    <h1>{{PAPER_TITLE}}</h1>
+    <p class="subtitle">{{AUTHORS}} &mdash; {{INSTITUTION}}</p>
+    <div class="meta">
+      <span>{{STUDY_TYPE}}</span>
+      <span>n = {{SAMPLE_SIZE}}</span>
+      <span>Level of Evidence: {{LOE}}</span>
+    </div>
+    <div class="presenter-info">
+      Journal Reading &bull; Plastic Surgery Morning Conference<br>
+      {{PRESENTATION_DATE}}
+    </div>
+  </div>
+  <div class="slide-counter">1 / 10</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SLIDE 2: Background                                       -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section class="slide" id="slide-2" data-title="Background">
+  <div class="slide-inner">
+    <div class="section-num">01</div>
+    <h2>Background</h2>
+    <div class="card-grid">
+      <div class="card fade-in">
+        <h3>Clinical Problem</h3>
+        <ul>
+          <li>{{PROBLEM_POINT_1}}</li>
+          <li>{{PROBLEM_POINT_2}}</li>
+          <li>{{PROBLEM_POINT_3}}</li>
+        </ul>
+      </div>
+      <div class="card fade-in">
+        <h3>{{INTERVENTION_NAME}}</h3>
+        <ul>
+          <li>{{MECHANISM_POINT_1}}</li>
+          <li>{{MECHANISM_POINT_2}}</li>
+          <li>{{MECHANISM_POINT_3}}</li>
+        </ul>
+      </div>
+      <div class="card highlight-card fade-in" style="grid-column: 1 / -1;">
+        <h3>Research Gap</h3>
+        <p>{{RESEARCH_GAP_DESCRIPTION}}</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-counter">2 / 10</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SLIDE 3: Study Design                                     -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section class="slide" id="slide-3" data-title="Study Design">
+  <div class="slide-inner">
+    <div class="section-num">02</div>
+    <h2>Study Design &amp; Methods</h2>
+    <div class="card-grid">
+      <div class="card fade-in">
+        <h3>Study Design</h3>
+        <ul>
+          <li><span class="tag tag-blue">{{TAG_1}}</span> <span class="tag tag-blue">{{TAG_2}}</span></li>
+          <li>{{INSTITUTION_DETAIL}}</li>
+          <li>{{STUDY_PERIOD}}</li>
+        </ul>
+      </div>
+      <div class="card fade-in">
+        <h3>Participants</h3>
+        <ul>
+          <li>{{PARTICIPANT_DETAIL_1}}</li>
+          <li>{{PARTICIPANT_DETAIL_2}}</li>
+        </ul>
+      </div>
+      <div class="card fade-in">
+        <h3>Intervention Group</h3>
+        <ul>
+          <li>{{INTERVENTION_DETAIL_1}}</li>
+          <li>{{INTERVENTION_DETAIL_2}}</li>
+        </ul>
+      </div>
+      <div class="card fade-in">
+        <h3>Control Group</h3>
+        <ul>
+          <li>{{CONTROL_DETAIL_1}}</li>
+          <li>{{CONTROL_DETAIL_2}}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card fade-in" style="margin-top: 16px;">
+      <h3>Outcome Assessment</h3>
+      <ul>
+        <li>{{OUTCOME_MEASURE_1}}</li>
+        <li>{{OUTCOME_MEASURE_2}}</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-counter">3 / 10</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SLIDE 4: Demographics                                     -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section class="slide" id="slide-4" data-title="Demographics">
+  <div class="slide-inner">
+    <div class="section-num">03</div>
+    <h2>Demographics</h2>
+    <div class="two-col">
+      <div>
+        <div class="card fade-in">
+          <h3>Table 1. Baseline Characteristics</h3>
+          <table class="data-table">
+            <thead>
+              <tr><th>Variable</th><th>Group A</th><th>Group B</th><th><em>P</em></th></tr>
+            </thead>
+            <tbody>
+              <!-- {{TABLE_1_ROWS}} -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="card fade-in">
+          <h3>Exclusion Criteria</h3>
+          <ul>
+            <!-- {{EXCLUSION_CRITERIA}} -->
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-counter">4 / 10</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SLIDE 5: Primary Result A                                 -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section class="slide" id="slide-5" data-title="Result A">
+  <div class="slide-inner">
+    <div class="section-num">04</div>
+    <h2>Results — {{OUTCOME_A_NAME}}</h2>
+    <div class="card fade-in">
+      <h3>{{TABLE_A_TITLE}}</h3>
+      <table class="data-table">
+        <thead>
+          <tr><th>Group</th><th>Day 1</th><th>Day 3</th><th>Day 7</th><th><em>P</em></th></tr>
+        </thead>
+        <tbody>
+          <!-- {{TABLE_A_ROWS}} -->
+        </tbody>
+      </table>
+    </div>
+    <div class="two-col" style="margin-top: 16px;">
+      <div class="figure-container fade-in">
+        <img src="presentation_images/{{FIG_A1}}" alt="Figure">
+        <div class="figure-caption">{{FIG_A1_CAPTION}}</div>
+      </div>
+      <div class="figure-container fade-in">
+        <img src="presentation_images/{{FIG_A2}}" alt="Figure">
+        <div class="figure-caption">{{FIG_A2_CAPTION}}</div>
+      </div>
+    </div>
+    <div class="key-point fade-in">
+      {{KEY_FINDING_A}}
+    </div>
+  </div>
+  <div class="slide-counter">5 / 10</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SLIDE 6: Primary Result B                                 -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section class="slide" id="slide-6" data-title="Result B">
+  <div class="slide-inner">
+    <div class="section-num">05</div>
+    <h2>Results — {{OUTCOME_B_NAME}}</h2>
+    <div class="card fade-in">
+      <h3>{{TABLE_B_TITLE}}</h3>
+      <table class="data-table">
+        <thead>
+          <tr><th>Group</th><th>Day 1</th><th>Day 3</th><th>Day 7</th><th><em>P</em></th></tr>
+        </thead>
+        <tbody>
+          <!-- {{TABLE_B_ROWS}} -->
+        </tbody>
+      </table>
+    </div>
+    <div class="two-col" style="margin-top: 16px;">
+      <div class="figure-container fade-in">
+        <img src="presentation_images/{{FIG_B1}}" alt="Figure">
+        <div class="figure-caption">{{FIG_B1_CAPTION}}</div>
+      </div>
+      <div class="figure-container fade-in">
+        <img src="presentation_images/{{FIG_B2}}" alt="Figure">
+        <div class="figure-caption">{{FIG_B2_CAPTION}}</div>
+      </div>
+    </div>
+    <div class="key-point fade-in">
+      {{KEY_FINDING_B}}
+    </div>
+  </div>
+  <div class="slide-counter">6 / 10</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SLIDE 7: Results Summary                                  -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section class="slide" id="slide-7" data-title="Summary">
+  <div class="slide-inner">
+    <div class="section-num">06</div>
+    <h2>Results Summary</h2>
+    <div class="card-grid">
+      <div class="card success-card fade-in">
+        <h3>{{OUTCOME_A_NAME}}</h3>
+        <!-- Side-by-side summary table -->
+      </div>
+      <div class="card highlight-card fade-in">
+        <h3>{{OUTCOME_B_NAME}}</h3>
+        <!-- Side-by-side summary table -->
+      </div>
+    </div>
+    <div class="key-point fade-in" style="margin-top: 16px;">
+      {{MECHANISM_EXPLANATION}}
+    </div>
+  </div>
+  <div class="slide-counter">7 / 10</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SLIDE 8: Discussion                                       -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section class="slide" id="slide-8" data-title="Discussion">
+  <div class="slide-inner">
+    <div class="section-num">07</div>
+    <h2>Discussion</h2>
+    <div class="card-grid">
+      <div class="card fade-in">
+        <h3>{{DISCUSSION_TOPIC_1}}</h3>
+        <ul><!-- {{DISCUSSION_POINTS_1}} --></ul>
+      </div>
+      <div class="card fade-in">
+        <h3>{{DISCUSSION_TOPIC_2}}</h3>
+        <ul><!-- {{DISCUSSION_POINTS_2}} --></ul>
+      </div>
+      <div class="card fade-in">
+        <h3>Mechanism</h3>
+        <ul><!-- {{MECHANISM_POINTS}} --></ul>
+      </div>
+      <div class="card fade-in">
+        <h3>Limitations</h3>
+        <ul><!-- {{LIMITATION_POINTS}} --></ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-counter">8 / 10</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SLIDE 9: Conclusions                                      -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section class="slide conclusion-slide" id="slide-9" data-title="Conclusions">
+  <div class="slide-inner">
+    <div class="section-num">08</div>
+    <h2>Conclusions</h2>
+    <div class="card-grid">
+      <div class="card fade-in">
+        <h3>Key Findings</h3>
+        <ul><!-- {{KEY_FINDINGS}} --></ul>
+      </div>
+      <div class="card fade-in">
+        <h3>Clinical Implications</h3>
+        <ul><!-- {{CLINICAL_IMPLICATIONS}} --></ul>
+      </div>
+    </div>
+    <div class="card fade-in" style="margin-top: 16px;">
+      <h3>Future Directions</h3>
+      <ul><!-- {{FUTURE_DIRECTIONS}} --></ul>
+    </div>
+  </div>
+  <div class="slide-counter">9 / 10</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SLIDE 10: Take-Home                                       -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section class="slide" id="slide-10" data-title="Take-Home" style="background: linear-gradient(135deg, #1a5276 0%, #154360 100%); color: white;">
+  <div class="slide-inner" style="text-align: center;">
+    <div class="section-num" style="color: rgba(255,255,255,0.6);">TAKE-HOME MESSAGE</div>
+    <h2 style="color: white; border-bottom-color: rgba(255,255,255,0.3); display: block; font-size: 1.6em; margin-bottom: 30px;">Clinical Pearl</h2>
+    <div style="max-width: 800px; margin: 0 auto;">
+      <div style="background: rgba(255,255,255,0.1); border-radius: 16px; padding: 36px; margin-bottom: 28px; border: 1px solid rgba(255,255,255,0.15);">
+        <p style="font-size: 1.3em; line-height: 1.7; font-weight: 300;">
+          {{CLINICAL_PEARL_TEXT}}
+        </p>
+      </div>
+      <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 30px;">
+        <div style="background: rgba(39,174,96,0.2); border: 1px solid rgba(39,174,96,0.4); border-radius: 12px; padding: 16px 24px; min-width: 180px;">
+          <div style="font-size: 2em; font-weight: 700; color: #2ecc71;">{{PEARL_1_TITLE}}</div>
+          <div style="font-size: 0.85em; opacity: 0.8;">{{PEARL_1_DESC}}</div>
+        </div>
+        <div style="background: rgba(39,174,96,0.2); border: 1px solid rgba(39,174,96,0.4); border-radius: 12px; padding: 16px 24px; min-width: 180px;">
+          <div style="font-size: 2em; font-weight: 700; color: #2ecc71;">{{PEARL_2_TITLE}}</div>
+          <div style="font-size: 0.85em; opacity: 0.8;">{{PEARL_2_DESC}}</div>
+        </div>
+        <div style="background: rgba(39,174,96,0.2); border: 1px solid rgba(39,174,96,0.4); border-radius: 12px; padding: 16px 24px; min-width: 180px;">
+          <div style="font-size: 2em; font-weight: 700; color: #2ecc71;">{{PEARL_3_TITLE}}</div>
+          <div style="font-size: 0.85em; opacity: 0.8;">{{PEARL_3_DESC}}</div>
+        </div>
+      </div>
+      <p style="font-size: 0.9em; opacity: 0.5; margin-top: 30px;">Thank you! — Questions?</p>
+    </div>
+  </div>
+  <div class="slide-counter">10 / 10</div>
+</section>
+
+<script>
+// ── Download PDF with auto-scaling ──
+function downloadPDF() {
+  document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
+  const pageH = 210 * 3.7795;
+  const available = pageH - 36;
+  document.querySelectorAll('.slide').forEach(slide => {
+    const inner = slide.querySelector('.slide-inner');
+    if (!inner) return;
+    inner.style.transform = 'none';
+    const natural = inner.scrollHeight;
+    if (natural > available) {
+      const scale = (available / natural).toFixed(3);
+      inner.style.transform = 'scale(' + scale + ')';
+      inner.style.transformOrigin = 'top center';
+      inner.style.width = (100 / scale) + '%';
+      inner.style.marginLeft = '-' + ((100 / scale - 100) / 2) + '%';
+    }
+  });
+  window.scrollTo(0, 0);
+  setTimeout(() => {
+    window.print();
+    setTimeout(() => {
+      document.querySelectorAll('.slide-inner').forEach(inner => {
+        inner.style.transform = '';
+        inner.style.width = '';
+        inner.style.marginLeft = '';
+      });
+    }, 500);
+  }, 400);
+}
+
+// ── Build navigation dots ──
+const slides = document.querySelectorAll('.slide');
+const nav = document.getElementById('navDots');
+slides.forEach((s, i) => {
+  const a = document.createElement('a');
+  a.href = '#slide-' + (i + 1);
+  const title = s.getAttribute('data-title') || ('Slide ' + (i + 1));
+  a.innerHTML = '<span class="nav-tooltip">' + title + '</span>';
+  nav.appendChild(a);
+});
+
+// ── Active dot + progress bar ──
+const progressBar = document.getElementById('progressBar');
+const navLinks = nav.querySelectorAll('a');
+function updateNav() {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+  let current = 0;
+  slides.forEach((s, i) => {
+    if (s.getBoundingClientRect().top <= window.innerHeight * 0.5) current = i;
+  });
+  navLinks.forEach((a, i) => a.classList.toggle('active', i === current));
+}
+window.addEventListener('scroll', updateNav);
+updateNav();
+
+// ── Keyboard navigation (disabled when editing text) ──
+document.addEventListener('keydown', (e) => {
+  // Don't intercept keys when user is editing text
+  const active = document.activeElement;
+  if (active && active.getAttribute('contenteditable') === 'true') return;
+
+  const isNext = e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown';
+  const isPrev = e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp';
+  if (!isNext && !isPrev) return;
+  e.preventDefault();
+  const current = Array.from(slides).findIndex(s => s.getBoundingClientRect().top >= -10);
+  const idx = current < 0 ? slides.length - 1 : current;
+  if (isNext && idx < slides.length - 1) {
+    slides[idx + 1].scrollIntoView({ behavior: 'smooth' });
+  } else if (isPrev && idx > 0) {
+    slides[idx - 1].scrollIntoView({ behavior: 'smooth' });
+  }
+});
+
+// ── Fade-in animation ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ── Show keyboard hint briefly ──
+const hint = document.getElementById('kbdHint');
+setTimeout(() => hint.classList.add('show'), 1000);
+setTimeout(() => hint.classList.remove('show'), 5000);
+
+// ── Source-text modal (double-click to view original text) ──
+const sourceOverlay = document.getElementById('sourceModal');
+const sourceContent = document.getElementById('sourceModalContent');
+
+// Mark cards that contain source text & attach double-click
+document.querySelectorAll('.source-text').forEach(st => {
+  const parent = st.closest('.card, .key-point, .figure-container, .slide-inner');
+  if (parent) {
+    parent.classList.add('has-source');
+    parent.addEventListener('dblclick', (e) => {
+      if (editMode) return;
+      window.getSelection().removeAllRanges();
+      const bq = st.querySelector('blockquote');
+      sourceContent.innerHTML = bq ? bq.innerHTML : st.innerHTML;
+      const label = document.getElementById('sourceModalLabel');
+      label.textContent = st.dataset.type === 'paraphrase' ? 'Source Text (Paraphrased)' : 'Original Text';
+      sourceOverlay.classList.add('open');
+    });
+  }
+});
+
+function closeSourceModal() {
+  sourceOverlay.classList.remove('open');
+}
+sourceOverlay.addEventListener('click', (e) => {
+  if (e.target === sourceOverlay) closeSourceModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && sourceOverlay.classList.contains('open')) {
+    closeSourceModal();
+    e.stopPropagation();
+  }
+}, true);
+
+// ── Inline Editing ──
+const EDITABLE_SELECTORS = 'h1, h2, h3, .card li, .card p, .key-point, .figure-caption, .section-num, .subtitle, .journal-badge, .presenter-info, .meta span, .data-table td, .data-table th, .slide-counter';
+let editMode = false;
+let activeImageContainer = null;
+
+async function toggleEditMode() {
+  if (editMode) {
+    // Exiting edit mode — save first, then disable
+    await savePresentation();
+    editMode = false;
+    disableEditing();
+    const btn = document.getElementById('editToggleBtn');
+    const saveBtn = document.getElementById('saveBtn');
+    const status = document.getElementById('editStatus');
+    btn.textContent = '✎ Edit';
+    btn.classList.remove('active');
+    saveBtn.style.display = 'none';
+    status.style.display = 'none';
+    document.documentElement.style.scrollSnapType = '';
+    document.body.classList.remove('edit-mode');
+  } else {
+    editMode = true;
+    enableEditing();
+    const btn = document.getElementById('editToggleBtn');
+    const saveBtn = document.getElementById('saveBtn');
+    const status = document.getElementById('editStatus');
+    btn.textContent = '✕ Stop Editing';
+    btn.classList.add('active');
+    saveBtn.style.display = '';
+    status.style.display = '';
+    // Disable scroll-snap for easier scrolling while editing
+    document.documentElement.style.scrollSnapType = 'none';
+    document.body.classList.add('edit-mode');
+  }
+}
+
+function enableEditing() {
+  document.querySelectorAll(EDITABLE_SELECTORS).forEach(el => {
+    el.setAttribute('contenteditable', 'true');
+  });
+  // Attach image replacement listeners
+  document.querySelectorAll('.figure-container').forEach(fc => {
+    fc.addEventListener('click', handleImageClick);
+    fc.addEventListener('dragover', handleDragOver);
+    fc.addEventListener('drop', handleDrop);
+  });
+}
+
+function disableEditing() {
+  document.querySelectorAll('[contenteditable="true"]').forEach(el => {
+    el.removeAttribute('contenteditable');
+  });
+  document.querySelectorAll('.figure-container').forEach(fc => {
+    fc.removeEventListener('click', handleImageClick);
+    fc.removeEventListener('dragover', handleDragOver);
+    fc.removeEventListener('drop', handleDrop);
+  });
+}
+
+// ── Image replacement ──
+function handleImageClick(e) {
+  const img = this.querySelector('img');
+  if (!img) return;
+  // Don't trigger if user clicked on the caption to edit it
+  if (e.target.getAttribute('contenteditable') === 'true') return;
+  activeImageContainer = this;
+  document.getElementById('imageUploadInput').click();
+}
+
+function handleDragOver(e) {
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'copy';
+}
+
+function handleDrop(e) {
+  e.preventDefault();
+  const file = e.dataTransfer.files[0];
+  if (file && file.type.startsWith('image/')) {
+    replaceImage(this, file);
+  }
+}
+
+document.getElementById('imageUploadInput').addEventListener('change', function() {
+  if (this.files[0] && activeImageContainer) {
+    replaceImage(activeImageContainer, this.files[0]);
+    this.value = '';
+  }
+});
+
+function replaceImage(container, file) {
+  const img = container.querySelector('img');
+  if (!img) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+// ── Save edited HTML ──
+// Store file handle for save-in-place (File System Access API)
+let _fileHandle = null;
+
+function buildCleanHTML() {
+  const clone = document.documentElement.cloneNode(true);
+  // Remove edit-related elements and attributes
+  const toolbar = clone.querySelector('#editToolbar');
+  if (toolbar) toolbar.remove();
+  const fileInput = clone.querySelector('#imageUploadInput');
+  if (fileInput) fileInput.remove();
+  const sourceModal = clone.querySelector('#sourceModal');
+  if (sourceModal) sourceModal.classList.remove('open');
+  // Remove has-source class (JS will re-add on load)
+  clone.querySelectorAll('.has-source').forEach(el => el.classList.remove('has-source'));
+  // Clear dynamically-generated nav dots (script will recreate them on load)
+  const navDots = clone.querySelector('#navDots');
+  if (navDots) navDots.innerHTML = '';
+  // Remove contenteditable attributes
+  clone.querySelectorAll('[contenteditable]').forEach(el => {
+    el.removeAttribute('contenteditable');
+  });
+  // Remove edit-mode class
+  const body = clone.querySelector('body');
+  if (body) body.classList.remove('edit-mode');
+  // Reset scroll-snap and any inline styles on html element
+  clone.removeAttribute('style');
+
+  // Build clean HTML string
+  let attrs = '';
+  for (let i = 0; i < clone.attributes.length; i++) {
+    const a = clone.attributes[i];
+    attrs += ' ' + a.name + '="' + a.value + '"';
+  }
+  return '<!DOCTYPE html>\n<html' + attrs + '>' + clone.innerHTML + '</html>';
+}
+
+async function savePresentation() {
+  const html = buildCleanHTML();
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+
+  // Try File System Access API for true save-in-place
+  if (window.showSaveFilePicker) {
+    try {
+      // Reuse existing handle or prompt user to pick location
+      if (!_fileHandle) {
+        _fileHandle = await window.showSaveFilePicker({
+          suggestedName: location.pathname.split('/').pop() || 'presentation.html',
+          types: [{ description: 'HTML file', accept: { 'text/html': ['.html'] } }]
+        });
+      }
+      const writable = await _fileHandle.createWritable();
+      await writable.write(blob);
+      await writable.close();
+      // Brief visual feedback
+      const status = document.getElementById('editStatus');
+      if (status) {
+        const prev = status.textContent;
+        status.textContent = 'Saved ✓';
+        status.style.background = '#27ae60';
+        setTimeout(() => { status.textContent = prev; status.style.background = ''; }, 1500);
+      }
+      return;
+    } catch (err) {
+      // User cancelled or API error — fall through to download
+      if (err.name === 'AbortError') return;
+    }
+  }
+
+  // Fallback: Blob download (Safari, or if user cancelled picker)
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  // Use current filename instead of appending _edited
+  const currentName = location.pathname.split('/').pop() || 'presentation.html';
+  a.download = currentName;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>

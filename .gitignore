@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Presentation outputs (large binary files)
+**/presentation_images/
+**/*_portable.html
+**/*.pptx
+**/*.pdf
+
+# Agent artifacts
+.agent/
+
+# Claude session transcripts
+.claude/projects/

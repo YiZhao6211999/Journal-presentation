@@ -1,0 +1,70 @@
+# Journal Reading Project
+
+## Purpose
+
+This project assists a plastic surgery resident (PGY2) in preparing journal reading presentations for morning conferences (晨會). It converts medical papers (PDF) into professional presentations (PPTX) and interactive HTML websites.
+
+## Project Structure
+
+```
+Journal reading/
+├── CLAUDE.md                  ← this file
+├── HANDOFF.md                 ← session handoff notes
+├── .claude/
+│   └── skills/
+│       ├── journal-reading/           ← PDF → PPTX conversion
+│       │   ├── skill.md
+│       │   └── scripts/               ← python-pptx helper scripts
+│       ├── presentation-website/      ← PDF/PPTX → HTML website
+│       │   ├── skill.md
+│       │   └── templates/             ← HTML template reference
+│       └── notebooklm-to-editable-pptx/  ← NotebookLM image PPTX → editable PPTX
+│           ├── skill.md
+│           └── scripts/
+└── {date} JR/                 ← per-session folders (e.g., "0319 JR")
+    ├── {Paper}.pdf            ← main paper
+    ├── *.pdf                  ← supplement PDFs
+    ├── {short}_journal_reading/       ← PPTX output folder
+    │   ├── figures/
+    │   └── presentation.pptx
+    └── {short}_website/               ← HTML website output folder
+        ├── presentation_images/
+        ├── presentation.html
+        └── presentation_portable.html
+```
+
+## Skills Overview
+
+### `/journal-reading` — PDF → PPTX
+- Reads a medical paper PDF (+ supplements) and generates an editable PowerPoint
+- Extracts figures/tables via PyMuPDF three-tier approach
+- Mirrors the paper's own section structure
+- **Required slides:** Title, Outline (TOC), content slides, Ending (Thank you / Q&A)
+- **Page numbers:** every slide must show `"X / N"` at bottom-right
+
+### `/presentation-website` — PDF/PPTX → HTML
+- Generates a scrollable, slide-based HTML presentation website
+- **Paper-first strategy:** the PDF paper is the primary content source; if a PPTX draft exists, it serves as a structural reference and source of supplementary info (presenter, logos, awards)
+- Includes: dot navigation, keyboard nav, scroll-snap, fade-in animations, inline editing, PDF/PPTX download
+- **Source text popup:** double-click any content card to view the original paper excerpt in a modal popup (for Q&A fact-checking); hidden in print/presenter mode
+- **Required slides:** Title, Outline (TOC), content slides, Ending (Thank you / Q&A)
+- **Page numbers:** every slide must show `.slide-counter` with `"X / N"`
+- Outputs both `presentation.html` (external images) and `presentation_portable.html` (self-contained base64)
+
+### `/notebooklm-to-editable-pptx` — Image PPTX → Editable PPTX
+- Converts NotebookLM-generated image-based slides into fully editable PowerPoint
+- Uses macOS native Vision OCR (Swift)
+
+## Dependencies
+
+```bash
+pip3 install pymupdf python-pptx
+```
+
+## Key Conventions
+
+- **Language:** English by default; Chinese/bilingual if user requests
+- **Presenter info:** always include presenter name and supervisor from the PPTX draft or user input
+- **Figures:** extract from original paper — do NOT recreate charts
+- **Statistical reporting:** always show p-values and effect sizes; use red/bold for significant values
+- **Style:** professional and clean; no fixed color theme required
