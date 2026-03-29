@@ -18,6 +18,9 @@ Journal reading/
 │       ├── presentation-website/      ← PDF/PPTX → HTML website
 │       │   ├── skill.md
 │       │   └── templates/             ← HTML template reference
+│       ├── case-report/               ← Clinical records → PPTX + HTML
+│       │   ├── skill.md
+│       │   └── scripts/               ← case-report-specific helpers
 │       └── notebooklm-to-editable-pptx/  ← NotebookLM image PPTX → editable PPTX
 │           ├── skill.md
 │           └── scripts/
@@ -50,6 +53,13 @@ Journal reading/
 - **Required slides:** Title, Outline (TOC), content slides, Ending (Thank you / Q&A)
 - **Page numbers:** every slide must show `.slide-counter` with `"X / N"`
 - Outputs both `presentation.html` (external images) and `presentation_portable.html` (self-contained base64)
+
+### `/case-report` — Clinical Records → PPTX + HTML
+- Reads clinical case data (markdown records, IO sheets, lab images, CXR, PDFs) and generates timeline-based PowerPoint + HTML website
+- Supports 3 presentation types: M&M Conference, Case Report, Morning Conference
+- **Special elements:** timeline visualization, fluid resuscitation tables, lab trend tables, body region assessment, serial image comparison
+- **Required slides:** Title, Outline, Patient Profile, Assessment, Timeline content, Learning Points/Discussion, Ending
+- **Page numbers:** every slide must show `"X / N"` at bottom-right
 
 ### `/notebooklm-to-editable-pptx` — Image PPTX → Editable PPTX
 - Converts NotebookLM-generated image-based slides into fully editable PowerPoint
