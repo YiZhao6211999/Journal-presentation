@@ -18,6 +18,9 @@ from pptx.util import Inches, Pt, Emu
 from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.enum.shapes import MSO_SHAPE
+from lxml import etree as _etree
+
+_DML_NS = "http://schemas.openxmlformats.org/drawingml/2006/main"
 
 # ── Color Palette (high contrast, web-inspired) ──────────────
 DEEP_BLUE = RGBColor(0x0A, 0x40, 0x75)       # primary — title bars, headers
@@ -214,27 +217,53 @@ def add_outline_slide(prs, sections):
     col1 = sections[:mid]
     col2 = sections[mid:]
 
+    BADGE = Inches(0.5)
+    TEXT_H = Inches(0.45)
+    ROW_STEP = Inches(0.6)
+    TOP0 = Inches(1.4)
+
     for col_idx, col_sections in enumerate([col1, col2]):
         if not col_sections:
             continue
-        x_base = Inches(1.0) if col_idx == 0 else Inches(7.0)
+        x_base = Inches(0.9) if col_idx == 0 else Inches(6.9)
         for i, sec in enumerate(col_sections):
             num = i + 1 if col_idx == 0 else mid + i + 1
-            y_pos = Inches(1.6) + Inches(0.52 * i)
+            row_top = TOP0 + ROW_STEP * i
+            badge_top = row_top + (TEXT_H - BADGE) // 2
 
-            # Circled number
-            circle = slide.shapes.add_shape(MSO_SHAPE.OVAL, x_base, y_pos, Inches(0.4), Inches(0.4))
-            circle.fill.solid()
-            circle.fill.fore_color.rgb = DEEP_BLUE
-            circle.line.fill.background()
-            ctf = circle.text_frame
+            # Rounded-square numbered badge (uniform 0.5" — fits 2-digit numbers)
+            badge = slide.shapes.add_shape(
+                MSO_SHAPE.ROUNDED_RECTANGLE, x_base, badge_top, BADGE, BADGE
+            )
+            badge.fill.solid()
+            badge.fill.fore_color.rgb = DEEP_BLUE
+            badge.line.fill.background()
+            # Set rounded-corner adjustment to 30000 for consistent radius
+            prst = badge._element.find('.//{%s}prstGeom' % _DML_NS)
+            if prst is not None:
+                avLst = prst.find('{%s}avLst' % _DML_NS)
+                if avLst is None:
+                    avLst = _etree.SubElement(prst, '{%s}avLst' % _DML_NS)
+                for c in list(avLst):
+                    avLst.remove(c)
+                gd = _etree.SubElement(avLst, '{%s}gd' % _DML_NS)
+                gd.set('name', 'adj')
+                gd.set('fmla', 'val 30000')
+
+            ctf = badge.text_frame
             ctf.word_wrap = False
+            ctf.margin_left = ctf.margin_right = ctf.margin_top = ctf.margin_bottom = 0
+            ctf.vertical_anchor = MSO_ANCHOR.MIDDLE
             cp = ctf.paragraphs[0]
             cp.alignment = PP_ALIGN.CENTER
-            set_run(cp, str(num), Pt(14), WHITE, bold=True)
+            # Smaller font for double-digit numbers so they stay inside the badge
+            badge_font = Pt(16) if num < 10 else Pt(13)
+            set_run(cp, str(num), badge_font, WHITE, bold=True)
 
-            # Section text
-            txBox = slide.shapes.add_textbox(x_base + Inches(0.55), y_pos, Inches(5.0), Inches(0.42))
+            # Section text — vertically aligned with badge center
+            txBox = slide.shapes.add_textbox(
+                x_base + Inches(0.65), row_top, Inches(5.2), TEXT_H
+            )
             tf = txBox.text_frame
             tf.word_wrap = True
             tf.vertical_anchor = MSO_ANCHOR.MIDDLE
@@ -321,7 +350,7 @@ def add_bullets(slide, items, left=Inches(0.8), top=Inches(1.4),
 
 def add_highlight_box(slide, lines, left=Inches(0.6), top=Inches(5.0),
                       width=Inches(12.0), height=None,
-                      bg_color=None, font_size=Pt(20),
+                      bg_color=None, font_size=Pt(14),
                       text_color=DARK_TEXT, bold=False):
     """
     Add a highlight box with warm-yellow background and left accent border.
@@ -355,6 +384,7 @@ def add_highlight_box(slide, lines, left=Inches(0.6), top=Inches(5.0),
 
     for i, line in enumerate(lines):
         p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        p.alignment = PP_ALIGN.LEFT
         if isinstance(line, dict) and "red" in line:
             set_run(p, line["red"], font_size, ACCENT_RED, bold=True)
         elif isinstance(line, tuple) and len(line) == 2:
@@ -367,7 +397,7 @@ def add_highlight_box(slide, lines, left=Inches(0.6), top=Inches(5.0),
 
 
 def add_key_point(slide, lines, left=Inches(0.6), top=Inches(5.0),
-                  width=Inches(12.0), height=None, font_size=Pt(20)):
+                  width=Inches(12.0), height=None, font_size=Pt(14)):
     """
     Add a key-point box with deep-blue background and white text.
     Used for KEY FINDING or CLINICAL PEARL — more emphasis than highlight_box.
@@ -389,6 +419,7 @@ def add_key_point(slide, lines, left=Inches(0.6), top=Inches(5.0),
 
     for i, line in enumerate(lines):
         p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        p.alignment = PP_ALIGN.LEFT
         if isinstance(line, tuple) and len(line) == 2:
             set_run(p, line[0] + " ", font_size, RGBColor(0xF1, 0xC4, 0x0F), bold=True)
             set_run(p, line[1], font_size, WHITE, bold=False)

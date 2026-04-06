@@ -214,7 +214,7 @@ Rule of thumb for vertical spacing:
 #### Required slides (always present):
 
 1. **Title slide** — Case type label (M&M / Case Report / Morning Conference), chief complaint as title, patient demographics summary, presenter info
-2. **Outline slide** — Numbered TOC matching subsequent sections
+2. **Outline slide** — Numbered TOC matching subsequent sections. Use uniform **0.5"×0.5" rounded-square badges** (not circles) so 2-digit numbers fit. Badge font: **16pt for 1-digit, 13pt for 2-digit**, bold white, vertically + horizontally centered, `word_wrap=False`, zero margins. Row step **0.6"**, label font 18pt vertically aligned with badge center. (Implemented in `add_outline_slide()` in `generate_aesthetic_pptx.py`.)
 3. **Patient Profile** — Demographics, comorbidities, baseline functional status, social history
 4. **Mechanism / Presentation** — How the injury/illness occurred, pre-hospital care, **include outside hospital fluids/medications with execution times**
 5. **Initial Assessment** — Arrival vitals (Pattern K cards), primary/secondary survey
@@ -273,7 +273,7 @@ Reuse patterns A–E from journal-reading skill, plus these new patterns:
 | **I: Image Comparison** | 2–4 dated images side by side | Dynamic widths, date labels below | Serial CXR, wound photos |
 | **J: Body Region** | Assessment table by region | Table: (0.6, 1.4, w=12.0) | TBSA, staging |
 | **K: Vital Signs** | Card boxes with key vitals | Cards: 4–6 across, (0.6, 1.6) | Admission vitals |
-| **L: Mini-Timeline** | Horizontal dots at top of slide | Bar: (0.6–12.7, y=1.15), Dots per day | Daily course slides — shows current day highlighted (orange), past days (blue), future (gray) |
+| **L: Mini-Timeline** | Horizontal dots at top of slide, inside a container box | Container: L=0.5", W=12.33", H=0.7" (must contain edge labels); track: x=1.1–11.65; ovals 0.2"; labels 0.9" wide, 10pt centered | Daily course slides — use `add_pbd_timeline_header(slide, days, current_idx)`; current day highlighted, past blue, future gray. Container width is mandatory so first/last day labels never overflow. |
 
 #### Emphasis Box Policy
 
@@ -281,6 +281,7 @@ Same as journal-reading:
 - `add_key_point()` — deep blue box, white text — for KEY FINDING, most important takeaway
 - `add_highlight_box()` — warm yellow box — for supporting context, targets, criteria
 - **Max 1 emphasis box per slide**
+- **Default font: 14pt, left-aligned** (both helpers). Override `font_size=` only when a slide truly needs larger emphasis. Never use centered alignment for multi-line summary text.
 
 ### 5. Generate the PPTX
 

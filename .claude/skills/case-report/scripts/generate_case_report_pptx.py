@@ -21,6 +21,91 @@ from pptx.enum.shapes import MSO_SHAPE
 # add_styled_table, add_highlight_box, add_key_point, add_caption, etc.)
 
 
+def add_pbd_timeline_header(slide, days, current_idx, top=Inches(1.3),
+                            past_color=None, current_color=None, future_color=None):
+    """
+    Mini-timeline indicator (Pattern L) for daily-course slides.
+
+    Renders a horizontal PBD/post-event day timeline at the top of a content
+    slide. The container is sized so the leftmost and rightmost day labels
+    (e.g. "PBD0\\nFire", "PBD8\\nExpired") always stay inside the box.
+
+    days: list of strings — one label per day, e.g. ["PBD0\\nFire", "PBD1\\nAdmit", ..., "PBD8\\nExpired"]
+    current_idx: int — which day is the focus of the current slide (0-based)
+    top: container top (Inches)
+
+    Color rule:
+      - past days   → MEDIUM_BLUE (default)
+      - current day → DEEP_BLUE / accent (default)
+      - future days → muted gray (default)
+    """
+    if past_color is None:
+        past_color = MEDIUM_BLUE
+    if current_color is None:
+        current_color = DEEP_BLUE
+    if future_color is None:
+        future_color = RGBColor(0xC8, 0xCE, 0xD4)
+
+    n = len(days)
+    if n == 0:
+        return
+
+    # Container — wide enough for edge labels (12.33" of usable width)
+    cont_left = Inches(0.5)
+    cont_top = top
+    cont_w = Inches(12.33)
+    cont_h = Inches(0.7)
+    cont = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, cont_left, cont_top, cont_w, cont_h)
+    cont.fill.solid()
+    cont.fill.fore_color.rgb = LIGHT_BG
+    cont.line.color.rgb = RGBColor(0xDE, 0xE2, 0xE6)
+    cont.line.width = Pt(0.5)
+
+    # Inner timeline track
+    track_left = Inches(1.1)
+    track_right = Inches(11.65)
+    track_y = cont_top + Inches(0.18)
+    _add_shape_with_fill(slide, track_left, track_y, track_right - track_left,
+                         Inches(0.03), past_color)
+
+    oval_size = Inches(0.2)
+    label_w = Inches(0.9)
+    span = track_right - track_left
+
+    for i, day_label in enumerate(days):
+        if n == 1:
+            cx = track_left + span // 2
+        else:
+            cx = track_left + int(span * i / (n - 1))
+
+        if i == current_idx:
+            color = current_color
+        elif i < current_idx:
+            color = past_color
+        else:
+            color = future_color
+
+        oval = slide.shapes.add_shape(
+            MSO_SHAPE.OVAL,
+            cx - oval_size // 2, track_y - oval_size // 2 + Inches(0.015),
+            oval_size, oval_size,
+        )
+        oval.fill.solid()
+        oval.fill.fore_color.rgb = color
+        oval.line.fill.background()
+
+        lbl = slide.shapes.add_textbox(
+            cx - label_w // 2, track_y + Inches(0.18), label_w, Inches(0.34)
+        )
+        ltf = lbl.text_frame
+        ltf.word_wrap = True
+        ltf.margin_left = ltf.margin_right = ltf.margin_top = ltf.margin_bottom = 0
+        for j, line in enumerate(day_label.split("\n")):
+            lp = ltf.paragraphs[0] if j == 0 else ltf.add_paragraph()
+            lp.alignment = PP_ALIGN.CENTER
+            set_run(lp, line, Pt(10), color, bold=(i == current_idx))
+
+
 # ── Normal Ranges for Vital Signs ────────────────────────────
 VITAL_NORMAL = {
     "SBP": (90, 140), "DBP": (60, 90), "HR": (60, 100),
