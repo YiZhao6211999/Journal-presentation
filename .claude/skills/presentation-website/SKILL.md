@@ -222,37 +222,43 @@ The extraction method depends on the input format.
 
 #### 2a. From PDF — Three-tier approach
 
-Use a **three-tier approach** for maximum accuracy: (1) direct embedded image extraction, (2) automatic block-based detection, (3) visual refinement only when needed.
+Use a **three-tier approach** for maximum accuracy: (1) caption-aware embedded extraction, (2) automatic block-based detection, (3) visual refinement only when needed.
+
+> ⚠️ **CRITICAL — DO NOT use `page.get_images()` indices to name files.**
+> `page.get_images(full=True)` returns images in **xref order** (PDF resource
+> dictionary order), NOT spatial / reading order. When a page has multiple
+> figures, naming `embedded_p{N}_1`, `embedded_p{N}_2` produces SWAPPED labels.
+> Real failure: in the Kappenstein 2026 thyroid paper, page 5 returned FIG 3
+> (bottom) before FIG 2 (top), and page 6 returned FIG 5 before FIG 4. Always
+> use the caption-aware helper below — it sorts by spatial bbox position and
+> matches each image to its "FIG. N" caption text block.
 
 ```python
 import fitz
 import os
+import sys
+
+# Use the caption-aware helper from the journal-reading skill
+SKILL_SCRIPTS = "<absolute path to>/.claude/skills/journal-reading/scripts"
+sys.path.insert(0, SKILL_SCRIPTS)
+from extract_figures_by_caption import extract_figures_with_captions
 
 pdf_path = "paper.pdf"
 out_dir = os.path.join(output_dir, "presentation_images")  # inside the output folder
 os.makedirs(out_dir, exist_ok=True)
 
-doc = fitz.open(pdf_path)
+# ──────────────────────────────────────────────
+# TIER 1: Caption-aware extraction (REQUIRED)
+# Maps each embedded image to its FIG N caption by:
+#  - sorting images by bbox.y0 (true spatial order)
+#  - finding nearest "FIG. N" / "Figure N" text block below the image
+#  - naming files as fig1.{ext}, fig2.{ext}, etc.
+# Falls back to img_p{N}_pos{M} for images with no caption (logos, etc.)
+# ──────────────────────────────────────────────
+saved = extract_figures_with_captions(pdf_path, out_dir)
+# saved is a list of dicts with {filename, fig_num, label, page, xref, bbox, size, ext}
 
-# ──────────────────────────────────────────────
-# TIER 1: Extract embedded raster images directly
-# This gives pixel-perfect quality with no cropping artifacts.
-# ──────────────────────────────────────────────
-extracted = {}  # xref -> filename
-for page_idx in range(len(doc)):
-    page = doc[page_idx]
-    images = page.get_images(full=True)
-    for img_idx, img_info in enumerate(images):
-        xref = img_info[0]
-        if xref in extracted:
-            continue  # skip duplicates
-        base_image = doc.extract_image(xref)
-        ext = base_image["ext"]  # png, jpeg, etc.
-        filename = f"embedded_p{page_idx+1}_{img_idx+1}.{ext}"
-        with open(os.path.join(out_dir, filename), "wb") as f:
-            f.write(base_image["image"])
-        extracted[xref] = filename
-        print(f"  Extracted: {filename} ({base_image['width']}x{base_image['height']})")
+doc = fitz.open(pdf_path)  # keep doc open for Tier 2 / 3 below
 
 # ──────────────────────────────────────────────
 # TIER 2: Block-based detection for precise bounding boxes
@@ -310,12 +316,13 @@ doc.close()
 | Complex figure with caption, or table spanning text | **Tier 3** (visual inspection + `crop_save()`) | Read the full-page PNGs to identify regions, then use `crop_save()` with default 8pt padding |
 | Vector graphics (charts drawn with PDF primitives) | **Tier 3** with higher scale (3.5–4.0) | Vector art won't appear in `get_images()`; must be rendered from the page |
 
-**Key principles to avoid cut-off and noise:**
+**Key principles to avoid cut-off, noise, AND mis-labelled figures:**
 - **Always use padding** (default 8pt) when cropping — `crop_save()` handles this automatically
-- **Prefer Tier 1** (embedded extraction) whenever possible — it gives the original image without any rendering artifacts or boundary issues
+- **Tier 1 must be caption-aware** — use `extract_figures_with_captions()` from the journal-reading skill's `scripts/extract_figures_by_caption.py`; never name files by `get_images()` index
 - **Use Tier 2 bounding boxes** instead of manually guessing coordinates — `get_text("dict")` returns pixel-accurate positions
 - **For tables**: include 15-20pt padding to capture outer borders and column headers
-- **Verify crops visually**: after extraction, read each output image with the Read tool to confirm no clipping or noise before proceeding to HTML generation. Re-crop with adjusted coordinates if needed.
+- **Verify FIG-N mapping AND content**: after Tier 1, read each `figN.{ext}` with the Read tool and confirm the image content matches what FIG N is described as in the paper. The caption-matcher is robust on standard journal layouts but can fail on multi-panel figures with sub-captions only ("a)", "b)" without "FIG N"); always cross-check.
+- **Verify Tier-2/3 crops visually**: re-read each cropped image to confirm no clipping or noise before proceeding to HTML generation.
 
 #### 2b. From PPTX — Extract embedded images
 

@@ -139,34 +139,40 @@ for img in all_images:
 
 Apply the extraction process to **both the main paper and all supplement PDFs**. Supplement PDFs often contain high-resolution versions of figures, extended data tables, and flow diagrams.
 
-Use a **three-tier approach** with PyMuPDF (`fitz`) for maximum quality:
+Use a **three-tier approach** with PyMuPDF (`fitz`) for maximum quality. **Tier 1 MUST be caption-aware** (see warning below).
+
+> ⚠️ **CRITICAL — DO NOT use `page.get_images()` indices to name files.**
+> `page.get_images(full=True)` returns images in **xref order** (PDF resource
+> dictionary order), NOT spatial / reading order. When a page has multiple
+> figures, naming `embedded_p{N}_1`, `embedded_p{N}_2` produces SWAPPED labels.
+> Real failure: in the Kappenstein 2026 thyroid paper, page 5 returned FIG 3
+> (bottom) before FIG 2 (top), and the same happened on page 6 with FIG 4 / 5.
+> Always use the caption-aware helper below, which sorts by spatial bbox
+> position and matches each image to its "FIG. N" caption text block.
 
 ```python
 import fitz
 import os
+import sys
+
+# Use the caption-aware helper from this skill
+SKILL_SCRIPTS = "<absolute path to>/.claude/skills/journal-reading/scripts"
+sys.path.insert(0, SKILL_SCRIPTS)
+from extract_figures_by_caption import extract_figures_with_captions
 
 pdf_path = "paper.pdf"
-doc = fitz.open(pdf_path)
+# ──────────────────────────────────────────────
+# TIER 1: Caption-aware extraction (REQUIRED)
+# Maps each embedded image to its FIG N caption by:
+#  - sorting images by bbox.y0 (true spatial order)
+#  - finding nearest "FIG. N" / "Figure N" text block below the image
+#  - naming files as fig1.{ext}, fig2.{ext}, etc.
+# Falls back to img_p{N}_pos{M} for images with no caption (logos, etc.)
+# ──────────────────────────────────────────────
+saved = extract_figures_with_captions(pdf_path, figures_dir)
+# saved is a list of dicts with {filename, fig_num, label, page, xref, bbox, size, ext}
 
-# ──────────────────────────────────────────────
-# TIER 1: Extract embedded raster images directly
-# Gives pixel-perfect quality with no cropping artifacts.
-# ──────────────────────────────────────────────
-extracted = {}  # xref -> filename
-for page_idx in range(len(doc)):
-    page = doc[page_idx]
-    images = page.get_images(full=True)
-    for img_idx, img_info in enumerate(images):
-        xref = img_info[0]
-        if xref in extracted:
-            continue
-        base_image = doc.extract_image(xref)
-        ext = base_image["ext"]
-        filename = f"embedded_p{page_idx+1}_{img_idx+1}.{ext}"
-        with open(os.path.join(figures_dir, filename), "wb") as f:
-            f.write(base_image["image"])
-        extracted[xref] = filename
-        print(f"  Extracted: {filename} ({base_image['width']}x{base_image['height']})")
+doc = fitz.open(pdf_path)  # keep doc open for Tier 2 / 3 below
 
 # ──────────────────────────────────────────────
 # TIER 2: Block-based detection for precise bounding boxes
@@ -263,10 +269,11 @@ After cropping, use the `Read` tool to view each cropped image and confirm:
 **Key principles:**
 - **NEVER guess crop coordinates** — always derive them from `get_text("dict")["blocks"]` bounding boxes
 - **Always use small padding (4–6pt)** when cropping — large padding captures neighboring elements
-- **Prefer Tier 1** whenever possible for original quality
+- **Tier 1 must be caption-aware** — use `extract_figures_with_captions()`, never `get_images()` index
 - **For tables**: include title block through footnote blocks, but NOT adjacent body text or page headers
 - **For figures**: include IMG block through caption block, but NOT adjacent tables or text
-- **Verify ALL crops visually**: read each output image with the Read tool to confirm no stray content before proceeding — if wrong, re-crop immediately
+- **Verify FIG-N mapping AND content**: after Tier 1, read each `figN.{ext}` with the Read tool and confirm the image content matches what FIG N is described as in the paper (e.g., `fig2.jpeg` must show whatever the paper's "FIG. 2." caption describes — not just a clean crop). The caption-matching helper is robust on standard journal layouts but can fail on multi-panel figures with sub-captions only ("a)", "b)" without "FIG N"); always cross-check.
+- **Verify ALL Tier-2/3 crops visually**: read each cropped image to confirm no stray content before proceeding — if wrong, re-crop immediately
 
 ### 3. Analyze the Paper Structure
 
