@@ -11,8 +11,8 @@ OUT  = os.path.join(ROOT, "case_LM_CRC_FOLFOX_journal_reading")
 FIG  = os.path.join(OUT, "figures")
 os.makedirs(FIG, exist_ok=True)
 
-PRES = "PGY2 趙毅 (Chao Yi)"; SUP = "VS 陳慶恩"
-OCC  = "Journal Reading · 晨會報告"
+PRES = "Y2 趙毅"; SUP = "VS 藍苑慈"
+OCC  = "Journal Reading · Morning Conference"
 
 def f(x): return os.path.join(FIG, x)
 

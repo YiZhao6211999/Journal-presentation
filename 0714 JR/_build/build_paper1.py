@@ -11,9 +11,9 @@ OUT  = os.path.join(ROOT, "mayo_LM_CRC_journal_reading")
 FIG  = os.path.join(OUT, "figures")
 os.makedirs(FIG, exist_ok=True)
 
-PRESENTER  = "PGY2 趙毅 (Chao Yi)"
-SUPERVISOR = "VS 陳慶恩"
-OCC        = "Journal Reading · 晨會報告"
+PRESENTER  = "Y2 趙毅"
+SUPERVISOR = "VS 藍苑慈"
+OCC        = "Journal Reading · Morning Conference"
 
 # ---------------- render assets ----------------
 R.bignum_png(os.path.join(FIG, "incidence.png"), [

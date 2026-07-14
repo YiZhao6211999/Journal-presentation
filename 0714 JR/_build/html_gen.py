@@ -44,7 +44,7 @@ def figure(img, caption, zoom_label, zoom_points, source=None, paraphrase=True, 
     pts = "||".join(zoom_points)
     return (f'<div class="figure-container has-source has-spotlight" '
             f'data-zoom="{esc(zi)}" data-zlabel="{esc(zoom_label)}" data-zpoints="{esc(pts)}">'
-            f'<button class="spot-btn" onclick="openSpotlight(this,event)">🔍 重點 Spotlight</button>'
+            f'<button class="spot-btn" onclick="openSpotlight(this,event)">🔍 Spotlight</button>'
             f'<img src="{esc(img)}" alt="{esc(caption)}">'
             f'<div class="figure-caption">{esc(caption)}</div>'
             f'{_src(source, paraphrase)}</div>')
@@ -69,7 +69,7 @@ def html_table(headers, rows, caption=None, source=None, paraphrase=False,
     cap = f'<div class="figure-caption">{esc(caption)}</div>' if caption else ""
     if spotlight:
         lab, pts, zi = spotlight
-        btn = '<button class="spot-btn" onclick="openSpotlight(this,event)">🔍 重點 Spotlight</button>'
+        btn = '<button class="spot-btn" onclick="openSpotlight(this,event)">🔍 Spotlight</button>'
         return (f'<div class="table-wrap has-source has-spotlight" data-zoom="{esc(zi)}" '
                 f'data-zlabel="{esc(lab)}" data-zpoints="{esc("||".join(pts))}">{btn}'
                 f'<table class="data-table"><thead><tr>{thead}</tr></thead>'
@@ -101,7 +101,7 @@ def slide_outline(items, n, idx):
         lis += (f'<div class="outline-item"><span class="outline-num">{i+1}</span>'
                 f'<span class="outline-text">{esc(it)}</span></div>')
     return f'''<section class="slide">
-  <div class="section-header">Outline <span class="sh-sub">簡報大綱</span></div>
+  <div class="section-header">Outline</div>
   <div class="outline-grid">{lis}</div>
   <div class="slide-counter">{idx} / {n}</div>
 </section>'''
@@ -160,7 +160,7 @@ def make_portable(html_path, img_dir, out_path):
 
 
 TEMPLATE = r'''<!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -244,7 +244,7 @@ body{font-family:-apple-system,"Segoe UI","Noto Sans TC","PingFang TC",Roboto,Ar
 .has-source{cursor:zoom-in;}
 .card.has-source,.key-point,.highlight-box,.figure-container,.table-wrap{}
 .has-source::after,.card::after,.key-point::after,.highlight-box::after{
-  content:"double-click → 原文 source";position:absolute;bottom:6px;right:12px;font-size:.62rem;
+  content:"double-click for source";position:absolute;bottom:6px;right:12px;font-size:.62rem;
   color:var(--muted);opacity:0;transition:.2s;pointer-events:none;font-style:italic;}
 .card:hover::after,.key-point:hover::after,.highlight-box:hover::after,.table-wrap:hover::after{opacity:.55;}
 .figure-container.has-source::after{position:absolute;bottom:4px;}
@@ -333,11 +333,11 @@ __SLIDES__
   <button id="editBtn" onclick="toggleEditMode()">✎ Edit</button>
   <span class="edit-status" id="editStatus">Editing…</span>
 </div>
-<div class="kbd-hint">↑ ↓ / Space / 投影筆 換頁 · P 簡報模式 · 雙擊看原文 · 🔍 看重點</div>
+<div class="kbd-hint">↑ ↓ / Space / clicker to navigate  ·  P presenter mode  ·  double-click for source  ·  🔍 Spotlight</div>
 
 <div class="modal-overlay" id="sourceModal" onclick="if(event.target===this)closeModal('sourceModal')">
   <div class="modal"><button class="modal-close" onclick="closeModal('sourceModal')">&times;</button>
-    <div class="modal-label" id="sourceModalLabel">Original Text · 原文</div>
+    <div class="modal-label" id="sourceModalLabel">Original Text</div>
     <div id="sourceModalBody"></div>
   </div>
 </div>
@@ -376,7 +376,7 @@ document.addEventListener('dblclick',e=>{
   if(!blk)return;const st=blk.querySelector(':scope > .source-text');if(!st)return;
   window.getSelection().removeAllRanges();
   const para=st.getAttribute('data-type')==='paraphrase';
-  document.getElementById('sourceModalLabel').textContent=para?'Source Text (Paraphrased) · 摘要':'Original Text · 原文';
+  document.getElementById('sourceModalLabel').textContent=para?'Source Text (Paraphrased)':'Original Text';
   document.getElementById('sourceModalBody').innerHTML=st.innerHTML;
   document.getElementById('sourceModal').classList.add('show');
 });

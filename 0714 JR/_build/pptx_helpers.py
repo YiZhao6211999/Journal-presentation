@@ -187,7 +187,7 @@ def title_slide(prs, title, authors, journal, tags, presenter, supervisor, occas
     return s
 
 def outline_slide(prs, items):
-    s = content_slide(prs, "Outline", "簡報大綱")
+    s = content_slide(prs, "Outline", None)
     n = len(items)
     col2 = (n + 1) // 2
     cols = [items[:col2], items[col2:]]
@@ -328,7 +328,7 @@ def spotlight_slide(prs, title, section, img, label, conclusion,
     if crop:
         src = _make_crop(src, crop)
     fit_image(s, src, zx, zy, zw, zh)
-    caption(s, "🔍 特寫 / Zoom-in", zx, Emu(zy)+Emu(zh)+Inches(0.02), zw, size=13)
+    caption(s, "🔍 Zoom-in", zx, Emu(zy)+Emu(zh)+Inches(0.02), zw, size=13)
 
     # conclusion box (right)
     cx, cy, cw = Inches(6.85), Inches(1.7), Inches(5.75)

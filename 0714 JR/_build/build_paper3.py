@@ -11,7 +11,7 @@ FIG  = os.path.join(OUT, "figures")
 os.makedirs(FIG, exist_ok=True)
 def f(x): return os.path.join(FIG, x)
 
-PRES = "PGY2 趙毅 (Chao Yi)"; SUP = "VS 陳慶恩"; OCC = "Journal Reading · 晨會報告"
+PRES = "Y2 趙毅"; SUP = "VS 藍苑慈"; OCC = "Journal Reading · Morning Conference"
 
 # ---- assets ----
 R.bignum_png(f("overview.png"), [

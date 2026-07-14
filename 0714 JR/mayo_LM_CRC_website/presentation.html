@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -83,7 +83,7 @@ body{font-family:-apple-system,"Segoe UI","Noto Sans TC","PingFang TC",Roboto,Ar
 .has-source{cursor:zoom-in;}
 .card.has-source,.key-point,.highlight-box,.figure-container,.table-wrap{}
 .has-source::after,.card::after,.key-point::after,.highlight-box::after{
-  content:"double-click → 原文 source";position:absolute;bottom:6px;right:12px;font-size:.62rem;
+  content:"double-click for source";position:absolute;bottom:6px;right:12px;font-size:.62rem;
   color:var(--muted);opacity:0;transition:.2s;pointer-events:none;font-style:italic;}
 .card:hover::after,.key-point:hover::after,.highlight-box:hover::after,.table-wrap:hover::after{opacity:.55;}
 .figure-container.has-source::after{position:absolute;bottom:4px;}
@@ -163,80 +163,80 @@ body.presenter-mode:active{cursor:default;}
 <div class="progress-bar" id="progressBar"></div>
 <div class="deck" id="deck">
 <section class="slide title-slide">
-  <div class="title-occasion">Journal Reading · 晨會報告</div>
+  <div class="title-occasion">Journal Reading · Morning Conference</div>
   <h1 class="title-main">Leptomeningeal Carcinomatosis in Colorectal Cancer: The Mayo Clinic Experience</h1>
   <div class="title-authors">Taylor G, Karlin N, Halfdanarson TR, Coppola K, Grothey A.</div>
   <div class="title-journal">Clinical Colorectal Cancer · 2018;17(2):e183–e187</div>
   <div class="title-tags"><span class="ttag">Retrospective case series</span><span class="ttag">LOE IV</span><span class="ttag">n = 9</span><span class="ttag">15-year cohort</span></div>
-  <div class="title-presenter"><span class="presenter-info">Presenter: <b>PGY2 趙毅 (Chao Yi)</b>
-     &nbsp;&nbsp;|&nbsp;&nbsp; Supervisor: <b>VS 陳慶恩</b></span></div>
+  <div class="title-presenter"><span class="presenter-info">Presenter: <b>Y2 趙毅</b>
+     &nbsp;&nbsp;|&nbsp;&nbsp; Supervisor: <b>VS 藍苑慈</b></span></div>
   <div class="slide-counter">1 / 14</div>
 </section>
 <section class="slide">
-  <div class="section-header">Outline <span class="sh-sub">簡報大綱</span></div>
+  <div class="section-header">Outline</div>
   <div class="outline-grid"><div class="outline-item"><span class="outline-num">1</span><span class="outline-text">Background — why LM matters</span></div><div class="outline-item"><span class="outline-num">2</span><span class="outline-text">Aim &amp; Methods</span></div><div class="outline-item"><span class="outline-num">3</span><span class="outline-text">How rare is it?</span></div><div class="outline-item"><span class="outline-num">4</span><span class="outline-text">Survival after LM</span></div><div class="outline-item"><span class="outline-num">5</span><span class="outline-text">Clinical presentation</span></div><div class="outline-item"><span class="outline-num">6</span><span class="outline-text">Diagnosis &amp; treatment</span></div><div class="outline-item"><span class="outline-num">7</span><span class="outline-text">Course &amp; literature</span></div><div class="outline-item"><span class="outline-num">8</span><span class="outline-text">Conclusions &amp; take-home</span></div></div>
   <div class="slide-counter">2 / 14</div>
 </section>
 <section class="slide">
-  <div class="section-header">Background <span class="sh-sub">01 · 為什麼重要</span></div>
-  <div class="slide-inner "><div class="card "><ul><li><b>LM</b> = neoplastic meningitis — 惡性細胞散佈到 pia–arachnoid 與腦脊髓液 (CSF)。</li><li>常見於 <b>breast、non-small-cell lung、melanoma</b> → 發生率 5–25%。</li><li>在大腸直腸癌 (CRC) 發生率 <span class="sig">&lt; 1%</span>，文獻極少。</li><li>Gadolinium T1 MRI 是最敏感的診斷工具。</li></ul><div class="source-text"><blockquote>Most commonly arising from breast, non–small-cell lung cancer, and melanoma with a frequency of 5% to 25%, its incidence in colorectal cancer (CRC) is far less than 1%.</blockquote></div></div><div class="key-point"><strong><span class="kp-label">GAP</span> 幾乎沒有資料能指引 CRC-LM 的病程與治療。</strong><div class="source-text" data-type="paraphrase"><blockquote>There remains a paucity of literature with regard to the course and management of LM in colorectal cancers (CRCs).</blockquote></div></div></div>
+  <div class="section-header">Background <span class="sh-sub">01 · Why LM matters</span></div>
+  <div class="slide-inner "><div class="card "><ul><li><b>LM</b> = neoplastic meningitis — malignant seeding of the pia–arachnoid and CSF.</li><li>Common in <b>breast, non-small-cell lung, melanoma</b> → 5–25%.</li><li>In colorectal cancer the incidence is <span class="sig">&lt; 1%</span> — very poorly described.</li><li><b>Gadolinium T1 MRI</b> is the most sensitive diagnostic tool.</li></ul><div class="source-text"><blockquote>Most commonly arising from breast, non–small-cell lung cancer, and melanoma with a frequency of 5% to 25%, its incidence in colorectal cancer (CRC) is far less than 1%.</blockquote></div></div><div class="key-point"><strong><span class="kp-label">GAP</span> Almost no data guide the course or management of LM in CRC.</strong><div class="source-text"><blockquote>There remains a paucity of literature with regard to the course and management of LM in colorectal cancers (CRCs).</blockquote></div></div></div>
   <div class="slide-counter">3 / 14</div>
 </section>
 <section class="slide">
-  <div class="section-header">Aim &amp; Methods <span class="sh-sub">02 · 研究設計</span></div>
-  <div class="slide-inner "><div class="card "><ul><li><b>目的:</b> 估算 CRC-LM 發生率、描述病程與預後。</li><li><b>設計:</b> 單中心回溯性病歷回顧 (Mayo Clinic)。</li><li><b>期間:</b> 2000–2014 所有 CRC 原發 (n = 17,095)。</li><li><b>LM 診斷:</b> 影像、病理、或 CSF cytology。</li><li>篩檢 93 筆病歷 → <b>9 例</b> 確診 CRC-LM 納入分析。</li></ul><div class="source-text"><blockquote>LM in CRC primary cases between 2000 and 2014 were identified in the Mayo Clinic databases. The charts were retrospectively reviewed. ... The medical record review yielded 93 unique cases ... Nine cases were included in the analysis.</blockquote></div></div></div>
+  <div class="section-header">Aim &amp; Methods <span class="sh-sub">02 · Study design</span></div>
+  <div class="slide-inner "><div class="card "><ul><li><b>Aim:</b> estimate incidence, clinical course &amp; outcome of LM in CRC.</li><li><b>Design:</b> single-centre retrospective chart review, Mayo Clinic.</li><li><b>Period:</b> all CRC primaries diagnosed 2000–2014 (n = 17,095).</li><li><b>LM defined by</b> imaging, pathology, or CSF cytology.</li><li><b>93 records screened → 9 confirmed CRC-LM cases analyzed.</b></li></ul><div class="source-text"><blockquote>LM in CRC primary cases between 2000 and 2014 were identified in the Mayo Clinic databases. The charts were retrospectively reviewed. ... The medical record review yielded 93 unique cases ... Nine cases were included in the analysis.</blockquote></div></div></div>
   <div class="slide-counter">4 / 14</div>
 </section>
 <section class="slide">
-  <div class="section-header">How rare is it? <span class="sh-sub">03 · 發生率</span></div>
-  <div class="slide-inner center-inner"><div class="figure-container has-source has-spotlight" data-zoom="presentation_images/incidence_zoomcrop.png" data-zlabel="0.058% — 史上最大的 CRC-LM 系列" data-zpoints="&lt;b&gt;10 / 17,095&lt;/b&gt; CRC 原發發生 LM||&lt;b&gt;9 例&lt;/b&gt; 可分析，橫跨 15 年||為&lt;b&gt;目前最大的 CRC-LM 系列&lt;/b&gt;"><button class="spot-btn" onclick="openSpotlight(this,event)">🔍 重點 Spotlight</button><img src="presentation_images/incidence.png" alt="只有 10 例 LM，出自 15 年間 17,095 例 CRC 原發。"><div class="figure-caption">只有 10 例 LM，出自 15 年間 17,095 例 CRC 原發。</div><div class="source-text" data-type="paraphrase"><blockquote>From 17,095 cases of colorectal cancer recorded at our institution between the years of 2000 and 2014, 10 (0.058%) patients with LM were identified.</blockquote></div></div></div>
+  <div class="section-header">How rare is it? <span class="sh-sub">03 · Incidence</span></div>
+  <div class="slide-inner center-inner"><div class="figure-container has-source has-spotlight" data-zoom="presentation_images/incidence_zoomcrop.png" data-zlabel="0.058% — the largest CRC-LM series" data-zpoints="&lt;b&gt;10 / 17,095&lt;/b&gt; CRC primaries developed LM||&lt;b&gt;9 cases&lt;/b&gt; analyzable across 15 years||The &lt;b&gt;largest published CRC-LM series&lt;/b&gt; to date"><button class="spot-btn" onclick="openSpotlight(this,event)">🔍 Spotlight</button><img src="presentation_images/incidence.png" alt="Only 10 leptomeningeal metastases among 17,095 colorectal primaries over 15 years."><div class="figure-caption">Only 10 leptomeningeal metastases among 17,095 colorectal primaries over 15 years.</div><div class="source-text" data-type="paraphrase"><blockquote>From 17,095 cases of colorectal cancer recorded at our institution between the years of 2000 and 2014, 10 (0.058%) patients with LM were identified.</blockquote></div></div></div>
   <div class="slide-counter">5 / 14</div>
 </section>
 <section class="slide">
-  <div class="section-header">Survival after LM <span class="sh-sub">04 · 預後</span></div>
-  <div class="slide-inner center-inner"><div class="figure-container has-source has-spotlight" data-zoom="presentation_images/survival_drop_zoomcrop.png" data-zlabel="7 週 — LM 出現後存活急遽崩落" data-zpoints="LM 後中位存活 &lt;b&gt;= 7 週&lt;/b&gt;（範圍 2–39 週）||vs CRC 診斷後 &lt;b&gt;25.7 個月&lt;/b&gt;||一例存活 39 週（spine RT + regorafenib）"><button class="spot-btn" onclick="openSpotlight(this,event)">🔍 重點 Spotlight</button><img src="presentation_images/survival_drop.png" alt="CRC 診斷後中位存活 25.7 個月 — 但 LM 診斷後僅 7 週。"><div class="figure-caption">CRC 診斷後中位存活 25.7 個月 — 但 LM 診斷後僅 7 週。</div><div class="source-text" data-type="paraphrase"><blockquote>Median survival after LM diagnosis was 7 weeks (range, 2-39 weeks). ... Median overall survival (OS) after diagnosis of CRC was 25.7 months.</blockquote></div></div></div>
+  <div class="section-header">Survival after LM <span class="sh-sub">04 · Outcome</span></div>
+  <div class="slide-inner center-inner"><div class="figure-container has-source has-spotlight" data-zoom="presentation_images/survival_drop_zoomcrop.png" data-zlabel="7 weeks — survival collapses after LM" data-zpoints="Median survival after LM &lt;b&gt;= 7 weeks&lt;/b&gt; (range 2–39)||vs &lt;b&gt;25.7 months&lt;/b&gt; median OS from CRC diagnosis||One outlier survived 39 weeks (spine RT + regorafenib)"><button class="spot-btn" onclick="openSpotlight(this,event)">🔍 Spotlight</button><img src="presentation_images/survival_drop.png" alt="Median OS after CRC diagnosis 25.7 months — but only 7 weeks after LM is diagnosed."><div class="figure-caption">Median OS after CRC diagnosis 25.7 months — but only 7 weeks after LM is diagnosed.</div><div class="source-text" data-type="paraphrase"><blockquote>Median survival after LM diagnosis was 7 weeks (range, 2-39 weeks). ... Median overall survival (OS) after diagnosis of CRC was 25.7 months.</blockquote></div></div></div>
   <div class="slide-counter">6 / 14</div>
 </section>
 <section class="slide">
-  <div class="section-header">Clinical presentation <span class="sh-sub">05 · 臨床表現</span></div>
-  <div class="slide-inner center-inner"><div class="figure-container has-source has-spotlight" data-zoom="presentation_images/symptoms_zoomcrop.png" data-zlabel="症狀反映病灶位置" data-zpoints="&lt;b&gt;顱內&lt;/b&gt; → 頭痛、腦神經麻痺、視力改變||&lt;b&gt;脊髓&lt;/b&gt; → 下肢無力、步態不穩、大小便失禁||&lt;b&gt;9 例中有 2 例無症狀&lt;/b&gt;，影像意外發現"><button class="spot-btn" onclick="openSpotlight(this,event)">🔍 重點 Spotlight</button><img src="presentation_images/symptoms.png" alt="症狀對應解剖位置；3 例同時有腦實質轉移。"><div class="figure-caption">症狀對應解剖位置；3 例同時有腦實質轉移。</div><div class="source-text" data-type="paraphrase"><blockquote>Patients presented with a variety of symptoms, which corresponded to site of the lesions. ... not all patients had neurologic findings, with LM lesions found incidentally in 2 cases.</blockquote></div></div></div>
+  <div class="section-header">Clinical presentation <span class="sh-sub">05 · Symptoms</span></div>
+  <div class="slide-inner center-inner"><div class="figure-container has-source has-spotlight" data-zoom="presentation_images/symptoms_zoomcrop.png" data-zlabel="Symptoms mirror the site of disease" data-zpoints="&lt;b&gt;Intracranial&lt;/b&gt; → headache, cranial-nerve palsy, vision change||&lt;b&gt;Spinal&lt;/b&gt; → leg weakness, gait ataxia, incontinence||&lt;b&gt;2 of 9 were asymptomatic&lt;/b&gt; — found incidentally on imaging"><button class="spot-btn" onclick="openSpotlight(this,event)">🔍 Spotlight</button><img src="presentation_images/symptoms.png" alt="Symptoms tracked the anatomical site; 3 patients also had parenchymal brain metastases."><div class="figure-caption">Symptoms tracked the anatomical site; 3 patients also had parenchymal brain metastases.</div><div class="source-text" data-type="paraphrase"><blockquote>Patients presented with a variety of symptoms, which corresponded to site of the lesions. ... not all patients had neurologic findings, with LM lesions found incidentally in 2 cases.</blockquote></div></div></div>
   <div class="slide-counter">7 / 14</div>
 </section>
 <section class="slide">
-  <div class="section-header">Diagnosis &amp; Treatment <span class="sh-sub">06 · 診斷與治療</span></div>
-  <div class="slide-inner "><div class="card "><ul><li><b>診斷:</b> 9 例全靠 MRI；3 例做 CSF（1 例惡性細胞，全部蛋白升高）。</li><li><b>放療:</b> 7/9 (78%) — 顱內 WBRT、脊髓 focal RT。</li><li><b>全身治療:</b> 3 例 LM 後續用 FOLFOX / regorafenib / Ra-223。</li><li><span class="sig">無任何一例接受 intrathecal chemotherapy。</span></li></ul><div class="source-text"><blockquote>All patients were diagnosed with MRI ... 7 of the 9 receiving either targeted spine radiation or whole brain radiation. Three patients received systemic therapy for CRC after diagnosis of LM. No intrathecal chemotherapy was used.</blockquote></div></div><div class="highlight-box"><span class="hl-label">目的:</span> 放療是<b>緩和性</b> — 控制神經症狀，並非治癒。<div class="source-text" data-type="paraphrase"><blockquote>Intent was palliative.</blockquote></div></div></div>
+  <div class="section-header">Diagnosis &amp; Treatment <span class="sh-sub">06 · Management</span></div>
+  <div class="slide-inner "><div class="card "><ul><li><b>Diagnosis:</b> all 9 by MRI; 3 had CSF studies (1 malignant, all ↑ protein).</li><li><b>Radiotherapy:</b> 7 / 9 (78%) — WBRT for intracranial, focal RT for spine.</li><li><b>Systemic therapy:</b> 3 continued chemo after LM (FOLFOX, regorafenib, Ra-223).</li><li><span class="sig">No patient received intrathecal chemotherapy.</span></li></ul><div class="source-text"><blockquote>All patients were diagnosed with MRI ... 7 of the 9 receiving either targeted spine radiation or whole brain radiation. Three patients received systemic therapy for CRC after diagnosis of LM. No intrathecal chemotherapy was used.</blockquote></div></div><div class="highlight-box"><span class="hl-label">Intent:</span> radiotherapy was <b>palliative</b> — to control neurologic symptoms, not to cure.<div class="source-text" data-type="paraphrase"><blockquote>Intent was palliative.</blockquote></div></div></div>
   <div class="slide-counter">8 / 14</div>
 </section>
 <section class="slide">
-  <div class="section-header">Course &amp; outcome <span class="sh-sub">06 · 病程</span></div>
-  <div class="slide-inner center-inner"><div class="figure-container has-source has-spotlight" data-zoom="presentation_images/course.png" data-zlabel="治療幾乎全為緩和性" data-zpoints="多數僅 WBRT 或 spine RT||1 例僅 hospice → 存活 2 週||存活離群值靠合併全身治療（39 / 25 週）"><button class="spot-btn" onclick="openSpotlight(this,event)">🔍 重點 Spotlight</button><img src="presentation_images/course.png" alt="Table 3（選取病人）：治療以緩和為主，中位存活 7 週。"><div class="figure-caption">Table 3（選取病人）：治療以緩和為主，中位存活 7 週。</div><div class="source-text" data-type="paraphrase"><blockquote>Nearly all patients underwent treatment for LM ... Median survival after LM diagnosis was 7 weeks (range, 2-39 weeks).</blockquote></div></div></div>
+  <div class="section-header">Course &amp; outcome <span class="sh-sub">06 · Course</span></div>
+  <div class="slide-inner center-inner"><div class="figure-container has-source has-spotlight" data-zoom="presentation_images/course.png" data-zlabel="Treatment was almost entirely palliative" data-zpoints="Most received only WBRT or spine RT||One patient had hospice alone → survived 2 weeks||Survival outliers had added systemic therapy (39 / 25 weeks)"><button class="spot-btn" onclick="openSpotlight(this,event)">🔍 Spotlight</button><img src="presentation_images/course.png" alt="Table 3 (selected patients): treatment was overwhelmingly palliative; median survival 7 weeks."><div class="figure-caption">Table 3 (selected patients): treatment was overwhelmingly palliative; median survival 7 weeks.</div><div class="source-text" data-type="paraphrase"><blockquote>Nearly all patients underwent treatment for LM ... Median survival after LM diagnosis was 7 weeks (range, 2-39 weeks).</blockquote></div></div></div>
   <div class="slide-counter">9 / 14</div>
 </section>
 <section class="slide">
-  <div class="section-header">Discussion — a rising signal <span class="sh-sub">07 · 討論</span></div>
-  <div class="slide-inner center-inner"><div class="figure-container has-source has-spotlight" data-zoom="presentation_images/incidence_cmp.png" data-zlabel="偵測率上升的兩個原因" data-zpoints="MRI 靈敏度提升 → 偵測更多 LM||CRC 整體存活延長 → 更多人活到出現 LM||與 Yust-Katz (2013) 泌尿系列推論一致"><button class="spot-btn" onclick="openSpotlight(this,event)">🔍 重點 Spotlight</button><img src="presentation_images/incidence_cmp.png" alt="高於 MD Anderson 的 0.023%（Giglio 2005）— MRI 更靈敏 + CRC 存活更長。"><div class="figure-caption">高於 MD Anderson 的 0.023%（Giglio 2005）— MRI 更靈敏 + CRC 存活更長。</div><div class="source-text" data-type="paraphrase"><blockquote>Giglio et al reported 10 cases in 43,761 patients with CRC, a frequency of 0.023%. At our institution, the frequency was slightly higher at ... 0.058%. Explanations ... include better detection methods, with more sensitive MRI ... and longer OS after diagnosis of CRC.</blockquote></div></div></div>
+  <div class="section-header">Discussion — a rising signal <span class="sh-sub">07 · Discussion</span></div>
+  <div class="slide-inner center-inner"><div class="figure-container has-source has-spotlight" data-zoom="presentation_images/incidence_cmp.png" data-zlabel="Two reasons detection is rising" data-zpoints="More sensitive MRI → detects more LM||Longer overall CRC survival → more patients live to develop LM||Consistent with Yust-Katz (2013) genitourinary series"><button class="spot-btn" onclick="openSpotlight(this,event)">🔍 Spotlight</button><img src="presentation_images/incidence_cmp.png" alt="Higher than MD Anderson&#x27;s 0.023% (Giglio 2005) — better MRI + longer CRC survival."><div class="figure-caption">Higher than MD Anderson&#x27;s 0.023% (Giglio 2005) — better MRI + longer CRC survival.</div><div class="source-text" data-type="paraphrase"><blockquote>Giglio et al reported 10 cases in 43,761 patients with CRC, a frequency of 0.023%. At our institution, the frequency was slightly higher at ... 0.058%. Explanations ... include better detection methods, with more sensitive MRI ... and longer OS after diagnosis of CRC.</blockquote></div></div></div>
   <div class="slide-counter">10 / 14</div>
 </section>
 <section class="slide">
-  <div class="section-header">Discussion — treatment inferences <span class="sh-sub">07 · 討論</span></div>
-  <div class="slide-inner "><div class="card "><ul><li><b>Mack et al. (2016):</b> intrathecal 只保留給 diffuse、非結節型 LM。</li><li><b>Le Rhun et al. (2013):</b> intrathecal 常毒性大於益處。</li><li><b>Irinotecan & capecitabine</b> 可穿越 BBB — 在 CRC-LM 尚未被研究。</li><li><b>Patient 9:</b> 合併肺腺癌 → LM 時應考慮尋找第二原發癌。</li></ul><div class="source-text"><blockquote>Mack et al ... suggest reserving intrathecal chemotherapy for cases of diffuse, nonadherent LM only ... Irinotecan and capecitabine ... can be considered given their ability to cross the blood-brain barrier ... this raises the question of whether a search for second primary neoplasms should be considered when LM is diagnosed in CRC.</blockquote></div></div></div>
+  <div class="section-header">Discussion — treatment inferences <span class="sh-sub">07 · Discussion</span></div>
+  <div class="slide-inner "><div class="card "><ul><li><b>Mack et al. (2016):</b> reserve intrathecal chemo for diffuse, non-nodular LM only.</li><li><b>Le Rhun et al. (2013):</b> intrathecal therapy — toxicity often outweighs benefit.</li><li><b>Irinotecan &amp; capecitabine</b> cross the blood-brain barrier — untested in CRC-LM.</li><li><b>Patient 9:</b> concurrent lung adenocarcinoma → consider a 2nd-primary search.</li></ul><div class="source-text"><blockquote>Mack et al ... suggest reserving intrathecal chemotherapy for cases of diffuse, nonadherent LM only ... Irinotecan and capecitabine ... can be considered given their ability to cross the blood-brain barrier ... this raises the question of whether a search for second primary neoplasms should be considered when LM is diagnosed in CRC.</blockquote></div></div></div>
   <div class="slide-counter">11 / 14</div>
 </section>
 <section class="slide">
-  <div class="section-header">Limitations &amp; appraisal <span class="sh-sub">08 · 侷限</span></div>
-  <div class="slide-inner "><div class="card "><ul><li><span class="sig">回溯性、單中心、僅 9 人，無對照組。</span></li><li>當大顆腦實質病灶存在時，LM 可能被忽略而<b>低估</b>。</li><li><b>重點 1:</b> LM 是 CRC 罕見、晚期、預後極差的事件。</li><li><b>重點 2:</b> 多數病人接受緩和放療；supportive care 合理。</li></ul><div class="source-text"><blockquote>To our knowledge, this is the single largest published series ... there remains the possibility that LM is often overlooked, and therefore underdiagnosed.</blockquote></div></div></div>
+  <div class="section-header">Limitations &amp; appraisal <span class="sh-sub">08 · Appraisal</span></div>
+  <div class="slide-inner "><div class="card "><ul><li><span class="sig">Retrospective, single-centre, only 9 patients — no control group.</span></li><li>LM may be <b>under-diagnosed</b> when large parenchymal lesions dominate attention.</li><li><b>Take-away 1:</b> LM is a rare, late, ominous event in CRC.</li><li><b>Take-away 2:</b> most patients get palliative RT; supportive care is reasonable.</li></ul><div class="source-text"><blockquote>To our knowledge, this is the single largest published series ... there remains the possibility that LM is often overlooked, and therefore underdiagnosed.</blockquote></div></div></div>
   <div class="slide-counter">12 / 14</div>
 </section>
 <section class="slide">
-  <div class="section-header">Conclusions <span class="sh-sub">09 · 結論</span></div>
-  <div class="slide-inner "><div class="card "><ul><li>最大 CRC-LM 系列：發生率 <b>0.058%</b>，中位存活 <b>7 週</b>。</li><li><b>診斷:</b> gadolinium MRI ± CSF cytology。</li><li><b>治療:</b> 緩和為主 — 放療控制症狀，非延長存活。</li><li>可考慮 BBB 穿透藥物；特定病人尋找第二原發癌。</li></ul><div class="source-text"><blockquote>LM continues to portend a poor prognosis, with median OS after diagnosis only 7 weeks ... Based on our analysis, supportive care remains a sensible option [for] the management of LM in CRC.</blockquote></div></div><div class="key-point"><strong><span class="kp-label">PEARL</span> 轉移性 CRC 出現新神經症狀 → 想到 LM；早做 MRI，以緩和為目標。</strong><div class="source-text" data-type="paraphrase"><blockquote>A low threshold for MRI in metastatic CRC with new neurologic symptoms enables earlier, palliative-focused management.</blockquote></div></div></div>
+  <div class="section-header">Conclusions <span class="sh-sub">09 · Bottom line</span></div>
+  <div class="slide-inner "><div class="card "><ul><li>Largest CRC-LM series: incidence <b>0.058%</b>, median survival <b>7 weeks</b>.</li><li><b>Diagnosis:</b> gadolinium MRI ± CSF cytology.</li><li><b>Management:</b> palliative — RT controls symptoms, not survival.</li><li>Consider BBB-penetrating agents; a 2nd-primary search in selected cases.</li></ul><div class="source-text"><blockquote>LM continues to portend a poor prognosis, with median OS after diagnosis only 7 weeks ... Based on our analysis, supportive care remains a sensible option [for] the management of LM in CRC.</blockquote></div></div><div class="key-point"><strong><span class="kp-label">PEARL</span> New neurologic symptoms in metastatic CRC → think LM; MRI early, treat to comfort.</strong><div class="source-text" data-type="paraphrase"><blockquote>A low threshold for MRI in metastatic CRC with new neurologic symptoms enables earlier, palliative-focused management.</blockquote></div></div></div>
   <div class="slide-counter">13 / 14</div>
 </section>
 <section class="slide ending-slide">
   <h1 class="ending-title">Thank You</h1>
   <div class="ending-subtitle">Questions &amp; Discussion</div>
-  <div class="ending-pearl"><span class="kp-label">Take-home</span> LM in CRC 罕見且快速致命（≈7 週）— 早期以 MRI 診斷，緩和性處置。</div>
-  <div class="ending-info">PGY2 趙毅 (Chao Yi) &nbsp;|&nbsp; Supervisor: VS 陳慶恩</div>
+  <div class="ending-pearl"><span class="kp-label">Take-home</span> LM in CRC is rare and rapidly fatal (≈7 weeks) — diagnose early with MRI, manage palliatively.</div>
+  <div class="ending-info">Y2 趙毅 &nbsp;|&nbsp; Supervisor: VS 藍苑慈</div>
   <div class="slide-counter">14 / 14</div>
 </section>
 </div>
@@ -248,11 +248,11 @@ body.presenter-mode:active{cursor:default;}
   <button id="editBtn" onclick="toggleEditMode()">✎ Edit</button>
   <span class="edit-status" id="editStatus">Editing…</span>
 </div>
-<div class="kbd-hint">↑ ↓ / Space / 投影筆 換頁 · P 簡報模式 · 雙擊看原文 · 🔍 看重點</div>
+<div class="kbd-hint">↑ ↓ / Space / clicker to navigate  ·  P presenter mode  ·  double-click for source  ·  🔍 Spotlight</div>
 
 <div class="modal-overlay" id="sourceModal" onclick="if(event.target===this)closeModal('sourceModal')">
   <div class="modal"><button class="modal-close" onclick="closeModal('sourceModal')">&times;</button>
-    <div class="modal-label" id="sourceModalLabel">Original Text · 原文</div>
+    <div class="modal-label" id="sourceModalLabel">Original Text</div>
     <div id="sourceModalBody"></div>
   </div>
 </div>
@@ -291,7 +291,7 @@ document.addEventListener('dblclick',e=>{
   if(!blk)return;const st=blk.querySelector(':scope > .source-text');if(!st)return;
   window.getSelection().removeAllRanges();
   const para=st.getAttribute('data-type')==='paraphrase';
-  document.getElementById('sourceModalLabel').textContent=para?'Source Text (Paraphrased) · 摘要':'Original Text · 原文';
+  document.getElementById('sourceModalLabel').textContent=para?'Source Text (Paraphrased)':'Original Text';
   document.getElementById('sourceModalBody').innerHTML=st.innerHTML;
   document.getElementById('sourceModal').classList.add('show');
 });
