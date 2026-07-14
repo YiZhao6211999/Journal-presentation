@@ -17,12 +17,6 @@ OCC  = "Journal Reading · Morning Conference"
 def f(x): return os.path.join(FIG, x)
 
 # ---- render assets ----
-R.bignum_png(f("case_snapshot.png"), [
-    ("Stage IVB", "T4aN2bM1b\ntransverse colon", "navy"),
-    ("BRAF-mut", "RAS wild-type\nUGT1A1 het.", "gold"),
-    ("3 wks", "survival after\nadmission (LM)", "red"),
-], title="63-year-old man · poorly-differentiated adenocarcinoma")
-
 R.barh_png(f("sensitivity.png"),
     ["Gadolinium MRI", "CSF cytology", "Either test positive"],
     [82, 87, 100],
