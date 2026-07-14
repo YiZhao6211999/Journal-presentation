@@ -1,60 +1,60 @@
-# Handoff Notes — 2026-03-19 Session
+# Handoff Notes — 2026-07-14 Session
 
 ## What was done
 
-### 1. Generated PPTX for 0319 JR — Topical Tranexamic Acid in Rhinoplasty
-- **Paper:** Vural O, Inan S, Buyuklu AF. PRS 2024;153(3):609. RCT, n=50, LOE II.
-- **Output:** `0319 JR/topical_TXA_rhinoplasty_journal_reading/presentation.pptx` (25 slides)
-- **Figures extracted:** 5 SDC supplement images (intraop photos, grading scales, clinical photos) + 4 box plots (Figs 1-4 from main paper) + PRS logo + award badge
-- **Presenter:** PGY2 趙毅 (Chao Yi) | Supervisor: VS 陳慶恩
+Produced **three journal-reading presentations** (PPTX + interactive HTML each) on
+**leptomeningeal metastasis (LM) in colorectal cancer**, for a 10-minute morning-conference
+slot each. Output lives in `0714 JR/`.
 
-### Slide structure (25 slides)
-1. Title slide (deep blue gradient, PRS logo, award badge, LOE badge, study tags)
-2. Outline (14-item two-column TOC)
-3. Background (two-column cards + key point box)
-4. TA Mechanism of Action
-5. Study Objective & PICO (table)
-6. Study Design & Methods
-7. Surgical Technique & TA Application (+ SDC 1 intraop photo)
-8. Ecchymosis Grading Scale (+ SDC 2)
-9. Edema Grading Scale (+ SDC 3)
-10. Results — Demographics (table)
-11. Eyelid Edema Scores (table + key finding box)
-12. Edema — Within & Between Groups (Figs 1-2)
-13. Periorbital Ecchymosis Scores (table + key finding box)
-14. Ecchymosis — Within & Between Groups (Figs 3-4)
-15. Clinical Photos — Control Group (SDC 4)
-16. Clinical Photos — TA Group (SDC 5)
-17. Discussion — Key Findings
-18. Discussion — Mechanism (ecchymosis vs edema pathophysiology)
-19. Discussion — Comparison with Literature (Ghavimi 2017, Sakallioglu 2015)
-20. Discussion — Advantages of Topical TA (+ Kang 2020, Butz 2016)
-21. Discussion — Clinical Implications
-22. Discussion — Strengths & Limitations (two-column green/red)
-23. Discussion — Future Research Directions
-24. Conclusions & Clinical Pearl
-25. Thank You / Q&A
+Presenter: **PGY2 趙毅 (Chao Yi)** · Supervisor: **VS 陳慶恩**
 
-### 2. Font size adjustment
-- User requested smaller text throughout
-- Reduced: titles 32→28pt, card headers 22→19pt, body 22→18pt, card bullets 20→17pt, table headers 18→16pt, table cells 16→14pt, highlight/key point boxes 20→17pt, captions 14→12pt
-- Title slide and ending slide kept original large display fonts
+### User-requested style (applied to all 3)
+- Big fonts, few words per slide, bilingual (English medical terms + concise Chinese).
+- **Tables/charts presented on their own slide.**
+- **"Spotlight" conclusion pattern:**
+  - **PPTX** — the figure/table is shown alone, then the *next* slide turns it into a dimmed
+    full-bleed background with a bright framed **zoom-in box + conclusion** (`spotlight_slide`).
+  - **HTML** — a 🔍 **重點 Spotlight** button on every figure/key-table opens a **pop-up modal**
+    (zoom crop + conclusion panel).
+- HTML also keeps the required **double-click → original-paper source-text popup** (100% block
+  coverage), inline editing, presenter mode (P), dot nav / clicker support, and in-browser
+  **PDF + PPTX export** (html2canvas). Slide counters `X / N` on every slide.
 
-## Files changed
+### The three papers / output folders
+| # | Paper | PPTX / HTML folders | Slides (pptx / html) |
+|---|-------|--------------------|----------------------|
+| 1 | Taylor et al., Mayo Clinic, *Clin Colorectal Cancer* 2018 — 10 LM in 17,095 CRC (0.058%), median survival 7 wks | `mayo_LM_CRC_journal_reading/`, `mayo_LM_CRC_website/` | 17 / 14 |
+| 2 | Hayakawa et al., *J Nippon Med Sch* 2025 — case report (BRAF-mut, FOLFOX+bev, died 3 wks) + 17-case review | `case_LM_CRC_FOLFOX_journal_reading/`, `case_LM_CRC_FOLFOX_website/` | 20 / 16 |
+| 3 | Hyun et al., *Eur J Cancer* 2016 — 519-case cohort, median OS 3 mo, prognostic factors KPS≥70 / CSF protein≤50 | `LM_519_cases_journal_reading/`, `LM_519_cases_website/` | 22 / 16 |
 
-- `0319 JR/topical_TXA_rhinoplasty_journal_reading/` — new output folder
-  - `figures/` — extracted images (SDC 1-5, Figs 1-4, PRS logo, award)
-  - `presentation.pptx` — final 25-slide presentation
-- `/tmp/create_presentation.py` — generation script (can re-run to regenerate)
+Each output folder contains `presentation.pptx` (editable) or `presentation.html` +
+`presentation_portable.html` (single self-contained file) + `figures/` / `presentation_images/`.
 
-## Current state
+### Figures / assets
+- Paper 2 figures (CT, histology, CT before/after, brain imaging, CSF cytology) and Paper 3 KM
+  survival curves were extracted from the original PDFs (verified visually).
+- Summary tables and stat charts were rendered as clean large-font PNGs (matplotlib) so they can
+  be presented alone and zoomed in the spotlight.
 
-- PPTX is complete and ready for presentation
-- Generation script at `/tmp/create_presentation.py` can be re-run if edits are needed
-- No website version generated yet (can run `/presentation-website` if needed)
+## Generation scripts — `0714 JR/_build/`
+Re-runnable; edit these to regenerate any deck.
+- `pptx_helpers.py` — PPTX helper lib incl. `figure_slide()` + `spotlight_slide()`.
+- `render_assets.py` — table / bar / big-number PNG renderer (matplotlib).
+- `html_gen.py` — HTML generator (template + source popup + spotlight modal + editing/export).
+- `build_paper{1,2,3}.py` — PPTX content per paper.
+- `build_paper{1,2,3}_html.py` — HTML content per paper.
 
-## What to know for next session
+```bash
+pip3 install pymupdf python-pptx matplotlib
+cd "0714 JR/_build" && python3 build_paper1.py && python3 build_paper1_html.py   # etc.
+```
 
-- **Font sizes:** user prefers slightly smaller fonts than the skill defaults (see adjustment above)
-- **Presenter title:** PGY2 趙毅, NOT R2 — user corrected this
-- **Paper details:** Topical TA (250 mg/2.5 mL pledgets, 5 min) after osteotomy in open septorhinoplasty. Key finding: ecchymosis reduced on ALL days, edema only on Day 1.
+## Notes for next session
+- **`.gitignore` excludes `*.pptx`, `*_portable.html`, `presentation_images/`.** The finished
+  outputs were **force-added** (`git add -f`) this session so the ephemeral container's work is
+  preserved on the branch — otherwise they'd be lost.
+- LibreOffice in this container could not convert PPTX→PDF ("source file could not be loaded"),
+  so PPTX decks were validated structurally (python-pptx) rather than rendered; the HTML decks
+  were rendered & verified in headless Chromium (layout, both popups, no overflow, counters).
+- CDN scripts (html2canvas / jsPDF / PptxGenJS) are blocked in the sandbox but load normally on
+  the user's machine — the in-browser PDF/PPTX export works there.

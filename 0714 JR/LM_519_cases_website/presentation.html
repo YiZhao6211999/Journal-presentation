@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leptomeningeal Metastasis: Clinical Experience of 519 Cases</title>
+<script src="https://cdn.jsdelivr.net/gh/gitbrent/PptxGenJS@3.12.0/dist/pptxgen.bundle.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<style>
+:root{
+  --primary:#1B4D3E; --primary-light:#2E5B9A; --accent:#B4530A;
+  --success:#1E7D4F; --gold:#D9A406; --text:#1E293B; --muted:#64748B;
+  --bg:#F6F8FB; --card:#FFFFFF; --border:#D5DEEA; --lblue:#E8F0FA;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:19px;scroll-behavior:smooth;}
+body{font-family:-apple-system,"Segoe UI","Noto Sans TC","PingFang TC",Roboto,Arial,sans-serif;
+  color:var(--text);background:#0d1a2b;}
+.deck{scroll-snap-type:y mandatory;overflow-y:scroll;height:100vh;}
+.slide{scroll-snap-align:start;min-height:100vh;height:100vh;width:100%;position:relative;
+  display:flex;flex-direction:column;padding:3.2rem 3.6rem 2.4rem;background:var(--bg);overflow:hidden;}
+/* progress + nav */
+.progress-bar{position:fixed;top:0;left:0;height:4px;background:var(--gold);z-index:60;width:0;transition:width .2s;}
+.nav{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:55;display:flex;flex-direction:column;gap:9px;}
+.dot{width:11px;height:11px;border-radius:50%;border:none;background:#c3cede;cursor:pointer;padding:0;transition:.2s;}
+.dot:hover{transform:scale(1.35);}
+.dot.active{background:var(--primary);transform:scale(1.3);}
+/* title slide */
+.title-slide{background:linear-gradient(135deg,#16294a 0%,#1B365D 55%,#2E5B9A 100%);color:#fff;
+  justify-content:center;border-left:14px solid var(--gold);}
+.title-occasion{color:var(--gold);font-weight:700;font-size:1.05rem;letter-spacing:.5px;margin-bottom:1.4rem;}
+.title-main{font-size:2.7rem;line-height:1.18;font-weight:800;max-width:92%;}
+.title-authors{margin-top:1.8rem;font-style:italic;color:var(--lblue);font-size:1.15rem;}
+.title-journal{margin-top:.5rem;color:#B8C9E0;font-size:1rem;}
+.title-tags{margin-top:1.7rem;display:flex;gap:.7rem;flex-wrap:wrap;}
+.ttag{background:var(--primary-light);border:1px solid var(--gold);color:#fff;font-weight:700;
+  font-size:.85rem;padding:.4rem .9rem;border-radius:20px;}
+.title-presenter{margin-top:2.4rem;padding-top:1.3rem;border-top:1px solid #4A6A93;color:#9FB4D1;font-size:1rem;}
+.title-presenter b{color:#fff;}
+/* section header */
+.section-header{font-size:1.85rem;font-weight:800;color:var(--primary);padding-bottom:.7rem;
+  border-bottom:3px solid var(--gold);margin-bottom:1.5rem;flex:0 0 auto;}
+.sh-sub{font-size:1.05rem;color:var(--muted);font-weight:600;margin-left:.5rem;}
+.slide-inner{flex:1 1 auto;display:flex;flex-direction:column;gap:1.1rem;justify-content:center;min-height:0;}
+.center-inner{align-items:center;justify-content:center;}
+/* cards */
+.card{background:var(--card);border:1px solid var(--border);border-left:6px solid var(--primary-light);
+  border-radius:12px;padding:1.3rem 1.6rem;box-shadow:0 2px 10px rgba(20,40,80,.06);position:relative;}
+.card ul{list-style:none;display:flex;flex-direction:column;gap:.85rem;}
+.card li{font-size:1.28rem;line-height:1.4;padding-left:1.6rem;position:relative;}
+.card li::before{content:"▸";color:var(--gold);font-weight:800;position:absolute;left:0;}
+.card li b{color:var(--primary);}
+.sig,.card li .sig{color:var(--accent);font-weight:800;}
+.pos{color:var(--success);font-weight:800;}
+/* key point / highlight */
+.key-point{background:var(--primary);color:#fff;border-radius:12px;padding:1.15rem 1.5rem;
+  font-size:1.28rem;line-height:1.4;position:relative;border-left:7px solid var(--gold);}
+.key-point .kp-label{color:var(--gold);font-weight:800;margin-right:.4rem;}
+.highlight-box{background:#FDF6E3;border-radius:12px;padding:1.05rem 1.4rem;font-size:1.2rem;line-height:1.4;
+  border-left:7px solid var(--gold);position:relative;}
+.hl-label{color:var(--accent);font-weight:800;margin-right:.35rem;}
+/* figure */
+.figure-container{position:relative;background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:1.1rem;text-align:center;max-width:88%;box-shadow:0 3px 14px rgba(20,40,80,.08);}
+.figure-container img{max-width:100%;max-height:60vh;border-radius:8px;}
+.figure-caption{margin-top:.8rem;color:var(--muted);font-size:.92rem;font-style:italic;}
+.spot-btn{position:absolute;top:-17px;right:18px;z-index:6;background:var(--gold);color:#3a2c00;border:none;
+  font-weight:800;font-size:.85rem;padding:.4rem .85rem;border-radius:20px;cursor:pointer;box-shadow:0 3px 9px rgba(0,0,0,.28);}
+.spot-btn:hover{filter:brightness(1.07);}
+/* tables */
+.table-wrap{position:relative;background:var(--card);border-radius:14px;padding:1.1rem;max-width:96%;
+  box-shadow:0 3px 14px rgba(20,40,80,.08);overflow-x:auto;}
+.data-table{border-collapse:collapse;width:100%;font-size:1.12rem;}
+.data-table th{background:var(--primary);color:#fff;font-weight:700;padding:.75rem .8rem;text-align:center;}
+.data-table td{padding:.65rem .8rem;border-bottom:1px solid #e6ecf4;text-align:center;}
+.data-table tbody tr:nth-child(even){background:var(--lblue);}
+.data-table td.sig{color:var(--accent);font-weight:800;background:#FBE6E6;}
+.data-table td.hi{color:#8A6A00;font-weight:800;background:#FCF3D8;}
+.data-table td.gd{color:var(--success);font-weight:800;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;}
+/* source hint */
+.has-source{cursor:zoom-in;}
+.card.has-source,.key-point,.highlight-box,.figure-container,.table-wrap{}
+.has-source::after,.card::after,.key-point::after,.highlight-box::after{
+  content:"double-click → 原文 source";position:absolute;bottom:6px;right:12px;font-size:.62rem;
+  color:var(--muted);opacity:0;transition:.2s;pointer-events:none;font-style:italic;}
+.card:hover::after,.key-point:hover::after,.highlight-box:hover::after,.table-wrap:hover::after{opacity:.55;}
+.figure-container.has-source::after{position:absolute;bottom:4px;}
+.source-text{display:none;}
+/* outline */
+.outline-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 2.4rem;align-content:center;flex:1;}
+.outline-item{display:flex;align-items:center;gap:1rem;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.9rem 1.2rem;box-shadow:0 2px 8px rgba(20,40,80,.05);}
+.outline-num{flex:0 0 auto;width:2.3rem;height:2.3rem;border-radius:50%;background:var(--primary-light);color:#fff;
+  font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
+.outline-text{font-size:1.22rem;font-weight:700;color:var(--text);}
+/* ending */
+.ending-slide{background:linear-gradient(135deg,#16294a,#1B365D 60%,#2E5B9A);color:#fff;
+  align-items:center;justify-content:center;text-align:center;border-left:14px solid var(--gold);}
+.ending-title{font-size:4rem;font-weight:800;}
+.ending-subtitle{font-size:1.5rem;color:var(--lblue);margin-top:.6rem;}
+.ending-pearl{margin-top:2.2rem;background:var(--primary-light);border:1px solid var(--gold);border-radius:14px;
+  padding:1.1rem 1.8rem;font-size:1.15rem;font-weight:700;max-width:70%;}
+.ending-pearl .kp-label{color:var(--gold);font-weight:800;margin-right:.4rem;}
+.ending-info{margin-top:2rem;color:#9FB4D1;font-size:1rem;}
+/* counter */
+.slide-counter{position:absolute;bottom:14px;right:20px;font-size:14px;color:var(--muted);opacity:.65;}
+.title-slide .slide-counter,.ending-slide .slide-counter{color:#8AA4C8;}
+/* buttons */
+.download-btn{position:fixed;z-index:56;background:var(--primary);color:#fff;border:none;border-radius:24px;
+  padding:.6rem 1.05rem;font-weight:700;font-size:.85rem;cursor:pointer;display:flex;align-items:center;gap:.4rem;
+  box-shadow:0 3px 10px rgba(0,0,0,.2);}
+.download-btn:hover{background:var(--primary-light);}
+#pdfBtn{right:20px;bottom:20px;} #pptxBtn{right:20px;bottom:70px;}
+.edit-toolbar{position:fixed;left:20px;bottom:20px;z-index:56;display:flex;gap:.5rem;align-items:center;}
+.edit-toolbar button{background:var(--primary);color:#fff;border:none;border-radius:24px;padding:.55rem 1rem;
+  font-weight:700;font-size:.85rem;cursor:pointer;}
+.edit-status{font-size:.75rem;color:#fff;background:rgba(0,0,0,.4);padding:.3rem .6rem;border-radius:12px;display:none;}
+.kbd-hint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:54;color:var(--muted);
+  font-size:.72rem;background:rgba(255,255,255,.8);padding:.3rem .8rem;border-radius:12px;}
+/* modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(10,20,35,.82);z-index:100;display:none;
+  align-items:center;justify-content:center;padding:3vh 3vw;}
+.modal-overlay.show{display:flex;}
+.modal{background:#fff;border-radius:16px;max-width:1000px;width:100%;max-height:92vh;overflow:auto;
+  padding:1.8rem 2rem;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.5);}
+.modal-close{position:absolute;top:12px;right:16px;border:none;background:none;font-size:1.9rem;cursor:pointer;color:var(--muted);}
+.modal-label{color:var(--primary);font-weight:800;font-size:1.15rem;margin-bottom:.9rem;border-bottom:2px solid var(--gold);
+  padding-bottom:.5rem;}
+.modal blockquote{font-size:1.15rem;line-height:1.6;color:var(--text);border-left:4px solid var(--gold);
+  padding:.4rem 0 .4rem 1.2rem;background:#FBFCFE;}
+/* spotlight modal */
+.spot-modal{max-width:1150px;display:grid;grid-template-columns:1.15fr 1fr;gap:1.5rem;align-items:center;}
+.spot-zoom{text-align:center;}
+.spot-zoom img{max-width:100%;max-height:74vh;border:4px solid var(--gold);border-radius:10px;}
+.spot-info h3{color:var(--gold);font-size:1.3rem;margin-bottom:1rem;}
+.spot-info ul{list-style:none;display:flex;flex-direction:column;gap:1rem;}
+.spot-info li{font-size:1.3rem;line-height:1.4;padding-left:1.7rem;position:relative;color:var(--text);font-weight:600;}
+.spot-info li::before{content:"●";color:var(--gold);position:absolute;left:0;}
+.spot-panel{background:var(--primary);color:#fff;border-radius:14px;padding:1.6rem 1.7rem;border-left:8px solid var(--gold);}
+.spot-panel li{color:#fff;}
+@media(max-width:820px){.spot-modal{grid-template-columns:1fr;}.title-main{font-size:1.9rem;}}
+/* edit mode */
+body.edit-mode [contenteditable="true"]{outline:1.5px dashed var(--primary-light);outline-offset:3px;border-radius:4px;}
+body.edit-mode [contenteditable="true"]:focus{outline:2px solid var(--gold);background:rgba(217,164,6,.08);}
+body.edit-mode .figure-container{outline:1.5px dashed var(--accent);}
+/* presenter mode */
+body.presenter-mode .download-btn,body.presenter-mode .edit-toolbar,body.presenter-mode .kbd-hint,
+body.presenter-mode .spot-btn{display:none !important;}
+body.presenter-mode{cursor:none;}
+body.presenter-mode:active{cursor:default;}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);color:#fff;
+  padding:.7rem 1.3rem;border-radius:24px;z-index:120;font-size:.85rem;opacity:0;transition:.3s;pointer-events:none;background:#12233b;}
+.toast.show{opacity:1;}
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s;}
+.fade-in.visible{opacity:1;transform:none;}
+@media print{.nav,.progress-bar,.download-btn,.edit-toolbar,.kbd-hint,.spot-btn,.slide-counter,.toast{display:none!important;}
+  .slide{page-break-after:always;height:100vh;}}
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<div class="deck" id="deck">
+<section class="slide title-slide">
+  <div class="title-occasion">Journal Reading · 晨會報告</div>
+  <h1 class="title-main">Leptomeningeal Metastasis: Clinical Experience of 519 Cases</h1>
+  <div class="title-authors">Hyun J-W, Jeong IH, Joung A, Cho HJ, Kim S-H, Kim HJ.</div>
+  <div class="title-journal">European Journal of Cancer · 2016;56:107–114</div>
+  <div class="title-tags"><span class="ttag">Retrospective cohort</span><span class="ttag">n = 519</span><span class="ttag">10-year single-centre</span><span class="ttag">MRI era</span></div>
+  <div class="title-presenter"><span class="presenter-info">Presenter: <b>PGY2 趙毅 (Chao Yi)</b>
+     &nbsp;&nbsp;|&nbsp;&nbsp; Supervisor: <b>VS 陳慶恩</b></span></div>
+  <div class="slide-counter">1 / 16</div>
+</section>
+<section class="slide">
+  <div class="section-header">Outline <span class="sh-sub">簡報大綱</span></div>
+  <div class="outline-grid"><div class="outline-item"><span class="outline-num">1</span><span class="outline-text">Background &amp; aim</span></div><div class="outline-item"><span class="outline-num">2</span><span class="outline-text">Methods</span></div><div class="outline-item"><span class="outline-num">3</span><span class="outline-text">Cohort overview</span></div><div class="outline-item"><span class="outline-num">4</span><span class="outline-text">Primary tumors</span></div><div class="outline-item"><span class="outline-num">5</span><span class="outline-text">Symptoms &amp; diagnosis</span></div><div class="outline-item"><span class="outline-num">6</span><span class="outline-text">Treatment &amp; survival</span></div><div class="outline-item"><span class="outline-num">7</span><span class="outline-text">Prognostic factors</span></div><div class="outline-item"><span class="outline-num">8</span><span class="outline-text">Discussion &amp; take-home</span></div></div>
+  <div class="slide-counter">2 / 16</div>
+</section>
+<section class="slide">
+  <div class="section-header">Background <span class="sh-sub">01 · 背景</span></div>
+  <div class="slide-inner "><div class="card "><ul><li><b>LM</b> = 惡性細胞多灶散佈到腦膜與 CSF — 毀滅性併發症。</li><li>隨癌症存活延長與 MRI 更靈敏，診斷越來越多。</li><li><span class="sig">先前系列樣本小或僅限單一腫瘤。</span></li><li>本研究：519 例 — MRI 時代最大的 LM 世代。</li></ul><div class="source-text"><blockquote>Leptomeningeal metastasis (LM) is a devastating complication of systemic cancer, reflecting multifocal seeding of the leptomeninges and cerebrospinal fluid (CSF) by malignant cells. ... the results of previous studies were limited by small sample sizes and/or focusing on restricted primary tumor types.</blockquote></div></div><div class="key-point"><strong><span class="kp-label">AIM</span> 描述 LM 臨床特徵並找出有利的預後因子。</strong><div class="source-text" data-type="paraphrase"><blockquote>We sought to determine the clinical characteristics of such patients and identify favorable prognostic factors upon treatment.</blockquote></div></div></div>
+  <div class="slide-counter">3 / 16</div>
+</section>
+<section class="slide">
+  <div class="section-header">Methods <span class="sh-sub">02 · 方法</span></div>
+  <div class="slide-inner "><div class="card "><ul><li><b>設計:</b> 單中心回溯性世代，韓國國家癌症中心。</li><li><b>期間:</b> 2005/9 – 2014/12；519 例符合條件。</li><li><b>診斷:</b> CSF cytology 陽性、MRI 顯示 LM、或臨床判斷。</li><li><b>分析:</b> Kaplan–Meier + Cox regression 分析總存活。</li></ul><div class="source-text"><blockquote>We included patients newly diagnosed with LM during a 10-year period, between September 2005 and December 2014. ... Diagnosis of LM was made via positive CSF cytology (malignant cells), MRI scans showing LM, and/or the clinical judgment of physicians.</blockquote></div></div></div>
+  <div class="slide-counter">4 / 16</div>
+</section>
+<section class="slide">
+  <div class="section-header">Cohort overview <span class="sh-sub">03 · 519 例</span></div>
+  <div class="slide-inner center-inner"><div class="figure-container has-source has-spotlight" data-zoom="presentation_images/overview.png" data-zlabel="整體概況" data-zpoints="519 例 LM，橫跨 10 年||中位年齡 56 歲，中位 KPS 60||中位總存活 3 個月"><button class="spot-btn" onclick="openSpotlight(this,event)">🔍 重點 Spotlight</button><img src="presentation_images/overview.png" alt="MRI 時代最大的 LM 系列 — 中位總存活僅 3 個月。"><div class="figure-caption">MRI 時代最大的 LM 系列 — 中位總存活僅 3 個月。</div><div class="source-text" data-type="paraphrase"><blockquote>A total of 519 patients were enrolled ... the median age of LM onset was 56 years ... the median KPS at LM diagnosis was 60 ... Median overall survival was 3 months.</blockquote></div></div></div>
+  <div class="slide-counter">5 / 16</div>
+</section>
+<section class="slide">
+  <div class="section-header">Primary tumors <span class="sh-sub">04 · 原發腫瘤</span></div>
+  <div class="slide-inner center-inner"><div class="figure-container has-source has-spotlight" data-zoom="presentation_images/primary_zoomcrop.png" data-zlabel="亞洲的分布特徵" data-zpoints="肺癌 64%（n=334），NSCLC 腺癌最多||乳癌 18%、腸胃道 8%（大腸僅 5 例）||西方世代以乳癌為主 — 種族差異"><button class="spot-btn" onclick="openSpotlight(this,event)">🔍 重點 Spotlight</button><img src="presentation_images/primary.png" alt="肺癌占 64% — 多為 NSCLC 腺癌。"><div class="figure-caption">肺癌占 64% — 多為 NSCLC 腺癌。</div><div class="source-text" data-type="paraphrase"><blockquote>the most common primary tumor was lung cancer (n=334, 64%) followed by breast cancer (n=96, 18%) and gastrointestinal cancer (n=39, 8%). ... previous studies on LM in Western countries found that breast cancer was the most common primary solid tumor.</blockquote></div></div></div>
+  <div class="slide-counter">6 / 16</div>
+</section>
+<section class="slide">
+  <div class="section-header">Presenting symptoms <span class="sh-sub">05 · 臨床表現</span></div>
+  <div class="slide-inner center-inner"><div class="figure-container has-source has-spotlight" data-zoom="presentation_images/symptoms3.png" data-zlabel="反映多灶神經軸侵犯" data-zpoints="大腦症狀（頭痛）79%||後顱窩 / 腦神經 29%；脊髓 13%||2% 無症狀 — 篩檢時意外發現"><button class="spot-btn" onclick="openSpotlight(this,event)">🔍 重點 Spotlight</button><img src="presentation_images/symptoms3.png" alt="以大腦症狀（頭痛）為主；僅 2% 無症狀（意外發現）。"><div class="figure-caption">以大腦症狀（頭痛）為主；僅 2% 無症狀（意外發現）。</div><div class="source-text" data-type="paraphrase"><blockquote>The most common clinical presentations were cerebral symptoms such as headache (79%), followed by posterior fossa symptoms including various cranial neuropathies (29%) and spinal cord/root symptoms (13%). Eleven (2%) patients were asymptomatic at diagnosis.</blockquote></div></div></div>
+  <div class="slide-counter">7 / 16</div>
+</section>
+<section class="slide">
+  <div class="section-header">How LM was diagnosed <span class="sh-sub">05 · 診斷方式</span></div>
+  <div class="slide-inner center-inner"><div class="figure-container has-source has-spotlight" data-zoom="presentation_images/diagnosis3_zoomcrop.png" data-zlabel="MRI 與 CSF 互補" data-zpoints="42% 需兩者皆陽性才確診||35% 僅 MRI 陽性 vs 22% 僅 CSF 陽性||任一單獨都不足 — 應合併使用"><button class="spot-btn" onclick="openSpotlight(this,event)">🔍 重點 Spotlight</button><img src="presentation_images/diagnosis3.png" alt="MRI 單獨診斷 35%、CSF 單獨 22% — 兩者互補。"><div class="figure-caption">MRI 單獨診斷 35%、CSF 單獨 22% — 兩者互補。</div><div class="source-text" data-type="paraphrase"><blockquote>The diagnosis of LM was established by both CSF cytology and MRI in 42% of the 519 cases, by CSF cytology alone in 22%, and by MRI alone in 35%.</blockquote></div></div></div>
+  <div class="slide-counter">8 / 16</div>
+</section>
+<section class="slide">
+  <div class="section-header">CSF profile <span class="sh-sub">05 · CSF 發現</span></div>
+  <div class="slide-inner center-inner"><div class="figure-container has-source has-spotlight" data-zoom="presentation_images/csf.png" data-zlabel="CSF 的典型變化" data-zpoints="惡性細胞學 68%||蛋白升高（&gt;50 mg/dl）59%||白血球增多 46%、壓力升高 38%"><button class="spot-btn" onclick="openSpotlight(this,event)">🔍 重點 Spotlight</button><img src="presentation_images/csf.png" alt="68% 惡性細胞學；59% 蛋白升高 — 蛋白具預後意義。"><div class="figure-caption">68% 惡性細胞學；59% 蛋白升高 — 蛋白具預後意義。</div><div class="source-text" data-type="paraphrase"><blockquote>Cytology was malignant in 68%, opening pressure was increased in 38%, leucocytes were elevated in 46%, protein was elevated in 59%, and glucose was decreased in 25%.</blockquote></div></div></div>
+  <div class="slide-counter">9 / 16</div>
+</section>
+<section class="slide">
+  <div class="section-header">Median survival by treatment <span class="sh-sub">06 · 治療與存活</span></div>
+  <div class="slide-inner center-inner"><div class="figure-container has-source has-spotlight" data-zoom="presentation_images/survival_tx_zoomcrop.png" data-zlabel="合併治療最佳" data-zpoints="化療 + 放療 → 5 個月（最長）||單獨化療或放療 → 各 3 個月||僅支持性治療 → 1 個月（p&lt;0.001）"><button class="spot-btn" onclick="openSpotlight(this,event)">🔍 重點 Spotlight</button><img src="presentation_images/survival_tx.png" alt="化療 + 放療存活最長（5 個月）；僅支持性治療 1 個月。"><div class="figure-caption">化療 + 放療存活最長（5 個月）；僅支持性治療 1 個月。</div><div class="source-text" data-type="paraphrase"><blockquote>Patients treated with both chemotherapy and radiation (5 months) revealed the highest median overall survival than patients treated with chemotherapy (3 months), radiotherapy alone (3 months), or best supportive care (1 month) (p &lt; 0.001).</blockquote></div></div></div>
+  <div class="slide-counter">10 / 16</div>
+</section>
+<section class="slide">
+  <div class="section-header">Overall survival <span class="sh-sub">07 · 總存活</span></div>
+  <div class="slide-inner center-inner"><div class="figure-container has-source has-spotlight" data-zoom="presentation_images/fig1_KM_overall_zoomcrop.png" data-zlabel="中位存活：3 個月" data-zpoints="整體中位 OS 3 個月（95% CI 2.7–3.3）||6 個月存活 28%；1 年存活 10%||追蹤結束時 97%（506/519）已死亡"><button class="spot-btn" onclick="openSpotlight(this,event)">🔍 重點 Spotlight</button><img src="presentation_images/fig1_KM_overall.png" alt="Fig 1：整體世代 — 中位存活 3 個月（95% CI 2.7–3.3）；506/519 死亡。"><div class="figure-caption">Fig 1：整體世代 — 中位存活 3 個月（95% CI 2.7–3.3）；506/519 死亡。</div><div class="source-text" data-type="paraphrase"><blockquote>Median overall survival for the entire cohort was 3 months (95% confidence interval 2.7–3.3 months). ... The 6-month survival rate was 28% ... The 1-year survival rate was 10%.</blockquote></div></div></div>
+  <div class="slide-counter">11 / 16</div>
+</section>
+<section class="slide">
+  <div class="section-header">Survival by lung histology <span class="sh-sub">07 · 肺癌分型</span></div>
+  <div class="slide-inner center-inner"><div class="figure-container has-source has-spotlight" data-zoom="presentation_images/fig3_KM_lung.png" data-zlabel="NSCLC 優於 SCLC" data-zpoints="NSCLC 中位存活 3 個月||SCLC 僅 1 個月（p&lt;0.001）||肺癌內唯一顯著的組間差異"><button class="spot-btn" onclick="openSpotlight(this,event)">🔍 重點 Spotlight</button><img src="presentation_images/fig3_KM_lung.png" alt="Fig 3：NSCLC 3 個月 vs SCLC 1 個月（log-rank p&lt;0.001）。"><div class="figure-caption">Fig 3：NSCLC 3 個月 vs SCLC 1 個月（log-rank p&lt;0.001）。</div><div class="source-text" data-type="paraphrase"><blockquote>the median overall survival for patients with non-small cell lung cancer was 3 months compared to 1 month for patients with small cell lung cancer (p &lt; 0.001).</blockquote></div></div></div>
+  <div class="slide-counter">12 / 16</div>
+</section>
+<section class="slide">
+  <div class="section-header">Prognostic factors <span class="sh-sub">08 · 預後因子</span></div>
+  <div class="slide-inner center-inner"><div class="figure-container has-source has-spotlight" data-zoom="presentation_images/prognostic_zoomcrop.png" data-zlabel="三個關鍵因子" data-zpoints="KPS ≥ 70 → HR 0.6（p&lt;0.001）||CSF 蛋白 ≤ 50 mg/dl → HR 0.7（p=0.002）||接受積極治療 → HR 0.5（p&lt;0.001）"><button class="spot-btn" onclick="openSpotlight(this,event)">🔍 重點 Spotlight</button><img src="presentation_images/prognostic.png" alt="三個因子在多變量分析中維持顯著。"><div class="figure-caption">三個因子在多變量分析中維持顯著。</div><div class="source-text" data-type="paraphrase"><blockquote>CSF protein level ≤50 mg/dl, KPS ≥70 at the time of LM diagnosis, and the application of active treatment continued to be significant upon multivariate analysis.</blockquote></div></div></div>
+  <div class="slide-counter">13 / 16</div>
+</section>
+<section class="slide">
+  <div class="section-header">Discussion <span class="sh-sub">09 · 討論</span></div>
+  <div class="slide-inner "><div class="card "><ul><li><b>中位 3 個月</b> 與 MRI 時代報告（0.7–4.8 個月）一致。</li><li><b>亞洲 vs 西方:</b> 此處以肺癌為主，西方以乳癌為主。</li><li><b>CSF 蛋白 ≤ 50</b> 是獨立、低成本的預後標記。</li><li><b>臨床:</b> 積極治療保留給 performance status 較好的病人。</li></ul><div class="source-text"><blockquote>median survival was 3 months, within the range of previous reports performed in the MRI era (0.7–4.8 months). ... our case series showed that lung cancer was the most common type of primary solid tumor. In contrast, previous studies on LM in Western countries found that breast cancer was the most common ... it seems clinically appropriate to reserve vigorous treatment for patients of relatively good performance status.</blockquote></div></div></div>
+  <div class="slide-counter">14 / 16</div>
+</section>
+<section class="slide">
+  <div class="section-header">Conclusions <span class="sh-sub">11 · 結論</span></div>
+  <div class="slide-inner "><div class="card "><ul><li>MRI 時代最大 LM 世代：中位存活仍僅 3 個月。</li><li>有利因子：<b>KPS ≥ 70、CSF 蛋白 ≤ 50、積極治療</b>。</li><li>MRI 與 CSF cytology 互補 — 應合併使用。</li></ul><div class="source-text"><blockquote>despite enhanced diagnosis via MRI and active treatment, the median survival of patients with LM remained only 3 months. A high KPS and normal CSF protein level at the time of LM diagnosis were shown to be favorable prognostic factors upon treatment.</blockquote></div></div><div class="key-point"><strong><span class="kp-label">PEARL</span> KPS 好 + CSF 蛋白正常 → 提供合併化放療；否則以緩和為主。</strong><div class="source-text" data-type="paraphrase"><blockquote>A high KPS and normal CSF protein level ... could be helpful in guiding therapeutic decisions.</blockquote></div></div></div>
+  <div class="slide-counter">15 / 16</div>
+</section>
+<section class="slide ending-slide">
+  <h1 class="ending-title">Thank You</h1>
+  <div class="ending-subtitle">Questions &amp; Discussion</div>
+  <div class="ending-pearl"><span class="kp-label">Take-home</span> LM 預後仍差（≈3 個月）— KPS、CSF 蛋白與積極治療能辨別誰會受益。</div>
+  <div class="ending-info">PGY2 趙毅 (Chao Yi) &nbsp;|&nbsp; Supervisor: VS 陳慶恩</div>
+  <div class="slide-counter">16 / 16</div>
+</section>
+</div>
+<div class="nav" id="nav"><button class="dot" data-i="0" title="Slide 1"></button><button class="dot" data-i="1" title="Slide 2"></button><button class="dot" data-i="2" title="Slide 3"></button><button class="dot" data-i="3" title="Slide 4"></button><button class="dot" data-i="4" title="Slide 5"></button><button class="dot" data-i="5" title="Slide 6"></button><button class="dot" data-i="6" title="Slide 7"></button><button class="dot" data-i="7" title="Slide 8"></button><button class="dot" data-i="8" title="Slide 9"></button><button class="dot" data-i="9" title="Slide 10"></button><button class="dot" data-i="10" title="Slide 11"></button><button class="dot" data-i="11" title="Slide 12"></button><button class="dot" data-i="12" title="Slide 13"></button><button class="dot" data-i="13" title="Slide 14"></button><button class="dot" data-i="14" title="Slide 15"></button><button class="dot" data-i="15" title="Slide 16"></button></div>
+
+<button class="download-btn" id="pdfBtn" onclick="downloadPDF()">⬇ PDF</button>
+<button class="download-btn" id="pptxBtn" onclick="downloadPPTX()">⬇ PPTX</button>
+<div class="edit-toolbar">
+  <button id="editBtn" onclick="toggleEditMode()">✎ Edit</button>
+  <span class="edit-status" id="editStatus">Editing…</span>
+</div>
+<div class="kbd-hint">↑ ↓ / Space / 投影筆 換頁 · P 簡報模式 · 雙擊看原文 · 🔍 看重點</div>
+
+<div class="modal-overlay" id="sourceModal" onclick="if(event.target===this)closeModal('sourceModal')">
+  <div class="modal"><button class="modal-close" onclick="closeModal('sourceModal')">&times;</button>
+    <div class="modal-label" id="sourceModalLabel">Original Text · 原文</div>
+    <div id="sourceModalBody"></div>
+  </div>
+</div>
+<div class="modal-overlay" id="spotModal" onclick="if(event.target===this)closeModal('spotModal')">
+  <div class="modal spot-modal"><button class="modal-close" onclick="closeModal('spotModal')">&times;</button>
+    <div class="spot-zoom"><img id="spotImg" src="" alt="zoom"></div>
+    <div class="spot-panel"><h3 id="spotLabel"></h3><ul id="spotPoints"></ul></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<input type="file" id="imageUploadInput" accept="image/*" style="display:none;">
+<script>
+const deck=document.getElementById('deck');
+const slides=[...document.querySelectorAll('.slide')];
+const dots=[...document.querySelectorAll('.dot')];
+function current(){let i=Math.round(deck.scrollTop/window.innerHeight);return Math.max(0,Math.min(slides.length-1,i));}
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:'smooth'});}
+deck.addEventListener('scroll',()=>{const i=current();dots.forEach((d,k)=>d.classList.toggle('active',k===i));
+  document.getElementById('progressBar').style.width=((i)/(slides.length-1)*100)+'%';},{passive:true});
+dots.forEach(d=>d.addEventListener('click',()=>go(+d.dataset.i)));
+document.addEventListener('keydown',e=>{
+  if(document.activeElement&&document.activeElement.isContentEditable)return;
+  if(['ArrowDown','ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(current()+1);}
+  else if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(current()-1);}
+  else if(e.key==='Home'){e.preventDefault();go(0);}else if(e.key==='End'){e.preventDefault();go(slides.length-1);}
+});
+// fade-in
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:.15});
+document.querySelectorAll('.fade-in').forEach(el=>io.observe(el));
+dots[0]&&dots[0].classList.add('active');
+// ---- source popup (double click) ----
+document.addEventListener('dblclick',e=>{
+  if(document.body.classList.contains('edit-mode'))return;
+  const blk=e.target.closest('.card,.key-point,.highlight-box,.figure-container,.table-wrap');
+  if(!blk)return;const st=blk.querySelector(':scope > .source-text');if(!st)return;
+  window.getSelection().removeAllRanges();
+  const para=st.getAttribute('data-type')==='paraphrase';
+  document.getElementById('sourceModalLabel').textContent=para?'Source Text (Paraphrased) · 摘要':'Original Text · 原文';
+  document.getElementById('sourceModalBody').innerHTML=st.innerHTML;
+  document.getElementById('sourceModal').classList.add('show');
+});
+// ---- spotlight popup ----
+function openSpotlight(btn,ev){ev.stopPropagation();const c=btn.closest('.has-spotlight');
+  document.getElementById('spotImg').src=c.dataset.zoom;
+  document.getElementById('spotLabel').textContent=c.dataset.zlabel;
+  const ul=document.getElementById('spotPoints');ul.innerHTML='';
+  c.dataset.zpoints.split('||').forEach(p=>{const li=document.createElement('li');li.innerHTML=p;ul.appendChild(li);});
+  document.getElementById('spotModal').classList.add('show');}
+function closeModal(id){document.getElementById(id).classList.remove('show');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal('sourceModal');closeModal('spotModal');
+  if(document.body.classList.contains('presenter-mode'))document.body.classList.remove('presenter-mode');}});
+// ---- presenter mode ----
+let cursorTimer;
+document.addEventListener('keydown',e=>{if(document.activeElement&&document.activeElement.isContentEditable)return;
+  if(e.key==='p'||e.key==='P'||e.key==='F5'){e.preventDefault();document.body.classList.toggle('presenter-mode');
+    showToast(document.body.classList.contains('presenter-mode')?'Presenter Mode ON — press P or Esc to exit':'Presenter Mode off');}});
+document.addEventListener('mousemove',()=>{document.body.style.cursor='default';clearTimeout(cursorTimer);
+  if(document.body.classList.contains('presenter-mode'))cursorTimer=setTimeout(()=>{document.body.style.cursor='none';},2000);});
+// ---- toast ----
+let toastT;function showToast(m,ms=2200){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');
+  clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms);}
+// ---- editing ----
+const EDIT_SEL='h1,h2,h3,.card li,.card p,.key-point,.figure-caption,.section-header,.outline-num,.outline-text,'+
+  '.title-main,.title-authors,.title-journal,.title-occasion,.ttag,.presenter-info,.highlight-box,'+
+  '.data-table td,.data-table th,.ending-title,.ending-subtitle,.ending-pearl,.ending-info,.slide-counter';
+function enableEditing(){document.querySelectorAll(EDIT_SEL).forEach(el=>el.setAttribute('contenteditable','true'));}
+function disableEditing(){document.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));}
+async function toggleEditMode(){const on=document.body.classList.toggle('edit-mode');
+  document.getElementById('editStatus').style.display=on?'inline-block':'none';
+  document.getElementById('editBtn').textContent=on?'✓ Stop Editing':'✎ Edit';
+  if(on){enableEditing();showToast('Edit mode — click text to edit, click a figure to replace');}
+  else{await savePresentation();disableEditing();}}
+let curFig=null;
+document.addEventListener('click',e=>{if(!document.body.classList.contains('edit-mode'))return;
+  const fc=e.target.closest('.figure-container');if(fc&&e.target.tagName==='IMG'){curFig=e.target;
+    document.getElementById('imageUploadInput').click();}});
+document.getElementById('imageUploadInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f||!curFig)return;
+  const r=new FileReader();r.onload=ev=>{curFig.src=ev.target.result;};r.readAsDataURL(f);});
+async function savePresentation(){const clone=document.documentElement.cloneNode(true);
+  clone.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));
+  clone.querySelectorAll('.edit-mode').forEach(el=>el.classList.remove('edit-mode'));
+  const html='<!DOCTYPE html>\n'+clone.outerHTML;
+  try{if(window.showSaveFilePicker){const h=await window.showSaveFilePicker({suggestedName:'presentation.html',
+    types:[{description:'HTML',accept:{'text/html':['.html']}}]});const w=await h.createWritable();await w.write(html);await w.close();
+    showToast('Saved');return;}}catch(err){if(err.name==='AbortError')return;}
+  const b=new Blob([html],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);
+  a.download='presentation.html';a.click();showToast('Downloaded edited copy');}
+// ---- export PDF ----
+async function downloadPDF(){if(typeof html2canvas==='undefined'||typeof window.jspdf==='undefined'){showToast('Libraries not loaded');return;}
+  showToast('Generating PDF…',15000);document.querySelectorAll('.fade-in').forEach(el=>el.classList.add('visible'));
+  const hide=document.querySelectorAll('.nav,.progress-bar,.kbd-hint,.download-btn,.edit-toolbar,.toast,.slide-counter,.source-text,.spot-btn');
+  hide.forEach(el=>{el.dataset.od=el.style.display;el.style.display='none';});
+  const {jsPDF}=window.jspdf;const pw=338,ph=190;const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:[pw,ph]});
+  for(let i=0;i<slides.length;i++){if(i>0)pdf.addPage([pw,ph],'landscape');const hs=slides[i];const o=hs.getAttribute('style')||'';
+    hs.style.cssText='width:1280px;height:720px;min-height:720px;max-height:720px;overflow:hidden;scroll-snap-align:none;';
+    try{const cv=await html2canvas(hs,{scale:2,useCORS:true,allowTaint:true,width:1280,height:720,windowWidth:1280,windowHeight:720,logging:false});
+      pdf.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',0,0,pw,ph);}catch(err){console.warn(err);}hs.setAttribute('style',o);}
+  hide.forEach(el=>{el.style.display=el.dataset.od||'';delete el.dataset.od;});pdf.save('presentation.pdf');showToast('PDF downloaded');}
+// ---- export PPTX ----
+async function downloadPPTX(){if(typeof PptxGenJS==='undefined'||typeof html2canvas==='undefined'){showToast('Libraries not loaded');return;}
+  showToast('Generating PPTX…',15000);document.querySelectorAll('.fade-in').forEach(el=>el.classList.add('visible'));
+  const hide=document.querySelectorAll('.nav,.progress-bar,.kbd-hint,.download-btn,.edit-toolbar,.toast,.slide-counter,.spot-btn');
+  hide.forEach(el=>{el.dataset.od=el.style.display;el.style.display='none';});
+  const pptx=new PptxGenJS();pptx.defineLayout({name:'WIDE',width:13.333,height:7.5});pptx.layout='WIDE';const N=slides.length;
+  for(let i=0;i<N;i++){const hs=slides[i];const o=hs.getAttribute('style')||'';
+    hs.style.cssText='width:1280px;height:720px;min-height:720px;max-height:720px;overflow:hidden;scroll-snap-align:none;';
+    try{const cv=await html2canvas(hs,{scale:2,useCORS:true,allowTaint:true,width:1280,height:720,windowWidth:1280,windowHeight:720,logging:false});
+      const ps=pptx.addSlide();ps.addImage({data:cv.toDataURL('image/png'),x:0,y:0,w:13.333,h:7.5});
+      const dark=hs.classList.contains('title-slide')||hs.classList.contains('ending-slide');
+      ps.addText((i+1)+' / '+N,{x:11.8,y:7.0,w:1.2,h:.35,fontSize:10,color:dark?'8AA4C8':'999999',align:'right'});}catch(err){console.warn(err);}
+    hs.setAttribute('style',o);}
+  hide.forEach(el=>{el.style.display=el.dataset.od||'';delete el.dataset.od;});await pptx.writeFile({fileName:'presentation.pptx'});showToast('PPTX downloaded');}
+</script>
+</body></html>
