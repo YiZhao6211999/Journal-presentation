@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Journal Reading: Leptomeningeal Metastasis from Colorectal Cancer</title>
+<script src="https://cdn.jsdelivr.net/gh/gitbrent/PptxGenJS@3.12.0/dist/pptxgen.bundle.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --primary: #0a4075;
+    --primary-light: #2980b9;
+    --accent: #c0392b;
+    --bg: #f8f9fa;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --text-light: #7f8c8d;
+    --border: #dee2e6;
+    --highlight: #fff3cd;
+    --success: #1e8449;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-snap-type: y mandatory; font-size: 18px; }
+  body { font-family: 'Inter', 'Noto Sans TC', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+  /* ── Navigation ── */
+  .nav { position: fixed; right: 20px; top: 50%; transform: translateY(-50%); z-index: 1000; display: flex; flex-direction: column; gap: 8px; }
+  .nav a { width: 12px; height: 12px; border-radius: 50%; background: rgba(10,64,117,0.25); display: block; transition: all 0.3s; border: 2px solid transparent; position: relative; }
+  .nav a:hover, .nav a.active { background: var(--primary); transform: scale(1.4); border-color: white; box-shadow: 0 0 6px rgba(10,64,117,0.4); }
+  .nav-tooltip { position: absolute; right: 22px; background: var(--primary); color: white; padding: 4px 10px; border-radius: 4px; font-size: 12px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s; top: 50%; transform: translateY(-50%); }
+  .nav a:hover .nav-tooltip { opacity: 1; }
+
+  /* ── Slide ── */
+  .slide { min-height: 100vh; scroll-snap-align: start; display: flex; align-items: center; justify-content: center; padding: 40px 60px; position: relative; }
+  .slide-inner { max-width: 1150px; width: 100%; }
+
+  /* ── Title Slide ── */
+  .title-slide { background: linear-gradient(135deg, #0a4075 0%, #1a5e9a 55%, #2980b9 100%); color: white; text-align: center; }
+  .title-shot { max-width: 800px; width: 90%; margin: 0 auto 18px; background: #fff; border-radius: 12px; padding: 14px 22px; box-shadow: 0 10px 40px rgba(0,0,0,0.28); }
+  .title-shot img { width: 100%; display: block; }
+  .title-slide h1 { font-size: 1.5rem; font-weight: 700; line-height: 1.32; margin-bottom: 12px; }
+  .title-slide .subtitle { font-size: 1.0rem; opacity: 0.92; font-weight: 300; margin-bottom: 8px; }
+  .title-slide .meta { display: flex; justify-content: center; gap: 34px; flex-wrap: wrap; font-size: 0.92rem; opacity: 0.9; margin-top: 6px; }
+  .loe-badge { display: inline-block; background: rgba(255,215,0,0.18); border: 1px solid rgba(255,215,0,0.5); color: #ffd700; border-radius: 20px; padding: 5px 18px; margin-top: 14px; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.4px; }
+  .presenter-info { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.2); font-size: 0.95rem; opacity: 0.9; }
+
+  /* ── Section headers ── */
+  .section-num { font-size: 0.8rem; color: var(--primary-light); text-transform: uppercase; letter-spacing: 2px; font-weight: 700; margin-bottom: 8px; }
+  .slide-inner h2 { font-size: 1.9rem; font-weight: 700; color: var(--primary); margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid var(--primary-light); display: inline-block; }
+
+  /* ── Content cards ── */
+  .card { background: var(--card-bg); border-radius: 12px; padding: 20px 26px; margin-bottom: 15px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); border-left: 4px solid var(--primary-light); }
+  .card h3 { font-size: 1.1rem; color: var(--primary); margin-bottom: 8px; font-weight: 600; }
+  .card ul { padding-left: 20px; }
+  .card li { margin-bottom: 7px; line-height: 1.55; font-size: 1.05rem; }
+  .card p { line-height: 1.65; font-size: 1.05rem; }
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+  .card-grid .card { margin-bottom: 0; }
+  .highlight-card { border-left-color: var(--accent); background: linear-gradient(135deg, #fff5f5, #ffffff); }
+  .success-card { border-left-color: var(--success); background: linear-gradient(135deg, #f0faf4, #ffffff); }
+  .red-text { color: var(--accent); font-weight: 700; }
+  .green-text { color: var(--success); font-weight: 700; }
+
+  /* ── Figure display ── */
+  .figure-container { text-align: center; margin: 10px 0; position: relative; }
+  .figure-container img.main-fig { max-width: 100%; max-height: 400px; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); border: 1px solid var(--border); }
+  .figure-caption { font-size: 0.82rem; color: var(--text-light); margin-top: 8px; font-style: italic; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
+  .two-col-4060 { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 26px; align-items: center; }
+
+  /* ── Interpretation popup button (跳出式框框) ── */
+  .interp-btn { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; background: var(--primary); color: #fff; border: none; border-radius: 20px; padding: 9px 20px; font-size: 0.9rem; font-weight: 600; cursor: pointer; font-family: inherit; box-shadow: 0 3px 12px rgba(10,64,117,0.28); transition: all 0.25s; }
+  .interp-btn:hover { background: var(--primary-light); transform: translateY(-2px); }
+  .interp-content { display: none; }
+
+  /* ── Table styling ── */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 1rem; margin: 10px 0; }
+  .data-table th { background: var(--primary); color: white; padding: 9px 12px; text-align: center; font-weight: 600; }
+  .data-table td { padding: 8px 12px; border-bottom: 1px solid var(--border); text-align: center; }
+  .data-table tr:nth-child(even) { background: #f4f6f9; }
+  .data-table .sig { color: var(--accent); font-weight: 700; }
+
+  /* ── Tags ── */
+  .tag { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; margin: 2px 4px; }
+  .tag-blue { background: #e8f4fd; color: #0a4075; }
+  .tag-red { background: #fde8e8; color: #c0392b; }
+  .tag-green { background: #e8fdf0; color: #1e8449; }
+
+  /* ── Key point / highlight boxes ── */
+  .key-point { background: linear-gradient(135deg, #0a4075, #1a5e9a); color: white; border-radius: 12px; padding: 18px 26px; margin: 14px 0; font-size: 1.05rem; line-height: 1.55; }
+  .key-point strong { color: #f1c40f; }
+  .highlight-box { background: var(--highlight); border-left: 5px solid #f0c040; border-radius: 8px; padding: 16px 22px; margin: 14px 0; font-size: 1.05rem; line-height: 1.55; }
+  .highlight-box strong { color: var(--primary); }
+
+  /* ── Outline ── */
+  .outline-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 40px; margin-top: 10px; }
+  .outline-item { display: flex; align-items: center; gap: 14px; }
+  .outline-num { width: 38px; height: 38px; flex-shrink: 0; border-radius: 9px; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.05rem; }
+  .outline-text { font-size: 1.05rem; color: var(--text); }
+
+  /* ── Slide counter, progress, hints ── */
+  .slide-counter { position: absolute; bottom: 20px; right: 40px; font-size: 0.8rem; color: var(--text-light); opacity: 0.6; }
+  .title-slide .slide-counter, .ending-slide .slide-counter { color: rgba(255,255,255,0.55); }
+  .progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--primary-light); z-index: 1001; transition: width 0.3s; }
+  .kbd-hint { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.6); color: white; padding: 8px 20px; border-radius: 20px; font-size: 0.8rem; opacity: 0; transition: opacity 0.5s; pointer-events: none; z-index: 999; }
+  .kbd-hint.show { opacity: 1; }
+
+  /* ── Ending slide ── */
+  .ending-slide { background: linear-gradient(135deg, #0a4075 0%, #123a5c 100%); color: white; text-align: center; }
+  .ending-slide h2 { color: white; border: none; display: block; font-size: 2.8rem; margin-bottom: 12px; }
+  .ending-sub { font-size: 1.4rem; opacity: 0.9; font-weight: 300; margin-bottom: 30px; }
+  .ending-info { padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2); font-size: 1rem; opacity: 0.85; max-width: 700px; margin: 0 auto; }
+  .ending-ref { font-size: 0.8rem; opacity: 0.55; margin-top: 22px; }
+
+  /* ── Edit toolbar ── */
+  .edit-toolbar { position: fixed; right: 60px; bottom: 20px; z-index: 1000; display: flex; align-items: center; gap: 8px; }
+  .edit-toolbar button { background: var(--primary); color: white; border: none; border-radius: 12px; padding: 12px 22px; font-size: 0.9rem; font-weight: 600; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,0.2); transition: all 0.3s; font-family: inherit; }
+  .edit-toolbar button:hover { background: var(--primary-light); transform: translateY(-2px); }
+  .edit-toolbar button.active { background: var(--accent); }
+  .edit-status { background: var(--accent); color: white; padding: 6px 14px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; animation: pulse-status 1.5s ease-in-out infinite; }
+  @keyframes pulse-status { 0%,100%{opacity:1;} 50%{opacity:0.6;} }
+  body.edit-mode [contenteditable="true"] { outline: 2px dashed rgba(41,128,185,0.4); outline-offset: 2px; border-radius: 4px; }
+  body.edit-mode [contenteditable="true"]:focus { outline: 2px solid var(--primary-light); background: rgba(41,128,185,0.06); }
+  body.edit-mode .figure-container img.main-fig { cursor: pointer; }
+
+  /* ── Download buttons ── */
+  .download-btn { position: fixed; z-index: 1000; background: var(--primary); color: white; border: none; border-radius: 12px; padding: 12px 20px; font-size: 0.9rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.2); transition: all 0.3s; font-family: inherit; }
+  .download-btn:hover { background: var(--primary-light); transform: translateY(-2px); }
+  .download-btn svg { width: 18px; height: 18px; fill: currentColor; }
+  .download-pdf { left: 20px; bottom: 20px; }
+  .download-pptx { left: 150px; bottom: 20px; }
+
+  /* ── Toast ── */
+  .toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.82); color: white; padding: 12px 26px; border-radius: 24px; font-size: 0.9rem; z-index: 3000; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+  .toast.show { opacity: 1; }
+
+  /* ── Animations ── */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── Modals (source + interpretation) ── */
+  .source-text { display: none; }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 2000; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+  .modal-overlay.open { opacity: 1; pointer-events: auto; }
+  .modal-box { background: white; border-radius: 14px; max-width: 760px; width: 90%; max-height: 82vh; overflow-y: auto; padding: 28px 32px; box-shadow: 0 12px 48px rgba(0,0,0,0.25); transform: translateY(20px) scale(0.97); transition: transform 0.25s; position: relative; }
+  .modal-overlay.open .modal-box { transform: translateY(0) scale(1); }
+  .modal-close { position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-light); line-height: 1; padding: 4px 8px; border-radius: 6px; }
+  .modal-close:hover { background: #f0f0f0; }
+  .modal-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--primary-light); font-weight: 700; margin-bottom: 12px; }
+  .modal-box blockquote { margin: 0; padding: 16px 20px; background: #f8f9fa; border-left: 4px solid var(--primary-light); font-size: 0.95rem; color: var(--text); line-height: 1.7; font-style: italic; border-radius: 6px; white-space: pre-wrap; }
+  /* Interpretation modal specifics */
+  .interp-zoom { width: 100%; text-align: center; margin-bottom: 16px; }
+  .interp-zoom img { max-width: 100%; max-height: 320px; border: 3px solid var(--accent); border-radius: 8px; box-shadow: 0 4px 18px rgba(0,0,0,0.15); }
+  .interp-zoom .zoom-cap { font-size: 0.78rem; color: var(--text-light); margin-top: 6px; font-style: italic; }
+  #interpTitle { font-size: 1.25rem; color: var(--primary); font-weight: 700; margin-bottom: 4px; padding-right: 30px; }
+  #interpBody ul { padding-left: 20px; margin-top: 6px; }
+  #interpBody li { margin-bottom: 8px; line-height: 1.55; font-size: 1rem; }
+  #interpBody li b { color: var(--primary); }
+
+  /* Double-click hint */
+  .has-source { cursor: default; }
+  .has-source::after { content: "double-click to view original text"; display: block; margin-top: 8px; font-size: 0.72rem; color: var(--text-light); opacity: 0; transition: opacity 0.3s; }
+  .has-source:hover::after { opacity: 0.5; }
+  .figure-container.has-source::after { position: absolute; bottom: -18px; left: 0; right: 0; text-align: center; }
+
+  /* ── Presenter mode ── */
+  body.presenter-mode .download-btn, body.presenter-mode .edit-toolbar, body.presenter-mode .kbd-hint, body.presenter-mode .interp-btn { display: none !important; }
+  body.presenter-mode .modal-overlay, body.presenter-mode .has-source::after { display: none !important; }
+  body.presenter-mode { cursor: none; }
+  body.presenter-mode:active { cursor: default; }
+
+  @media print { .modal-overlay, .has-source::after, .download-btn, .nav, .progress-bar, .kbd-hint, .edit-toolbar, .interp-btn { display: none !important; } }
+  @media (max-width: 900px) { .card-grid, .two-col, .two-col-4060, .outline-grid { grid-template-columns: 1fr; } .nav { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- Source-text modal -->
+<div class="modal-overlay" id="sourceModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('sourceModal')">&times;</button>
+    <div class="modal-label" id="sourceModalLabel">Original Text</div>
+    <blockquote id="sourceModalContent"></blockquote>
+  </div>
+</div>
+
+<!-- Interpretation modal (跳出式框框) -->
+<div class="modal-overlay" id="interpModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('interpModal')">&times;</button>
+    <div class="modal-label">Figure / Table Interpretation</div>
+    <div id="interpTitle"></div>
+    <div class="interp-zoom" id="interpZoom"></div>
+    <div id="interpBody"></div>
+  </div>
+</div>
+
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav" id="navDots"></nav>
+<div class="kbd-hint" id="kbdHint">Arrow keys / Space to navigate &bull; double-click a card for source text &bull; P for presenter mode</div>
+<div class="toast" id="toast"></div>
+
+<button class="download-btn download-pdf" onclick="downloadPDF()" title="Download PDF">
+  <svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm7-18v12.17l3.59-3.58L17 12l-5 5-5-5 1.41-1.41L12 14.17V2z"/></svg> PDF
+</button>
+<button class="download-btn download-pptx" onclick="downloadPPTX()" title="Download PPTX">&#8681; PPTX</button>
+
+<div class="edit-toolbar" id="editToolbar">
+  <button id="editToggleBtn" onclick="toggleEditMode()">&#9998; Edit</button>
+  <button id="saveBtn" onclick="savePresentation()" style="display:none;">&#128190; Save HTML</button>
+  <span class="edit-status" id="editStatus" style="display:none;">Editing</span>
+</div>
+<input type="file" id="imageUploadInput" accept="image/*" style="display:none;">
+
+<!-- ══ SLIDE 1: Title ══ -->
+<section class="slide title-slide" id="slide-1" data-title="Title">
+  <div class="slide-inner">
+    <div class="title-shot"><img src="presentation_images/title_header.png" alt="Paper title"></div>
+    <h1>Leptomeningeal Metastasis from Colorectal Cancer Treated with FOLFOX plus Bevacizumab</h1>
+    <p class="subtitle">Hayakawa T, Nakamura Y, Masuda H, Takahashi G, Matsutani T, Yoshida H</p>
+    <p class="subtitle" style="font-size:0.9rem;opacity:0.8;">Journal of Nippon Medical School &mdash; Advance Publication (Nov 17, 2025)</p>
+    <div class="meta">
+      <span>Case Report + Literature Review</span>
+      <span>n = 1 (+ 17-case review)</span>
+    </div>
+    <div class="loe-badge">Level of Evidence: V</div>
+    <div class="presenter-info">
+      Journal Reading &bull; Morning Conference &bull; 2026/07/16<br>
+      Presenter: Y2 趙毅 &nbsp;|&nbsp; Supervisor: VS 藍苑慈
+    </div>
+  </div>
+  <div class="slide-counter">1 / 14</div>
+</section>
+
+<!-- ══ SLIDE 2: Outline ══ -->
+<section class="slide" id="slide-2" data-title="Outline">
+  <div class="slide-inner">
+    <div class="section-num">Contents</div>
+    <h2>Outline</h2>
+    <div class="outline-grid">
+      <div class="outline-item fade-in"><div class="outline-num">1</div><div class="outline-text">Background</div></div>
+      <div class="outline-item fade-in"><div class="outline-num">6</div><div class="outline-text">Diagnosis of LM</div></div>
+      <div class="outline-item fade-in"><div class="outline-num">2</div><div class="outline-text">Case Presentation</div></div>
+      <div class="outline-item fade-in"><div class="outline-num">7</div><div class="outline-text">Literature Review (17 cases)</div></div>
+      <div class="outline-item fade-in"><div class="outline-num">3</div><div class="outline-text">Diagnosis &amp; Staging</div></div>
+      <div class="outline-item fade-in"><div class="outline-num">8</div><div class="outline-text">Discussion — Diagnosis</div></div>
+      <div class="outline-item fade-in"><div class="outline-num">4</div><div class="outline-text">Treatment &amp; Response</div></div>
+      <div class="outline-item fade-in"><div class="outline-num">9</div><div class="outline-text">Discussion — Treatment</div></div>
+      <div class="outline-item fade-in"><div class="outline-num">5</div><div class="outline-text">Clinical Deterioration</div></div>
+      <div class="outline-item fade-in"><div class="outline-num">10</div><div class="outline-text">Conclusions</div></div>
+    </div>
+  </div>
+  <div class="slide-counter">2 / 14</div>
+</section>
+
+<!-- ══ SLIDE 3: Background ══ -->
+<section class="slide" id="slide-3" data-title="Background">
+  <div class="slide-inner">
+    <div class="section-num">01 — Introduction</div>
+    <h2>Background</h2>
+    <div class="card-grid">
+      <div class="card fade-in">
+        <h3>What is leptomeningeal metastasis (LM)?</h3>
+        <ul>
+          <li>Malignant infiltration of the <b>pia mater &amp; arachnoid</b>.</li>
+          <li>Develops in <b>~5%</b> of all cancer patients.</li>
+          <li>Poor prognosis; limited treatment options.</li>
+        </ul>
+        <div class="source-text"><blockquote>"Leptomeningeal metastasis (LM), defined as malignant infiltration of the pia mater and arachnoid membrane, develops in approximately 5% of patients with cancer and has a poor prognosis and limited treatment options."</blockquote></div>
+      </div>
+      <div class="card fade-in">
+        <h3>LM from colorectal cancer (CRC)</h3>
+        <ul>
+          <li>Most common primaries: melanoma, lung, breast.</li>
+          <li>From CRC: <b>very rare</b> — few case reports.</li>
+          <li>All reported CRC cases had poor outcomes.</li>
+        </ul>
+        <div class="source-text"><blockquote>"Although rare, LM is increasingly being detected in patients with melanoma, lung cancer, and advanced breast cancer. However, in the few case reports that have described LM from colorectal cancer, all patients had poor outcomes."</blockquote></div>
+      </div>
+      <div class="highlight-box fade-in" style="grid-column: 1 / -1;">
+        <strong>Why it matters:</strong> In a cancer patient with CNS symptoms but <b>normal imaging</b>, LM must be considered — even when the primary tumor is in the transverse colon.
+        <div class="source-text"><blockquote>"In patients with cancer who exhibit central nervous system symptoms without abnormal imaging findings, LM should be considered even if the primary tumor is in the transverse colon."</blockquote></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-counter">3 / 14</div>
+</section>
+
+<!-- ══ SLIDE 4: Case Presentation + Fig 1 ══ -->
+<section class="slide" id="slide-4" data-title="Case Presentation">
+  <div class="slide-inner">
+    <div class="section-num">02 — Case Presentation</div>
+    <h2>Case Presentation — Initial</h2>
+    <div class="two-col-4060">
+      <div class="card fade-in">
+        <h3>63-year-old man</h3>
+        <ul>
+          <li>No relevant past history.</li>
+          <li>Presented with <b>constipation &amp; appetite loss</b>.</li>
+          <li>Abdominal CT: <b>colonic obstruction</b> → bowel drainage.</li>
+          <li>Contrast CT: transverse-colon wall thickening, narrowed lumen, multiple lymphadenopathies.</li>
+          <li>No liver / lung mets; para-aortic &amp; supraclavicular nodes swollen.</li>
+        </ul>
+        <div class="source-text"><blockquote>"A 63-year-old man with no relevant medical history presented to Kamisu Saiseikai Hospital with constipation and appetite loss. Initial abdominal CT revealed colonic obstruction... Contrast-enhanced CT of the abdomen revealed wall-thickening in the transverse colon, with a narrowed lumen and multiple lymphadenopathies (Fig. 1A,B). No liver or lung metastases were observed, but the para-aortic and supraclavicular lymph nodes were swollen."</blockquote></div>
+      </div>
+      <div class="figure-container fade-in">
+        <img class="main-fig" src="presentation_images/fig1.png" alt="Figure 1 abdominal CT">
+        <div class="figure-caption">Fig. 1 — (A) Simple CT &amp; (B) contrast CT: transverse-colon wall thickening + lymphadenopathy.</div>
+        <button class="interp-btn" onclick="openInterp(this)">&#128269; View interpretation</button>
+        <div class="interp-content"
+             data-title="Fig. 1 — Abdominal CT"
+             data-zoom="presentation_images/fig1_zoom.png"
+             data-zoomcap="Contrast CT (Fig. 1B) — colon &amp; nodal disease">
+          <ul>
+            <li><b>Primary tumor:</b> transverse-colon wall thickening with luminal narrowing.</li>
+            <li><b>Nodal spread:</b> multiple enlarged para-aortic &amp; supraclavicular nodes.</li>
+            <li><b>No visceral mets:</b> liver and lungs clear at diagnosis.</li>
+          </ul>
+        </div>
+        <div class="source-text" data-type="paraphrase"><blockquote>Fig. 1: (A) Abdominal simple CT and (B) contrast-enhanced CT showing thickening of the transverse colon wall, with a narrowed lumen and multiple lymphadenopathies in the abdominal region.</blockquote></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-counter">4 / 14</div>
+</section>
+
+<!-- ══ SLIDE 5: Diagnosis & Staging + Fig 2 ══ -->
+<section class="slide" id="slide-5" data-title="Diagnosis & Staging">
+  <div class="slide-inner">
+    <div class="section-num">03 — Diagnosis &amp; Staging</div>
+    <h2>Diagnosis &amp; Staging</h2>
+    <div class="two-col-4060">
+      <div class="card fade-in">
+        <h3>Histology &amp; molecular profile</h3>
+        <ul>
+          <li>Biopsy: <b>poorly differentiated adenocarcinoma</b>.</li>
+          <li>Tumor markers: <span class="red-text">CEA 62.9 ng/mL</span> (nl &lt;5), <span class="red-text">CA19-9 1995.8 U/mL</span> (nl &lt;37).</li>
+          <li>Stage: <b>T4aN2bM1b — Stage IVB</b> (UICC TNM).</li>
+          <li>Molecular: wild-type RAS, <b>mutant BRAF</b>, heterozygous UGT1A1.</li>
+          <li>Surgery: palliative partial colectomy.</li>
+        </ul>
+        <div class="source-text"><blockquote>"Colonoscopic biopsy revealed poorly differentiated adenocarcinoma of the transverse colon. His preoperative carcinoembryonic antigen (CEA) and carbohydrate antigen 19-9 (CA19-9) levels were elevated: 62.9 ng/mL and 1995.8 U/mL, respectively. He was diagnosed with T4aN2bM1b stage IVB... poorly differentiated adenocarcinoma of the transverse colon and underwent palliative partial colectomy (Fig. 2A,B). Further analysis revealed wild-type RAS, mutant BRAF, and heterozygous UGT1A1 in the tumor tissue."</blockquote></div>
+      </div>
+      <div class="figure-container fade-in">
+        <img class="main-fig" src="presentation_images/fig2.png" alt="Figure 2 histology" style="max-height:360px;">
+        <div class="figure-caption">Fig. 2 — (A) Resected specimen. (B) ×100: poorly differentiated adenocarcinoma.</div>
+        <div class="source-text" data-type="paraphrase"><blockquote>Fig. 2: Representative histology of cancer of the transverse colon. (A) Surgical excision specimen containing the tumor. (B) High-magnification view (×100) showing the predominant histology of poorly differentiated adenocarcinoma.</blockquote></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-counter">5 / 14</div>
+</section>
+
+<!-- ══ SLIDE 6: Treatment & Response + Fig 3 ══ -->
+<section class="slide" id="slide-6" data-title="Treatment & Response">
+  <div class="slide-inner">
+    <div class="section-num">04 — Treatment &amp; Response</div>
+    <h2>Treatment &amp; Response</h2>
+    <div class="two-col">
+      <div class="figure-container fade-in">
+        <img class="main-fig" src="presentation_images/fig3.png" alt="Figure 3 CT before/after" style="max-height:380px;">
+        <div class="figure-caption">Fig. 3 — Nodes before (A,B) vs after (C,D) 4 cycles: smaller (arrows) = partial response.</div>
+        <button class="interp-btn" onclick="openInterp(this)">&#128269; View interpretation</button>
+        <div class="interp-content"
+             data-title="Fig. 3 — CT Before vs After Chemotherapy"
+             data-zoom="presentation_images/fig3_zoom.png"
+             data-zoomcap="Subclavian node — before (top) vs after (bottom), arrows">
+          <ul>
+            <li><b>Regimen:</b> FOLFOX + bevacizumab (anti-VEGF).</li>
+            <li><b>After 4 cycles:</b> para-aortic &amp; subclavian nodes shrank = partial response (RECIST).</li>
+            <li><b>Tumor markers fell:</b> CEA 62.9→2.4 &nbsp;•&nbsp; CA19-9 1995.8→25.2.</li>
+          </ul>
+        </div>
+        <div class="source-text" data-type="paraphrase"><blockquote>Fig. 3: CT image comparison before (A,B) and after (C,D) chemotherapy. (A,C) Subclavian lymph nodes and (B,D) para-aortic lymph nodes were smaller after four chemotherapy cycles than before treatment (arrows), indicating a partial response.</blockquote></div>
+      </div>
+      <div>
+        <div class="card fade-in">
+          <h3>FOLFOX + bevacizumab</h3>
+          <ul>
+            <li>Regimen chosen for <b>BRAF-mutant</b> CRC.</li>
+            <li>After 4 cycles: para-aortic &amp; subclavian nodes → <span class="green-text">partial response</span>.</li>
+            <li>Markers dropped: <span class="green-text">CEA 62.9→2.4</span>, <span class="green-text">CA19-9 1995.8→25.2</span>.</li>
+          </ul>
+          <div class="source-text"><blockquote>"He received 5-fluorouracil-leucovorin-oxaliplatin (FOLFOX) plus bevacizumab chemotherapy. After four cycles of chemotherapy, the para-aortic and subclavian lymph node metastases showed a partial response... Both CEA and CA19-9 levels decreased to levels below those before chemotherapy (2.4 and 25.2 U/mL, respectively)."</blockquote></div>
+        </div>
+        <div class="highlight-box fade-in">
+          <strong>But:</strong> systemic disease responded — the CNS compartment was about to declare itself.
+          <div class="source-text" data-type="paraphrase"><blockquote>FOLFOX and bevacizumab chemotherapy reduced extramedullary lesions but not intramedullary lesions.</blockquote></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-counter">6 / 14</div>
+</section>
+
+<!-- ══ SLIDE 7: Clinical Deterioration ══ -->
+<section class="slide" id="slide-7" data-title="Clinical Deterioration">
+  <div class="slide-inner">
+    <div class="section-num">05 — Clinical Course</div>
+    <h2>Clinical Deterioration</h2>
+    <div class="card-grid">
+      <div class="card fade-in">
+        <h3>Neurological onset</h3>
+        <ul>
+          <li>After 6 cycles: admitted for <b>fatigue &amp; anorexia</b> — conscious, ambulatory.</li>
+          <li>Day 6: transient <b>loss of consciousness</b> (minutes), no headache/vomiting.</li>
+          <li>Episodes ↑ in frequency &amp; duration; activities worsened.</li>
+        </ul>
+        <div class="source-text"><blockquote>"After six cycles of chemotherapy, the patient was admitted to our hospital for general fatigue and anorexia; he was conscious, showed no signs of meningeal irritation, and was ambulatory. On day 6 after admission, he lost consciousness for a few minutes... Thereafter, the frequency and duration of loss of consciousness increased, and his activities progressively worsened."</blockquote></div>
+      </div>
+      <div class="card highlight-card fade-in">
+        <h3>Markers re-elevated, labs unrevealing</h3>
+        <ul>
+          <li><span class="red-text">CEA 14.6</span> &nbsp;•&nbsp; <span class="red-text">CA19-9 3299.8 U/mL</span>.</li>
+          <li>Routine labs: <b>no metabolic cause</b> for altered consciousness.</li>
+        </ul>
+        <div class="source-text"><blockquote>"Serum CEA and CA19-9 were markedly elevated at 14.6 and 3299.8 U/mL, respectively, but laboratory tests showed no abnormalities that could explain his altered consciousness."</blockquote></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-counter">7 / 14</div>
+</section>
+
+<!-- ══ SLIDE 8: Diagnostic Workup + Fig 4 ══ -->
+<section class="slide" id="slide-8" data-title="Diagnostic Workup">
+  <div class="slide-inner">
+    <div class="section-num">06 — Diagnosis of LM</div>
+    <h2>Diagnostic Workup — Imaging Negative</h2>
+    <div class="two-col">
+      <div class="figure-container fade-in">
+        <img class="main-fig" src="presentation_images/fig4.png" alt="Figure 4 head CT/MRI" style="max-height:300px;">
+        <div class="figure-caption">Fig. 4 — (A) Head contrast CT &amp; (B) FLAIR MRI: no brain metastasis or hydrocephalus.</div>
+        <div class="source-text" data-type="paraphrase"><blockquote>Fig. 4: (A) Head contrast-enhanced CT showing no evidence of brain metastasis or impaired CSF resorption. (B) FLAIR MRI showing no evidence of brain metastasis or hydrocephalus.</blockquote></div>
+      </div>
+      <div>
+        <div class="card fade-in">
+          <h3>Extensive workup — all negative</h3>
+          <ul>
+            <li>Chest/abdomen CT: no CRC recurrence/metastasis.</li>
+            <li>Brain CT &amp; MRI: no hemorrhage / infarction.</li>
+            <li>Contrast CT + simple MRI: no brain mets, no hydrocephalus.</li>
+            <li>EEG: no specific findings.</li>
+          </ul>
+          <div class="source-text"><blockquote>"Chest and abdominal CT revealed no recurrence or metastasis of colorectal cancer, and brain CT and MRI findings showed no evidence of cerebral hemorrhage or infarction. Contrast-enhanced CT (Fig. 4A) and simple MRI (Fig. 4B) did not suggest brain metastases, and there were no signs of hydrocephalus... Electroencephalography revealed no specific findings."</blockquote></div>
+        </div>
+        <div class="highlight-box fade-in">
+          <strong>Pitfall:</strong> simple (non-contrast) MRI was insufficient — <b>gadolinium-enhanced MRI</b> should have been performed.
+          <div class="source-text"><blockquote>"Retrospectively, simple head MRI alone was insufficient in our patient, and gadolinium-enhanced MRI should have been performed."</blockquote></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-counter">8 / 14</div>
+</section>
+
+<!-- ══ SLIDE 9: Diagnosis of LM + Fig 5 ══ -->
+<section class="slide" id="slide-9" data-title="Diagnosis of LM">
+  <div class="slide-inner">
+    <div class="section-num">06 — Diagnosis of LM</div>
+    <h2>Diagnosis of LM — CSF Cytology</h2>
+    <div class="two-col-4060">
+      <div class="figure-container fade-in">
+        <img class="main-fig" src="presentation_images/fig5.png" alt="Figure 5 CSF cytology" style="max-height:340px;">
+        <div class="figure-caption">Fig. 5 — CSF cytology (Papanicolaou ×400): adenocarcinoma cells.</div>
+        <div class="source-text" data-type="paraphrase"><blockquote>Fig. 5: Cytology of cerebrospinal fluid showing atypical epithelial cells (×400). Representative Papanicolaou staining of adenocarcinoma cells in cerebrospinal fluid.</blockquote></div>
+      </div>
+      <div>
+        <div class="card fade-in">
+          <h3>Lumbar puncture → diagnosis</h3>
+          <ul>
+            <li>CSF cytology: <b>adenocarcinoma cells</b>.</li>
+            <li>Diagnosis: <b>leptomeningeal metastasis</b> confirmed.</li>
+            <li>Consciousness &amp; communication deteriorated → chemotherapy stopped.</li>
+          </ul>
+          <div class="source-text"><blockquote>"A lumbar puncture was performed, and cytopathology of the cerebrospinal fluid (CSF) revealed adenocarcinoma cells (Fig. 5), indicating a rare type of metastatic cancer. His level of consciousness and ability to communicate deteriorated, making it difficult to continue chemotherapy."</blockquote></div>
+        </div>
+        <div class="key-point fade-in">
+          <strong>KEY FINDING:</strong> CSF cytology was diagnostic despite a normal MRI.<br>
+          <strong>OUTCOME:</strong> died of cachexia <b>3 weeks</b> after admission.
+          <div class="source-text"><blockquote>"Three weeks after admission to our hospital, the patient died of cachexia."</blockquote></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-counter">9 / 14</div>
+</section>
+
+<!-- ══ SLIDE 10: Literature Review + Table 1 ══ -->
+<section class="slide" id="slide-10" data-title="Literature Review">
+  <div class="slide-inner">
+    <div class="section-num">07 — Literature Review</div>
+    <h2>Literature Review — 17 Reported Cases</h2>
+    <div class="figure-container fade-in">
+      <img class="main-fig" src="presentation_images/table1_full.png" alt="Table 1" style="max-height:420px;">
+      <div class="figure-caption">Table 1 — All LM-from-CRC cases in the English literature (2000–2024); No. 17 = present case.</div>
+      <button class="interp-btn" onclick="openInterp(this)">&#128269; View key numbers</button>
+      <div class="interp-content"
+           data-title="Table 1 — Key Numbers (17 cases)"
+           data-zoom="presentation_images/table1_zoom.png"
+           data-zoomcap="Rows 16–17: the only BRAF-mutation / bevacizumab cases (No. 17 = present case)">
+        <ul>
+          <li><b>17 cases total:</b> 70% male, median age 54 yr (range 25–77).</li>
+          <li><b>Histology:</b> signet-ring cell (n=9) &gt; poorly-differentiated (n=4); none well/moderate.</li>
+          <li><b>Diagnosis:</b> MRI sensitivity ~82%, CSF cytology ~87% — either positive → 100%.</li>
+          <li><b>Prognosis:</b> median survival only <b>7 weeks</b> from onset of neurological symptoms.</li>
+        </ul>
+      </div>
+      <div class="source-text"><blockquote>"Seventeen cases of LM from colorectal cancer, including our case, have been reported in the English literature (Table 1). Among the 17 reported patients, 70% were men, and the median age was 54 years (range, 25–77 years)... signet ring cell carcinoma (n = 9), poorly differentiated adenocarcinoma (n = 4), and unknown type (n = 4)... Outcomes for LM originating from colorectal cancer were poor (median survival time, 7 weeks from onset of neurological symptoms)."</blockquote></div>
+    </div>
+  </div>
+  <div class="slide-counter">10 / 14</div>
+</section>
+
+<!-- ══ SLIDE 11: Discussion — Diagnosis ══ -->
+<section class="slide" id="slide-11" data-title="Discussion — Diagnosis">
+  <div class="slide-inner">
+    <div class="section-num">08 — Discussion</div>
+    <h2>Discussion — Diagnosis</h2>
+    <div class="card-grid">
+      <div class="card fade-in">
+        <h3>Gold standard</h3>
+        <ul>
+          <li>CSF cytology or MRI (RANO / EANO-ESMO criteria).</li>
+          <li>Positive MRI: leptomeningeal linear enhancement, cranial-nerve (VII/VIII) enhancement.</li>
+        </ul>
+        <div class="source-text"><blockquote>"The gold standard for diagnosis includes CSF cytology or MRI. Positive MRI findings were defined as those suggestive of LM, such as leptomeningeal linear enhancement, brain parenchyma enlargement, and cerebellum and cranial nerve enhancement (particularly VII and VIII), whereas positive CSF findings were defined as malignant cells in the CSF."</blockquote></div>
+      </div>
+      <div class="card fade-in">
+        <h3>Sensitivity</h3>
+        <ul>
+          <li>MRI ~<b>82%</b> &nbsp;•&nbsp; CSF cytology ~<b>87%</b>.</li>
+          <li class="green-text">Either test positive → diagnostic rate 100%.</li>
+          <li>Freilich et al. (1995): when CSF is negative, contrast MRI can secure the diagnosis (cases 4 &amp; 12).</li>
+        </ul>
+        <div class="source-text"><blockquote>"MRI and CSF cytology showed diagnostic sensitivities of approximately 82% and 87%, respectively (Table 1). If either test result was positive, the diagnostic rate was set to 100%. In some cases, CSF cytology was negative (cases 4 and 12), for which detailed neurological and LM findings from MRI studies were sufficient for diagnosis."</blockquote></div>
+      </div>
+    </div>
+    <div class="key-point fade-in">
+      <strong>CLINICAL PEARL:</strong> Perform <b>BOTH</b> gadolinium-enhanced MRI and CSF cytology — do not rely on non-contrast MRI alone.
+      <div class="source-text"><blockquote>"However, gadolinium-enhanced MRI alone is insufficient; if either test result is positive, the diagnostic rate is 100% (Table 1). Therefore, both examinations must be performed to accurately diagnose LM."</blockquote></div>
+    </div>
+  </div>
+  <div class="slide-counter">11 / 14</div>
+</section>
+
+<!-- ══ SLIDE 12: Discussion — Treatment ══ -->
+<section class="slide" id="slide-12" data-title="Discussion — Treatment">
+  <div class="slide-inner">
+    <div class="section-num">09 — Discussion</div>
+    <h2>Discussion — Treatment &amp; Molecular Profile</h2>
+    <div class="card-grid">
+      <div class="card fade-in">
+        <h3>Molecularly targeted therapy</h3>
+        <ul>
+          <li>Anti-VEGF (bevacizumab) guided by RAS/BRAF status.</li>
+          <li>Wu et al. (2015): bevacizumab + etoposide/cisplatin improved LM outcomes in breast cancer.</li>
+          <li>BRAF mutation: rare in CRC (~6% of advanced cases); present here.</li>
+        </ul>
+        <div class="source-text"><blockquote>"Recently, systemic chemotherapy with molecularly targeted agents, including anti-vascular endothelial growth factor (VEGF) therapy, has been used for colorectal cancer... The effectiveness of molecularly targeted agents for LM was confirmed in breast cancer, and systemic chemotherapy combined with anti-VEGF therapy may improve outcomes for patients with LM. ... BRAF mutations, which are rare in colorectal cancer (approximately 6% of all advanced colorectal cancers), have also been detected."</blockquote></div>
+      </div>
+      <div class="card fade-in">
+        <h3>Regimen rationale</h3>
+        <ul>
+          <li>Cremolini et al. (2020): meta-analysis — FOLFOX/FOLFOXIRI + bevacizumab optimal for BRAF-mutant CRC.</li>
+          <li>Signet-ring / poorly-diff: distinct biology → candidates for targeted/immune therapy.</li>
+        </ul>
+        <div class="source-text"><blockquote>"A meta-analysis of patients with BRAF mutation–positive colorectal cancer found that FOLFOX and bevacizumab chemotherapy was the optimal primary chemotherapy, and this regimen was used in our patient."</blockquote></div>
+      </div>
+    </div>
+    <div class="highlight-box fade-in">
+      <strong>This case:</strong> FOLFOX + bevacizumab reduced <b>extramedullary</b> (nodal) disease but <b>not</b> intramedullary/leptomeningeal lesions — anti-VEGF efficacy for LM from CRC remains unknown.
+      <div class="source-text"><blockquote>"In this rare case of LM with a rapidly fatal course after palliative resection of primary colorectal cancer, use of FOLFOX and bevacizumab chemotherapy reduced extramedullary lesions but not intramedullary lesions."</blockquote></div>
+    </div>
+  </div>
+  <div class="slide-counter">12 / 14</div>
+</section>
+
+<!-- ══ SLIDE 13: Conclusions ══ -->
+<section class="slide" id="slide-13" data-title="Conclusions">
+  <div class="slide-inner">
+    <div class="section-num">10 — Conclusions</div>
+    <h2>Conclusions</h2>
+    <div class="card fade-in">
+      <ul>
+        <li><b>Rare &amp; lethal:</b> LM from CRC is rare, rapidly progressive, uniformly fatal (median ~7 wks).</li>
+        <li><b>High index of suspicion:</b> consider LM in any cancer patient with CNS symptoms + normal routine imaging.</li>
+        <li><b>Diagnose with both tests:</b> gadolinium-enhanced MRI + CSF cytology (either positive → 100%).</li>
+        <li><b>Histology matters:</b> signet-ring &amp; poorly-differentiated types predominate.</li>
+        <li><b>Future direction:</b> evaluate genetic mutations &amp; molecularly targeted agents for LM from CRC.</li>
+      </ul>
+      <div class="source-text"><blockquote>"This rare case of LM from colorectal cancer after resection and chemotherapy with molecularly targeted agents yielded insights that might guide future treatment strategies. ... Further clinical studies of LM from colorectal cancer should attempt to evaluate genetic mutations and the therapeutic effects of molecularly targeted agents."</blockquote></div>
+    </div>
+    <div class="key-point fade-in">
+      <strong>TAKE-HOME:</strong> FOLFOX + bevacizumab controlled systemic nodal disease but failed against leptomeningeal spread — the CNS remains a <b>sanctuary site</b>.
+    </div>
+  </div>
+  <div class="slide-counter">13 / 14</div>
+</section>
+
+<!-- ══ SLIDE 14: Ending ══ -->
+<section class="slide ending-slide" id="slide-14" data-title="Thank You">
+  <div class="slide-inner">
+    <h2>Thank You</h2>
+    <div class="ending-sub">Questions &amp; Discussion</div>
+    <div class="ending-info">
+      Presenter: Y2 趙毅 &nbsp;|&nbsp; Supervisor: VS 藍苑慈<br>
+      Journal Reading &bull; Morning Conference &bull; 2026/07/16
+    </div>
+    <div class="ending-ref">
+      Hayakawa T, et al. Leptomeningeal metastasis from colorectal cancer treated with folinic acid, fluorouracil, and oxaliplatin chemotherapy plus bevacizumab: A case report. J Nippon Med Sch. Advance Publication (Nov 17, 2025).
+    </div>
+  </div>
+  <div class="slide-counter">14 / 14</div>
+</section>
+
+<script>
+// ── Toast ──
+let toastTimer;
+function showToast(msg, ms) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), ms || 2500);
+}
+
+// ── Build nav dots ──
+const slides = document.querySelectorAll('.slide');
+const nav = document.getElementById('navDots');
+slides.forEach((s, i) => {
+  const a = document.createElement('a');
+  a.href = '#slide-' + (i + 1);
+  const title = s.getAttribute('data-title') || ('Slide ' + (i + 1));
+  a.innerHTML = '<span class="nav-tooltip">' + title + '</span>';
+  nav.appendChild(a);
+});
+
+// ── Active dot + progress bar ──
+const progressBar = document.getElementById('progressBar');
+const navLinks = nav.querySelectorAll('a');
+function updateNav() {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+  let current = 0;
+  slides.forEach((s, i) => { if (s.getBoundingClientRect().top <= window.innerHeight * 0.5) current = i; });
+  navLinks.forEach((a, i) => a.classList.toggle('active', i === current));
+}
+window.addEventListener('scroll', updateNav); updateNav();
+
+// ── Keyboard navigation ──
+document.addEventListener('keydown', (e) => {
+  const active = document.activeElement;
+  if (active && active.getAttribute('contenteditable') === 'true') return;
+  if (document.querySelector('.modal-overlay.open')) return;
+  const isNext = e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown';
+  const isPrev = e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp';
+  if (!isNext && !isPrev) return;
+  e.preventDefault();
+  const current = Array.from(slides).findIndex(s => s.getBoundingClientRect().top >= -10);
+  const idx = current < 0 ? slides.length - 1 : current;
+  if (isNext && idx < slides.length - 1) slides[idx + 1].scrollIntoView({ behavior: 'smooth' });
+  else if (isPrev && idx > 0) slides[idx - 1].scrollIntoView({ behavior: 'smooth' });
+});
+
+// ── Fade-in ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ── Keyboard hint ──
+const hint = document.getElementById('kbdHint');
+setTimeout(() => hint.classList.add('show'), 1000);
+setTimeout(() => hint.classList.remove('show'), 6000);
+
+// ── Modal helpers ──
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(ov => {
+  ov.addEventListener('click', (e) => { if (e.target === ov) ov.classList.remove('open'); });
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const open = document.querySelector('.modal-overlay.open');
+    if (open) { open.classList.remove('open'); e.stopPropagation(); }
+  }
+}, true);
+
+// ── Interpretation popup (跳出式框框) ──
+function openInterp(btn) {
+  if (editMode) return;
+  const content = btn.parentNode.querySelector('.interp-content');
+  if (!content) return;
+  document.getElementById('interpTitle').textContent = content.dataset.title || 'Interpretation';
+  const zoom = document.getElementById('interpZoom');
+  if (content.dataset.zoom) {
+    zoom.innerHTML = '<img src="' + content.dataset.zoom + '" alt="zoom">' +
+      (content.dataset.zoomcap ? '<div class="zoom-cap">' + content.dataset.zoomcap + '</div>' : '');
+    zoom.style.display = '';
+  } else { zoom.innerHTML = ''; zoom.style.display = 'none'; }
+  document.getElementById('interpBody').innerHTML = content.innerHTML;
+  document.getElementById('interpModal').classList.add('open');
+}
+
+// ── Source-text popup (double-click) ──
+const sourceOverlay = document.getElementById('sourceModal');
+const sourceContent = document.getElementById('sourceModalContent');
+document.querySelectorAll('.source-text').forEach(st => {
+  const parent = st.closest('.card, .key-point, .highlight-box, .figure-container');
+  if (parent) {
+    parent.classList.add('has-source');
+    parent.addEventListener('dblclick', () => {
+      if (editMode) return;
+      window.getSelection().removeAllRanges();
+      const bq = st.querySelector('blockquote');
+      sourceContent.innerHTML = bq ? bq.innerHTML : st.innerHTML;
+      document.getElementById('sourceModalLabel').textContent =
+        st.dataset.type === 'paraphrase' ? 'Source Text (Figure Legend)' : 'Original Text';
+      sourceOverlay.classList.add('open');
+    });
+  }
+});
+
+// ── Presenter mode ──
+let cursorTimer;
+document.addEventListener('keydown', e => {
+  if ((e.key === 'p' || e.key === 'P' || e.key === 'F5')) {
+    if (document.activeElement.isContentEditable) return;
+    e.preventDefault();
+    document.body.classList.toggle('presenter-mode');
+    showToast(document.body.classList.contains('presenter-mode') ? 'Presenter Mode ON — press P or Esc to exit' : 'Presenter Mode OFF');
+  }
+  if (e.key === 'Escape' && document.body.classList.contains('presenter-mode')) {
+    document.body.classList.remove('presenter-mode');
+  }
+});
+document.addEventListener('mousemove', () => {
+  document.body.style.cursor = 'default';
+  clearTimeout(cursorTimer);
+  if (document.body.classList.contains('presenter-mode')) {
+    cursorTimer = setTimeout(() => { document.body.style.cursor = 'none'; }, 2000);
+  }
+});
+
+// ── PDF download (html2canvas + jsPDF) ──
+async function downloadPDF() {
+  if (typeof html2canvas === 'undefined' || typeof window.jspdf === 'undefined') { showToast('Libraries not loaded (need internet)'); return; }
+  showToast('Generating PDF...', 20000);
+  document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
+  const hideEls = document.querySelectorAll('.nav, .progress-bar, .kbd-hint, .download-btn, .edit-toolbar, .toast, .slide-counter, .source-text, .interp-btn');
+  hideEls.forEach(el => { el.dataset.od = el.style.display; el.style.display = 'none'; });
+  const { jsPDF } = window.jspdf;
+  const pageW = 338, pageH = 190;
+  const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: [pageW, pageH] });
+  for (let i = 0; i < slides.length; i++) {
+    if (i > 0) pdf.addPage([pageW, pageH], 'landscape');
+    const hs = slides[i]; const orig = hs.getAttribute('style') || '';
+    hs.style.cssText = 'width:1280px;height:720px;min-height:720px;max-height:720px;overflow:hidden;scroll-snap-align:none;';
+    try {
+      const canvas = await html2canvas(hs, { scale: 2, useCORS: true, allowTaint: true, width: 1280, height: 720, windowWidth: 1280, windowHeight: 720, logging: false });
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, pageW, pageH);
+    } catch (err) { console.warn('slide ' + (i + 1), err); }
+    hs.setAttribute('style', orig);
+  }
+  hideEls.forEach(el => { el.style.display = el.dataset.od || ''; delete el.dataset.od; });
+  pdf.save('leptomeningeal_CRC_presentation.pdf');
+  showToast('PDF downloaded!');
+}
+
+// ── PPTX download (html2canvas + PptxGenJS) ──
+async function downloadPPTX() {
+  if (typeof PptxGenJS === 'undefined' || typeof html2canvas === 'undefined') { showToast('Libraries not loaded (need internet)'); return; }
+  showToast('Generating PPTX...', 20000);
+  document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
+  const hideEls = document.querySelectorAll('.nav, .progress-bar, .kbd-hint, .download-btn, .edit-toolbar, .toast, .slide-counter, .interp-btn');
+  hideEls.forEach(el => { el.dataset.od = el.style.display; el.style.display = 'none'; });
+  const pptx = new PptxGenJS();
+  pptx.defineLayout({ name: 'WIDE', width: 13.333, height: 7.5 }); pptx.layout = 'WIDE';
+  const total = slides.length;
+  for (let i = 0; i < total; i++) {
+    const hs = slides[i]; const orig = hs.getAttribute('style') || '';
+    hs.style.cssText = 'width:1280px;height:720px;min-height:720px;max-height:720px;overflow:hidden;scroll-snap-align:none;';
+    try {
+      const canvas = await html2canvas(hs, { scale: 2, useCORS: true, allowTaint: true, width: 1280, height: 720, windowWidth: 1280, windowHeight: 720, logging: false });
+      const ps = pptx.addSlide();
+      ps.addImage({ data: canvas.toDataURL('image/png'), x: 0, y: 0, w: 13.333, h: 7.5 });
+      const isDark = hs.classList.contains('title-slide') || hs.classList.contains('ending-slide');
+      ps.addText((i + 1) + ' / ' + total, { x: 11.8, y: 7.0, w: 1.2, h: 0.35, fontSize: 10, color: isDark ? '70A0CC' : '999999', align: 'right', fontFace: 'Helvetica' });
+    } catch (err) { console.warn('slide ' + (i + 1), err); }
+    hs.setAttribute('style', orig);
+  }
+  hideEls.forEach(el => { el.style.display = el.dataset.od || ''; delete el.dataset.od; });
+  await pptx.writeFile({ fileName: 'leptomeningeal_CRC_presentation.pptx' });
+  showToast('PPTX downloaded!');
+}
+
+// ── Inline editing ──
+const EDITABLE_SELECTORS = 'h1, h2, h3, .card li, .card p, .key-point, .highlight-box, .figure-caption, .section-num, .subtitle, .outline-text, .presenter-info, .ending-sub, .ending-info, .ending-ref, .meta span, .loe-badge, .data-table td, .data-table th, .slide-counter';
+let editMode = false;
+let activeImageContainer = null;
+
+async function toggleEditMode() {
+  if (editMode) {
+    await savePresentation();
+    editMode = false; disableEditing();
+    document.getElementById('editToggleBtn').textContent = '✎ Edit';
+    document.getElementById('editToggleBtn').classList.remove('active');
+    document.getElementById('saveBtn').style.display = 'none';
+    document.getElementById('editStatus').style.display = 'none';
+    document.documentElement.style.scrollSnapType = '';
+    document.body.classList.remove('edit-mode');
+  } else {
+    editMode = true; enableEditing();
+    document.getElementById('editToggleBtn').textContent = '✕ Stop Editing';
+    document.getElementById('editToggleBtn').classList.add('active');
+    document.getElementById('saveBtn').style.display = '';
+    document.getElementById('editStatus').style.display = '';
+    document.documentElement.style.scrollSnapType = 'none';
+    document.body.classList.add('edit-mode');
+  }
+}
+function enableEditing() {
+  document.querySelectorAll(EDITABLE_SELECTORS).forEach(el => el.setAttribute('contenteditable', 'true'));
+  document.querySelectorAll('.figure-container img.main-fig').forEach(img => img.addEventListener('click', handleImageClick));
+}
+function disableEditing() {
+  document.querySelectorAll('[contenteditable="true"]').forEach(el => el.removeAttribute('contenteditable'));
+  document.querySelectorAll('.figure-container img.main-fig').forEach(img => img.removeEventListener('click', handleImageClick));
+}
+function handleImageClick() { activeImageContainer = this; document.getElementById('imageUploadInput').click(); }
+document.getElementById('imageUploadInput').addEventListener('change', function () {
+  if (this.files[0] && activeImageContainer) {
+    const reader = new FileReader();
+    reader.onload = e => { activeImageContainer.src = e.target.result; };
+    reader.readAsDataURL(this.files[0]); this.value = '';
+  }
+});
+let _fileHandle = null;
+function buildCleanHTML() {
+  const clone = document.documentElement.cloneNode(true);
+  ['#editToolbar', '#imageUploadInput'].forEach(s => { const el = clone.querySelector(s); if (el) el.remove(); });
+  clone.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+  clone.querySelectorAll('.has-source').forEach(el => el.classList.remove('has-source'));
+  const navDots = clone.querySelector('#navDots'); if (navDots) navDots.innerHTML = '';
+  clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+  const body = clone.querySelector('body'); if (body) body.classList.remove('edit-mode', 'presenter-mode');
+  clone.removeAttribute('style');
+  let attrs = '';
+  for (let i = 0; i < clone.attributes.length; i++) { const a = clone.attributes[i]; attrs += ' ' + a.name + '="' + a.value + '"'; }
+  return '<!DOCTYPE html>\n<html' + attrs + '>' + clone.innerHTML + '</html>';
+}
+async function savePresentation() {
+  const html = buildCleanHTML();
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  if (window.showSaveFilePicker) {
+    try {
+      if (!_fileHandle) {
+        _fileHandle = await window.showSaveFilePicker({ suggestedName: location.pathname.split('/').pop() || 'presentation.html', types: [{ description: 'HTML file', accept: { 'text/html': ['.html'] } }] });
+      }
+      const w = await _fileHandle.createWritable(); await w.write(blob); await w.close();
+      const status = document.getElementById('editStatus');
+      if (status) { const prev = status.textContent; status.textContent = 'Saved ✓'; status.style.background = '#27ae60'; setTimeout(() => { status.textContent = prev; status.style.background = ''; }, 1500); }
+      return;
+    } catch (err) { if (err.name === 'AbortError') return; }
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url;
+  a.download = location.pathname.split('/').pop() || 'presentation.html';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
