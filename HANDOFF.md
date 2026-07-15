@@ -1,60 +1,44 @@
-# Handoff Notes — 2026-03-19 Session
+# Handoff Notes — 2026-07-15 Session
 
-## What was done
+## What was done — 0716 JR: Leptomeningeal Metastasis (519 cases)
 
-### 1. Generated PPTX for 0319 JR — Topical Tranexamic Acid in Rhinoplasty
-- **Paper:** Vural O, Inan S, Buyuklu AF. PRS 2024;153(3):609. RCT, n=50, LOE II.
-- **Output:** `0319 JR/topical_TXA_rhinoplasty_journal_reading/presentation.pptx` (25 slides)
-- **Figures extracted:** 5 SDC supplement images (intraop photos, grading scales, clinical photos) + 4 box plots (Figs 1-4 from main paper) + PRS logo + award badge
-- **Presenter:** PGY2 趙毅 (Chao Yi) | Supervisor: VS 陳慶恩
+- **Paper:** Hyun JW, et al. Leptomeningeal metastasis: Clinical experience of 519 cases. *Eur J Cancer* 2016;56:107–114. Retrospective single-center cohort (National Cancer Center, Korea), N=519, LOE III.
+- **Presenter:** Y2 趙毅 | Supervisor: VS 藍苑慈 | English | ~10 min, condensed, large font.
+- **Deliverables (both generated):**
+  - `0716 JR/LM_519cases_journal_reading/presentation.pptx` — editable PPTX, **19 slides**
+  - `0716 JR/LM_519cases_website/presentation_portable.html` — self-contained portable HTML (~2.2 MB, images base64-embedded)
+  - `0716 JR/LM_519cases_website/presentation.html` — dev version (external images)
 
-### Slide structure (25 slides)
-1. Title slide (deep blue gradient, PRS logo, award badge, LOE badge, study tags)
-2. Outline (14-item two-column TOC)
-3. Background (two-column cards + key point box)
-4. TA Mechanism of Action
-5. Study Objective & PICO (table)
-6. Study Design & Methods
-7. Surgical Technique & TA Application (+ SDC 1 intraop photo)
-8. Ecchymosis Grading Scale (+ SDC 2)
-9. Edema Grading Scale (+ SDC 3)
-10. Results — Demographics (table)
-11. Eyelid Edema Scores (table + key finding box)
-12. Edema — Within & Between Groups (Figs 1-2)
-13. Periorbital Ecchymosis Scores (table + key finding box)
-14. Ecchymosis — Within & Between Groups (Figs 3-4)
-15. Clinical Photos — Control Group (SDC 4)
-16. Clinical Photos — TA Group (SDC 5)
-17. Discussion — Key Findings
-18. Discussion — Mechanism (ecchymosis vs edema pathophysiology)
-19. Discussion — Comparison with Literature (Ghavimi 2017, Sakallioglu 2015)
-20. Discussion — Advantages of Topical TA (+ Kang 2020, Butz 2016)
-21. Discussion — Clinical Implications
-22. Discussion — Strengths & Limitations (two-column green/red)
-23. Discussion — Future Research Directions
-24. Conclusions & Clinical Pearl
-25. Thank You / Q&A
+## Special design (per user request)
 
-### 2. Font size adjustment
-- User requested smaller text throughout
-- Reduced: titles 32→28pt, card headers 22→19pt, body 22→18pt, card bullets 20→17pt, table headers 18→16pt, table cells 16→14pt, highlight/key point boxes 20→17pt, captions 14→12pt
-- Title slide and ending slide kept original large display fonts
+- **Title slide:** uses the paper's own title screenshot (`title_banner.png`, cropped from p.1) on a white card over blue gradient — no online search needed.
+- **Tables/figures shown standalone, explained separately:**
+  - **PPTX:** each key figure/table gets a *clean* slide, then a *close-up* slide where the full image becomes a dimmed background with a red **特寫框框** source frame + a bright zoom crop + explanation box.
+  - **HTML:** the figure/table sits on one slide with a **"🔍 View Interpretation"** button that opens a **popup box (跳出式框框)** showing the close-up crop + interpretation bullets + takeaway.
+  - Applied to: Fig 1 (overall survival), Fig 2 (by treatment), Fig 3 (NSCLC vs SCLC), Table 6 (Cox prognostic factors).
+- **Source-excerpt popups:** every HTML content block has a hidden `.source-text`; double-click opens the original paper quote for Q&A fact-checking.
 
-## Files changed
+## Slide structure
 
-- `0319 JR/topical_TXA_rhinoplasty_journal_reading/` — new output folder
-  - `figures/` — extracted images (SDC 1-5, Figs 1-4, PRS logo, award)
-  - `presentation.pptx` — final 25-slide presentation
-- `/tmp/create_presentation.py` — generation script (can re-run to regenerate)
+PPTX 19 slides: Title · Outline · Background · Objective&Methods · Demographics(T1) · Symptoms&Dx(T2) · CSF&Treatment(T3,T4) · Fig1 clean+zoom · Fig2 clean+zoom · Fig3 clean+zoom · Table6 clean+zoom · Discussion(findings) · Discussion(limitations) · Conclusion · Ending.
 
-## Current state
+HTML 15 slides: same content, but each figure/table clean+zoom pair merged into ONE slide (zoom = popup). Outline lists 9 sections.
 
-- PPTX is complete and ready for presentation
-- Generation script at `/tmp/create_presentation.py` can be re-run if edits are needed
-- No website version generated yet (can run `/presentation-website` if needed)
+## Key facts (for Q&A)
 
-## What to know for next session
+- Median OS **3 mo** (95% CI 2.7–3.3); 97% died; 6-mo 28%, 1-yr 10%.
+- Lung 64% (92% NSCLC), breast 18%, GI 8%. Solid:hematopoietic ≈ 26:1.
+- Active Tx vs supportive: **4 vs 1 mo (p<0.001)**; chemoradiation 5 mo (best).
+- NSCLC 3 mo vs SCLC 1 mo (p<0.001) — only significant tumor subgroup.
+- 3 independent favorable factors (multivariable Cox, Table 6): CSF protein ≤50 mg/dl (HR 0.7, p=0.002), KPS ≥70 (HR 0.6, p<0.001), active treatment (HR 0.5, p<0.001).
 
-- **Font sizes:** user prefers slightly smaller fonts than the skill defaults (see adjustment above)
-- **Presenter title:** PGY2 趙毅, NOT R2 — user corrected this
-- **Paper details:** Topical TA (250 mg/2.5 mL pledgets, 5 min) after osteotomy in open septorhinoplasty. Key finding: ecchymosis reduced on ALL days, edema only on Day 1.
+## Regeneration
+
+- PPTX script: `/tmp/create_pptx.py` (self-contained; edit `OUTDIR`/`FIG` if paths move).
+- Figures/tables cropped with PyMuPDF block-analysis into `LM_519cases_journal_reading/figures/`.
+- Portable HTML: re-run the base64 inline step on `presentation.html`.
+
+## Environment notes
+
+- LibreOffice in this container cannot load any .pptx (env issue) — PPTX could not be rendered here; verified structurally (0 shape overflows). HTML verified visually via Chromium/Playwright.
+- Output files (`*.pptx`, `*_portable.html`, `presentation_images/`) are gitignored by the repo; they were **force-added** to this branch so the deliverables are preserved.
