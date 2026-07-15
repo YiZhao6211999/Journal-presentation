@@ -22,3 +22,7 @@
 # Python cache
 __pycache__/
 *.pyc
+
+# Generated presentation output folders (regenerate via build_*.py)
+**/*_journal_reading/
+**/*_website/
