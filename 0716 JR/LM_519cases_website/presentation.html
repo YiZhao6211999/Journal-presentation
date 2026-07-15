@@ -50,6 +50,20 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
   transition:transform .15s,background .15s}
 .interp-btn:hover{background:var(--primary-light);transform:translateY(-1px)}
 .interp-btn.green{background:var(--success)}
+/* standalone clickable figure/table */
+.fig-stage{flex:1;display:flex;justify-content:center;align-items:center;gap:2rem;min-height:0;margin-top:.3rem}
+.figure-container.standalone{cursor:pointer;transition:transform .18s,box-shadow .18s;max-width:100%}
+.figure-container.standalone:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(10,64,117,.22)}
+.figure-container.standalone img{max-height:72vh}
+.fig-stage.dual .figure-container.standalone img{max-height:60vh}
+.click-hint{display:inline-flex;align-items:center;gap:.4rem;margin-top:.6rem;background:var(--primary);
+  color:#fff;border-radius:22px;padding:.4rem 1.1rem;font-size:.9rem;font-weight:700;
+  box-shadow:0 3px 10px rgba(10,64,117,.3)}
+.figure-container.standalone:hover .click-hint{background:var(--primary-light)}
+.interp-source{margin-top:1.1rem;border-top:1px dashed var(--border);padding-top:.8rem}
+.interp-src-label{font-size:.72rem;font-weight:800;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
+.interp-source blockquote{border-left:4px solid var(--primary-light);padding:.5rem .9rem;margin-top:.35rem;
+  background:#f1f5f9;color:#334155;font-style:italic;border-radius:4px;font-size:.95rem;line-height:1.55}
 .stat-row{display:flex;gap:1rem;margin:.4rem 0 1rem}
 .stat{flex:1;background:#fff;border-radius:10px;padding:.9rem;text-align:center;
   box-shadow:0 3px 12px rgba(15,23,42,.06);border-top:4px solid var(--primary-light)}
@@ -256,220 +270,117 @@ body.presenter-mode{cursor:default}
   </div>
 </section>
 
-<!-- ===== 5. COHORT & DEMOGRAPHICS ===== -->
+<!-- ===== 5. COHORT & DEMOGRAPHICS (Table 1, standalone) ===== -->
 <section class="slide">
   <div class="slide-inner">
     <h2 class="section-header">Cohort &amp; Demographics</h2>
-    <div class="section-sub">03 — Results</div>
-    <div class="grid-fig">
-      <div class="figure-container has-source fade-in">
-        <img src="presentation_images/table1_demographics.png" alt="Table 1" style="max-height:66vh">
+    <div class="section-sub">03 — Results&nbsp;&nbsp;·&nbsp;&nbsp;點擊表格查看解讀 · Click table for interpretation</div>
+    <div class="fig-stage">
+      <div class="figure-container standalone interp-trigger fade-in" onclick="openInterp('interpT1')">
+        <img src="presentation_images/table1_demographics.png" alt="Table 1">
         <div class="figure-caption">Table 1 — Demographics &amp; primary tumors</div>
-        <div class="source-text"><blockquote>"The male-to-female ratio was approximately 2:3 (209:310), the median age of LM onset was 56 years (range 14–83), and the median KPS at LM diagnosis was 60 (range 20–100)... The most common primary tumor was lung cancer (n=334, 64%) followed by breast cancer (n=96, 18%) and gastrointestinal cancer (n=39, 8%)."</blockquote></div>
-      </div>
-      <div class="card fade-in">
-        <ul>
-          <li><b>Sex (M:F):</b> 209 : 310 (≈ 2:3)</li>
-          <li><b>Median age:</b> 56 y (14–83)</li>
-          <li><b>Median KPS:</b> 60 (20–100)</li>
-          <li><b>Primary → LM:</b> median 18 mo</li>
-          <li><b>Solid tumors:</b> 497 (96%)</li>
-          <li>&nbsp;&nbsp;• Lung 334 (64%) — 92% NSCLC</li>
-          <li>&nbsp;&nbsp;• Breast 96 (18%) · GI 39 (8%)</li>
-          <li><b>Prior/current CNS mets:</b> 363 (70%)</li>
-        </ul>
-        <div class="source-text"><blockquote>"Of the 519 patients, 497 (96%) had solid tumors, 19 (3%) had hematopoietic tumors, and 3 (1%) had tumors of unknown etiology... Prior or current CNS (brain and/or spinal cord) metastasis was reported in 363 patients (70%)."</blockquote></div>
-        <span class="dblhint">double-click for original text</span>
+        <div class="click-hint">🔍 點擊查看解讀 · Click for interpretation</div>
       </div>
     </div>
     <div class="slide-counter">5 / 15</div>
   </div>
 </section>
 
-<!-- ===== 6. SYMPTOMS & DIAGNOSIS ===== -->
+<!-- ===== 6. SYMPTOMS & DIAGNOSIS (Table 2, standalone) ===== -->
 <section class="slide">
   <div class="slide-inner">
     <h2 class="section-header">Symptoms &amp; Diagnosis</h2>
-    <div class="section-sub">04 — Results</div>
-    <div class="grid-fig">
-      <div class="figure-container has-source fade-in">
-        <img src="presentation_images/table2_symptoms_dx_tx.png" alt="Table 2" style="max-height:66vh">
+    <div class="section-sub">04 — Results&nbsp;&nbsp;·&nbsp;&nbsp;點擊表格查看解讀 · Click table for interpretation</div>
+    <div class="fig-stage">
+      <div class="figure-container standalone interp-trigger fade-in" onclick="openInterp('interpT2')">
+        <img src="presentation_images/table2_symptoms_dx_tx.png" alt="Table 2">
         <div class="figure-caption">Table 2 — Symptoms, diagnosis &amp; treatment</div>
-        <div class="source-text"><blockquote>"The most common clinical presentations were cerebral symptoms such as headache (79%), followed by posterior fossa symptoms including various cranial neuropathies (29%) and spinal cord/root symptoms (13%)... The diagnosis of LM was established by both CSF cytology and MRI in 42%, by CSF cytology alone in 22%, and by MRI alone in 35%."</blockquote></div>
+        <div class="click-hint">🔍 點擊查看解讀 · Click for interpretation</div>
       </div>
-      <div class="card fade-in">
-        <ul>
-          <li><b>Cerebral (headache):</b> 79%</li>
-          <li><b>Posterior fossa / cranial N:</b> 29%</li>
-          <li><b>Spinal cord / root:</b> 13%</li>
-          <li><b>Asymptomatic:</b> 2%</li>
-        </ul>
-        <div style="margin-top:.8rem;font-weight:700;color:var(--primary)">Diagnosis established by:</div>
-        <ul>
-          <li>MRI + CSF cytology — <b>42%</b></li>
-          <li>MRI alone — <b>35%</b></li>
-          <li>CSF cytology alone — <b>22%</b></li>
-        </ul>
-        <div class="source-text"><blockquote>"In contrast, 29% had negative CSF cytology but positive MRI results... Complementary use of the two diagnostic tools would facilitate detection of patients with LM in clinical practice."</blockquote></div>
-        <span class="dblhint">double-click for original text</span>
-      </div>
-    </div>
-    <div class="highlight-box fade-in" style="margin-top:.9rem">
-      <b>Complementary tools:</b> 29% were CSF-negative but MRI-positive → use both MRI and CSF cytology.
-      <div class="source-text"><blockquote>"Eighteen percent of patients had positive CSF cytology but negative MRI findings. In contrast, 29% had negative CSF cytology but positive MRI results."</blockquote></div>
-      <span class="dblhint">double-click for original text</span>
     </div>
     <div class="slide-counter">6 / 15</div>
   </div>
 </section>
 
-<!-- ===== 7. CSF & TREATMENT ===== -->
+<!-- ===== 7. CSF & TREATMENT (Tables 3 & 4, standalone, each clickable) ===== -->
 <section class="slide">
   <div class="slide-inner">
     <h2 class="section-header">CSF Findings &amp; Treatment</h2>
-    <div class="section-sub">05 — Results</div>
-    <div class="grid-fig">
-      <div class="fade-in">
-        <div class="figure-container has-source" style="margin-bottom:.8rem">
-          <img src="presentation_images/table3_csf.png" alt="Table 3" style="max-height:26vh">
-          <div class="figure-caption">Table 3 — CSF findings at diagnosis</div>
-          <div class="source-text"><blockquote>"Cytology was malignant in 68%, opening pressure was increased in 38%, leucocytes were elevated in 46%, protein was elevated in 59%, and glucose was decreased in 25%."</blockquote></div>
-        </div>
-        <div class="figure-container has-source">
-          <img src="presentation_images/table4_chemo_radio.png" alt="Table 4" style="max-height:30vh">
-          <div class="figure-caption">Table 4 — Chemo / radiotherapy detail</div>
-          <div class="source-text"><blockquote>"A total of 320 patients received chemotherapy: intrathecal chemotherapy alone in 84%, systemic chemotherapy alone in 3% and both in 13%... Radiotherapy was given to 140 patients: whole brain radiation in 85%, focal radiation in 14%."</blockquote></div>
-        </div>
+    <div class="section-sub">05 — Results&nbsp;&nbsp;·&nbsp;&nbsp;點擊任一表格查看解讀 · Click either table</div>
+    <div class="fig-stage dual">
+      <div class="figure-container standalone interp-trigger fade-in" onclick="openInterp('interpT3')">
+        <img src="presentation_images/table3_csf.png" alt="Table 3">
+        <div class="figure-caption">Table 3 — CSF findings at diagnosis</div>
+        <div class="click-hint">🔍 點擊查看解讀 · Click</div>
       </div>
-      <div class="card fade-in">
-        <ul>
-          <li><b>CSF cytology positive:</b> 68%</li>
-          <li><b>Elevated protein (&gt;50):</b> 59%</li>
-          <li><b>Pleocytosis:</b> 46% · <b>↑ICP:</b> 38%</li>
-        </ul>
-        <div style="margin-top:.7rem;font-weight:700;color:var(--primary)">Treatment (n = 519):</div>
-        <ul>
-          <li>Chemotherapy alone — <b>45%</b></li>
-          <li>Best supportive care — <b>28%</b></li>
-          <li>Chemo + radiation — <b>17%</b></li>
-          <li>Radiation alone — <b>10%</b></li>
-          <li><b>Intrathecal CTx:</b> 84% (mostly methotrexate)</li>
-        </ul>
-        <div class="source-text"><blockquote>"Chemotherapy was the only treatment for 232 (45%) patients, 52 (10%) received radiotherapy alone, and 88 (17%) received both chemotherapy and radiation. 147 (28%) received best supportive care only."</blockquote></div>
-        <span class="dblhint">double-click for original text</span>
+      <div class="figure-container standalone interp-trigger fade-in" onclick="openInterp('interpT4')">
+        <img src="presentation_images/table4_chemo_radio.png" alt="Table 4">
+        <div class="figure-caption">Table 4 — Chemo / radiotherapy detail</div>
+        <div class="click-hint">🔍 點擊查看解讀 · Click</div>
       </div>
     </div>
     <div class="slide-counter">7 / 15</div>
   </div>
 </section>
 
-<!-- ===== 8. SURVIVAL — ENTIRE COHORT (Fig 1) ===== -->
+<!-- ===== 8. SURVIVAL — ENTIRE COHORT (Fig 1, standalone) ===== -->
 <section class="slide">
   <div class="slide-inner">
     <h2 class="section-header">Survival — Entire Cohort</h2>
-    <div class="section-sub">06 — Survival Outcomes</div>
-    <div class="stat-row fade-in">
-      <div class="stat"><div class="num">3 mo</div><div class="lbl">Median overall survival<br>(95% CI 2.7–3.3)</div></div>
-      <div class="stat"><div class="num">97%</div><div class="lbl">Died at last follow-up<br>(506 / 519)</div></div>
-      <div class="stat"><div class="num">28%</div><div class="lbl">6-month survival<br>(1-yr 10%)</div></div>
-    </div>
-    <div class="grid-fig">
-      <div class="figure-container has-source fade-in">
-        <img src="presentation_images/fig1_overall_survival.png" alt="Figure 1" style="max-height:52vh">
+    <div class="section-sub">06 — Survival Outcomes&nbsp;&nbsp;·&nbsp;&nbsp;點擊圖表查看解讀 · Click figure for interpretation</div>
+    <div class="fig-stage">
+      <div class="figure-container standalone interp-trigger fade-in" onclick="openInterp('interp1')">
+        <img src="presentation_images/fig1_overall_survival.png" alt="Figure 1">
         <div class="figure-caption">Figure 1 — Kaplan–Meier, overall survival (n = 519)</div>
-        <button class="interp-btn" onclick="openInterp('interp1')">🔍 View Interpretation</button>
-        <div class="source-text"><blockquote>"Median overall survival for the entire cohort was 3 months (95% confidence interval 2.7–3.3 months). Of the 519 LM patients, 506 (97%) had died at last follow-up."</blockquote></div>
-      </div>
-      <div class="card fade-in">
-        <ul>
-          <li>Survival <b>falls below 50%</b> by ~3 months — a steep early drop.</li>
-          <li>Long-term survival is rare: 1-yr <b>10%</b>, &gt;24 mo only <b>3%</b>.</li>
-          <li>Reflects a <b>late, lethal</b> event even in the MRI era.</li>
-        </ul>
-        <div class="source-text"><blockquote>"The 6-month survival rate was 28% (145 of 519 patients)... The 1-year survival rate was 10% (53 of 519), and of these, 14 (3%) survived for longer than 24 months."</blockquote></div>
-        <span class="dblhint">double-click for original text</span>
+        <div class="click-hint">🔍 點擊查看解讀 · Click for interpretation</div>
       </div>
     </div>
     <div class="slide-counter">8 / 15</div>
   </div>
 </section>
 
-<!-- ===== 9. SURVIVAL BY TREATMENT (Fig 2) ===== -->
+<!-- ===== 9. SURVIVAL BY TREATMENT (Fig 2, standalone) ===== -->
 <section class="slide">
   <div class="slide-inner">
     <h2 class="section-header">Survival by Treatment</h2>
-    <div class="section-sub">06 — Survival Outcomes</div>
-    <div class="grid-fig">
-      <div class="figure-container has-source fade-in">
-        <img src="presentation_images/fig2_survival_by_treatment.png" alt="Figure 2" style="max-height:60vh">
+    <div class="section-sub">06 — Survival Outcomes&nbsp;&nbsp;·&nbsp;&nbsp;點擊圖表查看解讀 · Click figure for interpretation</div>
+    <div class="fig-stage">
+      <div class="figure-container standalone interp-trigger fade-in" onclick="openInterp('interp2')">
+        <img src="presentation_images/fig2_survival_by_treatment.png" alt="Figure 2">
         <div class="figure-caption">Figure 2 — 1: supportive · 2: RTx · 3: CTx · 4: chemoradiation</div>
-        <button class="interp-btn green" onclick="openInterp('interp2')">🔍 View Interpretation</button>
-        <div class="source-text"><blockquote>"Treated patients showed significantly higher median overall survival than patients with best supportive care (1 month [0.8–1.2] versus 4 months [3.5–4.7], p < 0.001). Patients treated with both chemotherapy and radiation (5 months) revealed the highest median overall survival."</blockquote></div>
-      </div>
-      <div class="card fade-in">
-        <ul>
-          <li><b>Active Tx vs supportive:</b> <span class="sig">4 vs 1 mo (p&lt;0.001)</span></li>
-          <li><b>Chemoradiation (4):</b> 5 mo — highest</li>
-          <li><b>Chemo (3) / RTx (2):</b> 3 mo each</li>
-          <li><b>Supportive care (1):</b> 1 mo — lowest</li>
-        </ul>
-        <div class="source-text"><blockquote>"Patients treated with both chemotherapy and radiation (5 months [3.5–6.5]) revealed the highest median overall survival than patients treated with chemotherapy (3 months), radiotherapy alone (3 months), or best supportive care (1 month) (p < 0.001)."</blockquote></div>
-        <span class="dblhint">double-click for original text</span>
+        <div class="click-hint">🔍 點擊查看解讀 · Click for interpretation</div>
       </div>
     </div>
     <div class="slide-counter">9 / 15</div>
   </div>
 </section>
 
-<!-- ===== 10. SURVIVAL — LUNG HISTOLOGY (Fig 3) ===== -->
+<!-- ===== 10. SURVIVAL — LUNG HISTOLOGY (Fig 3, standalone) ===== -->
 <section class="slide">
   <div class="slide-inner">
     <h2 class="section-header">Survival — Lung Cancer by Histology</h2>
-    <div class="section-sub">06 — Survival Outcomes</div>
-    <div class="grid-fig">
-      <div class="figure-container has-source fade-in">
-        <img src="presentation_images/fig3_survival_by_histology.png" alt="Figure 3" style="max-height:58vh">
+    <div class="section-sub">06 — Survival Outcomes&nbsp;&nbsp;·&nbsp;&nbsp;點擊圖表查看解讀 · Click figure for interpretation</div>
+    <div class="fig-stage">
+      <div class="figure-container standalone interp-trigger fade-in" onclick="openInterp('interp3')">
+        <img src="presentation_images/fig3_survival_by_histology.png" alt="Figure 3">
         <div class="figure-caption">Figure 3 — 1: NSCLC · 2: SCLC (log-rank p &lt; 0.001)</div>
-        <button class="interp-btn" onclick="openInterp('interp3')">🔍 View Interpretation</button>
-        <div class="source-text"><blockquote>"The only significant difference was observed in overall survival within lung cancer patients: the median overall survival for patients with non-small cell lung cancer was 3 months compared to 1 month for patients with small cell lung cancer (p < 0.001)."</blockquote></div>
-      </div>
-      <div class="card fade-in">
-        <ul>
-          <li><b>NSCLC (curve 1):</b> 3 months</li>
-          <li><b>SCLC (curve 2):</b> <span class="sig">1 month (p&lt;0.001)</span></li>
-          <li><b>No difference:</b> solid vs hematopoietic, or lung vs breast.</li>
-          <li><b>NSCLC</b> = the only favorable tumor subgroup.</li>
-        </ul>
-        <div class="source-text"><blockquote>"Median overall survival was not significantly different between patients with solid and hematopoietic tumors. There was no significant difference in survival when lung and breast cancer patients were compared."</blockquote></div>
-        <span class="dblhint">double-click for original text</span>
+        <div class="click-hint">🔍 點擊查看解讀 · Click for interpretation</div>
       </div>
     </div>
     <div class="slide-counter">10 / 15</div>
   </div>
 </section>
 
-<!-- ===== 11. PROGNOSTIC FACTORS (Table 6) ===== -->
+<!-- ===== 11. PROGNOSTIC FACTORS (Table 6, standalone) ===== -->
 <section class="slide">
   <div class="slide-inner">
     <h2 class="section-header">Prognostic Factors</h2>
-    <div class="section-sub">07 — Cox Regression</div>
-    <div class="grid-fig">
-      <div class="figure-container has-source fade-in">
-        <img src="presentation_images/table6_prognostic_all.png" alt="Table 6" style="max-height:64vh">
+    <div class="section-sub">07 — Cox Regression&nbsp;&nbsp;·&nbsp;&nbsp;點擊表格查看解讀 · Click table for interpretation</div>
+    <div class="fig-stage">
+      <div class="figure-container standalone interp-trigger fade-in" onclick="openInterp('interp6')">
+        <img src="presentation_images/table6_prognostic_all.png" alt="Table 6">
         <div class="figure-caption">Table 6 — Univariate &amp; multivariate Cox regression (entire cohort)</div>
-        <button class="interp-btn" onclick="openInterp('interp6')">🔍 View Interpretation</button>
-        <div class="source-text"><blockquote>"CSF protein level ≤50 mg/dl, KPS ≥70 at the time of LM diagnosis, and the application of active treatment continued to be significant upon multivariate analysis."</blockquote></div>
-      </div>
-      <div class="card fade-in">
-        <ul>
-          <li>3 <b>independent</b> favorable factors on multivariable Cox:</li>
-          <li>① CSF protein ≤50 mg/dl — <span class="pos">HR 0.7, p=0.002</span></li>
-          <li>② KPS ≥70 — <span class="pos">HR 0.6, p&lt;0.001</span></li>
-          <li>③ Active treatment — <span class="pos">HR 0.5, p&lt;0.001</span></li>
-          <li><b>Not significant:</b> age, sex, MRI enhancement, cytology, ↑ICP.</li>
-        </ul>
-        <div class="source-text"><blockquote>"In patients who received treatment, CSF protein level ≤50 mg/dl and KPS ≥70 at the time of LM diagnosis remained significant favorable prognostic factors upon both univariate and multivariate analysis."</blockquote></div>
-        <span class="dblhint">double-click for original text</span>
+        <div class="click-hint">🔍 點擊查看解讀 · Click for interpretation</div>
       </div>
     </div>
     <div class="slide-counter">11 / 15</div>
@@ -555,6 +466,57 @@ body.presenter-mode{cursor:default}
 </section>
 
 <!-- ===== INTERPRETATION CONTENT (跳出式框框) ===== -->
+<div id="interpT1" class="interp-store" style="display:none"
+  data-title="Table 1 — Demographics &amp; Primary Tumors" data-color="red" data-wide="1">
+  <ul class="interp-list">
+    <li><b>Sex (M:F):</b> 209 : 310 (≈ 2:3) &nbsp;·&nbsp; <b>Median age:</b> 56 y (14–83)</li>
+    <li><b>Median KPS:</b> 60 (20–100) &nbsp;·&nbsp; <b>Primary → LM:</b> median 18 mo</li>
+    <li><b>Solid tumors 497 (96%):</b> Lung 334 (64%, 92% NSCLC) · Breast 96 (18%) · GI 39 (8%)</li>
+    <li><b>Hematopoietic:</b> 19 (3%) &nbsp;·&nbsp; <b>Prior/current CNS mets:</b> 363 (70%)</li>
+  </ul>
+  <div class="interp-takeaway"><b>Take-home:</b> a mostly solid-tumor, lung-predominant (Asian) cohort with moderate performance status (KPS 60).</div>
+  <div class="interp-source"><span class="interp-src-label">原文 Original text</span>
+    <blockquote>"The male-to-female ratio was approximately 2:3 (209:310), the median age of LM onset was 56 years (range 14–83), and the median KPS at LM diagnosis was 60... The most common primary tumor was lung cancer (n=334, 64%) followed by breast cancer (n=96, 18%) and gastrointestinal cancer (n=39, 8%)."</blockquote></div>
+</div>
+
+<div id="interpT2" class="interp-store" style="display:none"
+  data-title="Table 2 — Symptoms &amp; Diagnosis" data-color="red" data-wide="1">
+  <ul class="interp-list">
+    <li><b>Cerebral (headache):</b> 79% &nbsp;·&nbsp; <b>Posterior fossa / cranial N:</b> 29%</li>
+    <li><b>Spinal cord / root:</b> 13% &nbsp;·&nbsp; <b>Asymptomatic:</b> 2%</li>
+    <li><b>Diagnosis:</b> MRI + CSF cytology 42% · MRI alone 35% · CSF alone 22%</li>
+    <li><b>Complementary tools:</b> 29% were CSF-negative but MRI-positive → use both.</li>
+  </ul>
+  <div class="interp-takeaway"><b>Take-home:</b> cerebral symptoms dominate; MRI and CSF cytology are complementary — neither alone is enough.</div>
+  <div class="interp-source"><span class="interp-src-label">原文 Original text</span>
+    <blockquote>"The most common clinical presentations were cerebral symptoms such as headache (79%)... The diagnosis of LM was established by both CSF cytology and MRI in 42%, by CSF cytology alone in 22%, and by MRI alone in 35%. In contrast, 29% had negative CSF cytology but positive MRI results."</blockquote></div>
+</div>
+
+<div id="interpT3" class="interp-store" style="display:none"
+  data-title="Table 3 — CSF Findings at Diagnosis" data-color="red" data-wide="1">
+  <ul class="interp-list">
+    <li><b>Cytology positive:</b> 68% (332/486)</li>
+    <li><b>Elevated protein (&gt;50 mg/dl):</b> 59% &nbsp;·&nbsp; <b>Pleocytosis:</b> 46%</li>
+    <li><b>↑ Opening pressure:</b> 38% &nbsp;·&nbsp; <b>Decreased glucose:</b> 25%</li>
+  </ul>
+  <div class="interp-takeaway"><b>Take-home:</b> CSF abnormalities are common but non-specific; only 6% had completely normal CSF.</div>
+  <div class="interp-source"><span class="interp-src-label">原文 Original text</span>
+    <blockquote>"Cytology was malignant in 68%, opening pressure was increased in 38%, leucocytes were elevated in 46%, protein was elevated in 59%, and glucose was decreased in 25%."</blockquote></div>
+</div>
+
+<div id="interpT4" class="interp-store" style="display:none"
+  data-title="Table 4 — Chemotherapy &amp; Radiotherapy" data-color="green" data-wide="1">
+  <ul class="interp-list">
+    <li><b>Treatment (n=519):</b> CTx alone 45% · supportive 28% · CTx+RTx 17% · RTx alone 10%</li>
+    <li><b>Chemotherapy route (n=320):</b> intrathecal alone 84% · both 13% · systemic alone 3%</li>
+    <li><b>Regimens:</b> mostly methotrexate ± cytarabine</li>
+    <li><b>Radiotherapy (n=140):</b> whole-brain 85% · focal 14%</li>
+  </ul>
+  <div class="interp-takeaway"><b>Take-home:</b> intrathecal chemotherapy (methotrexate) was the treatment backbone; whole-brain RT the usual radiation.</div>
+  <div class="interp-source"><span class="interp-src-label">原文 Original text</span>
+    <blockquote>"A total of 320 patients received chemotherapy: intrathecal chemotherapy alone in 84%, systemic chemotherapy alone in 3% and both in 13%... Radiotherapy was given to 140 patients: whole brain radiation in 85%, focal radiation in 14%."</blockquote></div>
+</div>
+
 <div id="interp1" class="interp-store" style="display:none"
   data-title="Figure 1 — Overall Survival" data-color="red" data-zoom="presentation_images/zoom_fig1_median.png">
   <ul class="interp-list">
@@ -564,6 +526,8 @@ body.presenter-mode{cursor:default}
     <li><b>Long-term rare:</b> 6-mo 28% · 1-yr 10% · &gt;24 mo only 3%.</li>
   </ul>
   <div class="interp-takeaway"><b>Bottom line:</b> LM is a late, lethal event — median survival ~3 months despite MRI-era diagnosis.</div>
+  <div class="interp-source"><span class="interp-src-label">原文 Original text</span>
+    <blockquote>"Median overall survival for the entire cohort was 3 months (95% confidence interval 2.7–3.3 months). Of the 519 LM patients, 506 (97%) had died at last follow-up. The 6-month survival rate was 28%... The 1-year survival rate was 10%."</blockquote></div>
 </div>
 
 <div id="interp2" class="interp-store" style="display:none"
@@ -575,6 +539,8 @@ body.presenter-mode{cursor:default}
     <li><b>Supportive care (1):</b> 1 mo — lowest.</li>
   </ul>
   <div class="interp-takeaway"><b>Dose–response:</b> combined chemotherapy + radiation gave the best median survival (5 months).</div>
+  <div class="interp-source"><span class="interp-src-label">原文 Original text</span>
+    <blockquote>"Treated patients showed significantly higher median overall survival than patients with best supportive care (1 month [0.8–1.2] versus 4 months [3.5–4.7], p < 0.001). Patients treated with both chemotherapy and radiation (5 months [3.5–6.5]) revealed the highest median overall survival."</blockquote></div>
 </div>
 
 <div id="interp3" class="interp-store" style="display:none"
@@ -585,6 +551,8 @@ body.presenter-mode{cursor:default}
     <li><b>No difference:</b> solid vs hematopoietic, or lung vs breast.</li>
   </ul>
   <div class="interp-takeaway"><b>Key subgroup:</b> NSCLC histology was the only favorable primary-tumor subgroup for survival.</div>
+  <div class="interp-source"><span class="interp-src-label">原文 Original text</span>
+    <blockquote>"The only significant difference was observed in overall survival within lung cancer patients: the median overall survival for patients with non-small cell lung cancer was 3 months compared to 1 month for patients with small cell lung cancer (p < 0.001)."</blockquote></div>
 </div>
 
 <div id="interp6" class="interp-store" style="display:none"
@@ -596,6 +564,8 @@ body.presenter-mode{cursor:default}
     <li><b>Not significant:</b> age, sex, MRI enhancement, CSF cytology, ↑ICP.</li>
   </ul>
   <div class="interp-takeaway"><b>Clinical use:</b> in treated patients, KPS ≥70 &amp; CSF protein ≤50 remained the two favorable markers.</div>
+  <div class="interp-source"><span class="interp-src-label">原文 Original text</span>
+    <blockquote>"CSF protein level ≤50 mg/dl, KPS ≥70 at the time of LM diagnosis, and the application of active treatment continued to be significant upon multivariate analysis."</blockquote></div>
 </div>
 
 <!-- Interpretation modal -->
@@ -662,6 +632,7 @@ const style=document.createElement('style');style.textContent='.fade-in.visible{
 
 // interpretation popup (跳出式框框)
 function openInterp(id){
+  if(document.body.classList.contains('edit-mode'))return;
   const src=document.getElementById(id);if(!src)return;
   document.getElementById('interpTitle').textContent=src.dataset.title||'Interpretation';
   const color=src.dataset.color||'red';const wide=src.dataset.wide==='1';
@@ -677,7 +648,7 @@ document.querySelectorAll('.modal-overlay').forEach(o=>o.addEventListener('click
 // source-text popup (double-click)
 document.addEventListener('dblclick',e=>{
   if(document.body.classList.contains('edit-mode'))return;
-  const block=e.target.closest('.card,.key-point,.highlight-box,.figure-container');
+  const block=e.target.closest('.card,.key-point,.highlight-box');
   if(!block)return;const st=block.querySelector(':scope > .source-text');if(!st)return;
   window.getSelection().removeAllRanges();
   const para=st.dataset.type==='paraphrase';
