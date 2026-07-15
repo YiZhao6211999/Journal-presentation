@@ -7,6 +7,11 @@
 **/*.pptx
 **/*.pdf
 
+# Clinical / patient report outputs (contain PHI — never version-control)
+**/*.docx
+Mortality_report_*
+*_report_*.docx
+
 # Agent artifacts
 .agent/
 
