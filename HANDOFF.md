@@ -1,60 +1,40 @@
-# Handoff Notes — 2026-03-19 Session
+# Handoff Notes — 2026-07-15 Session
 
 ## What was done
 
-### 1. Generated PPTX for 0319 JR — Topical Tranexamic Acid in Rhinoplasty
-- **Paper:** Vural O, Inan S, Buyuklu AF. PRS 2024;153(3):609. RCT, n=50, LOE II.
-- **Output:** `0319 JR/topical_TXA_rhinoplasty_journal_reading/presentation.pptx` (25 slides)
-- **Figures extracted:** 5 SDC supplement images (intraop photos, grading scales, clinical photos) + 4 box plots (Figs 1-4 from main paper) + PRS logo + award badge
-- **Presenter:** PGY2 趙毅 (Chao Yi) | Supervisor: VS 陳慶恩
+### Journal Reading — Leptomeningeal Carcinomatosis in Colorectal Cancer (Mayo Clinic)
+- **Paper:** Taylor G, Karlin N, Halfdanarson TR, Coppola K, Grothey A. *Clin Colorectal Cancer* 2018;17(2):e183–e187. Retrospective case series, n=9 (10/17,095 CRC primaries), LOE IV.
+- **Presenter:** PGY2 趙毅 | **Supervisor:** VS 藍苑慈 | English | ~10 min, concise, large fonts.
+- **Session folder:** `0715 JR/`
 
-### Slide structure (25 slides)
-1. Title slide (deep blue gradient, PRS logo, award badge, LOE badge, study tags)
-2. Outline (14-item two-column TOC)
-3. Background (two-column cards + key point box)
-4. TA Mechanism of Action
-5. Study Objective & PICO (table)
-6. Study Design & Methods
-7. Surgical Technique & TA Application (+ SDC 1 intraop photo)
-8. Ecchymosis Grading Scale (+ SDC 2)
-9. Edema Grading Scale (+ SDC 3)
-10. Results — Demographics (table)
-11. Eyelid Edema Scores (table + key finding box)
-12. Edema — Within & Between Groups (Figs 1-2)
-13. Periorbital Ecchymosis Scores (table + key finding box)
-14. Ecchymosis — Within & Between Groups (Figs 3-4)
-15. Clinical Photos — Control Group (SDC 4)
-16. Clinical Photos — TA Group (SDC 5)
-17. Discussion — Key Findings
-18. Discussion — Mechanism (ecchymosis vs edema pathophysiology)
-19. Discussion — Comparison with Literature (Ghavimi 2017, Sakallioglu 2015)
-20. Discussion — Advantages of Topical TA (+ Kang 2020, Butz 2016)
-21. Discussion — Clinical Implications
-22. Discussion — Strengths & Limitations (two-column green/red)
-23. Discussion — Future Research Directions
-24. Conclusions & Clinical Pearl
-25. Thank You / Q&A
+### Deliverables
+1. **Editable PPTX** — `0715 JR/lepto_CRC_journal_reading/presentation.pptx` (16 slides)
+2. **Portable HTML** (self-contained, base64) — `0715 JR/lepto_CRC_website/presentation_portable.html`
+   - also `presentation.html` (external images in `presentation_images/`)
 
-### 2. Font size adjustment
-- User requested smaller text throughout
-- Reduced: titles 32→28pt, card headers 22→19pt, body 22→18pt, card bullets 20→17pt, table headers 18→16pt, table cells 16→14pt, highlight/key point boxes 20→17pt, captions 14→12pt
-- Title slide and ending slide kept original large display fonts
+### Key custom requirements implemented
+- **Title slide:** uses a real **screenshot of the article title + authors** (cropped from p.1) on a white card.
+- **Tables shown standalone, explanation separate:**
+  - **PPTX:** each table gets its own image slide, then a following "spotlight" slide where the full table becomes a **dimmed background** with a bright **red-framed close-up (特寫框框)** of the key columns + explanation card.
+  - **HTML:** each table slide has a **📖 Show explanation** button that opens a **pop-up modal (跳出式框框)** with the red-framed zoom + explanation, and a **📄 Original excerpt** button.
+- **Original screenshot / excerpt retained:** table images ARE the original page screenshots; double-click any content card → **verbatim source excerpt** popup (Q&A fact-checking); double-click a table → full-screen zoom.
+- Page counters ("X / N"), dot nav, keyboard nav, scroll-snap, print/PDF, presenter mode.
 
-## Files changed
+### Slide structure (PPTX, 16)
+1 Title (screenshot) · 2 Outline · 3 Background · 4 Aim & Methods · 5 Results overview (stat tiles) ·
+6 Table 1 image · 7 Table 1 spotlight · 8 Table 2 image · 9 Table 2 spotlight ·
+10 Table 3 image · 11 Table 3 spotlight · 12 Survival (stat tiles) · 13 Discussion–Rarity ·
+14 Discussion–Treatment · 15 Conclusions & Clinical Pearls · 16 Thank You.
+(HTML merges each table image+explanation into one popup-enabled slide → 13 slides.)
 
-- `0319 JR/topical_TXA_rhinoplasty_journal_reading/` — new output folder
-  - `figures/` — extracted images (SDC 1-5, Figs 1-4, PRS logo, award)
-  - `presentation.pptx` — final 25-slide presentation
-- `/tmp/create_presentation.py` — generation script (can re-run to regenerate)
+## Files & regeneration
+- `0715 JR/build_pptx.py` — regenerates the PPTX (imports `.claude/skills/journal-reading/scripts/generate_aesthetic_pptx.py`).
+- `0715 JR/build_html.py` — regenerates both HTML files from `presentation_images/`.
+- `0715 JR/figures/` — extracted screenshots: `title_header`, `table1/2/3`, `*_zoom` (close-ups), `*_dim` (dimmed backgrounds), `abstract`, page renders.
+- Rebuild: `cd "0715 JR" && python3 build_pptx.py && python3 build_html.py`
 
-## Current state
-
-- PPTX is complete and ready for presentation
-- Generation script at `/tmp/create_presentation.py` can be re-run if edits are needed
-- No website version generated yet (can run `/presentation-website` if needed)
-
-## What to know for next session
-
-- **Font sizes:** user prefers slightly smaller fonts than the skill defaults (see adjustment above)
-- **Presenter title:** PGY2 趙毅, NOT R2 — user corrected this
-- **Paper details:** Topical TA (250 mg/2.5 mL pledgets, 5 min) after osteotomy in open septorhinoplasty. Key finding: ecchymosis reduced on ALL days, edema only on Day 1.
+## Notes / gotchas
+- **Binary outputs are gitignored** (`*.pptx`, `*_portable.html`, `presentation_images/`) per repo convention — they were delivered to the user directly and are regenerable from the scripts + committed `figures/`.
+- **Data caveat:** the paper's abstract and results text give slightly different OS-after-CRC ranges (4.7–74.8 vs 1–68 mo); flagged on the Survival slide.
+- LibreOffice headless PDF conversion is broken in this environment (fails on any pptx) — verified PPTX via python-pptx geometry checks; verified HTML visually via Playwright.
+- Key numbers: incidence 0.058%; median OS after CRC 25.7 mo; time CRC→LM 25.3 mo; **median OS after LM 7 weeks (2–39)**; 7/9 palliative RT; no intrathecal chemo.

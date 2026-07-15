@@ -18,3 +18,7 @@
 *.env
 *api_key*
 *credentials*
+
+# Python cache
+__pycache__/
+*.pyc
