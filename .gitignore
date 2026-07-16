@@ -23,3 +23,7 @@ Mortality_report_*
 *.env
 *api_key*
 *credentials*
+
+# Python
+__pycache__/
+*.pyc
