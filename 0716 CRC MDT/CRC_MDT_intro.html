@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Colorectal Cancer MDT — Case Introduction</title>
+<style>
+  :root{
+    --navy:#0F2A4A; --gold:#E3B96B; --rad:#1B5E9E; --nuc:#0E7C6B;
+    --banner:#ECF1F7; --card:#FFFFFF; --line:#D5DDE6;
+    --concl:#FBF3E0; --conclln:#E3B96B; --ink:#222B35; --mute:#5C6A7A; --red:#C02A2A;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{background:#4a4a4a; font-family:"Calibri","Segoe UI","Noto Sans TC",Arial,sans-serif;}
+  .slide{
+    width:1280px; height:720px; background:#fff; position:relative;
+    margin:20px auto; overflow:hidden; box-shadow:0 6px 30px rgba(0,0,0,.4);
+  }
+  /* title bar */
+  .titlebar{position:absolute; top:0; left:0; right:0; height:88px; background:var(--navy);
+    display:flex; align-items:center; padding:0 38px;}
+  .titlebar .accent{position:absolute; left:0; right:0; top:88px; height:5px; background:var(--gold);}
+  .t-left{flex:1;}
+  .t-left h1{color:#fff; font-size:25px; font-weight:700; letter-spacing:.2px;}
+  .t-left .sub{color:#BFD2E6; font-size:12px; margin-top:2px;}
+  .t-right{text-align:right;}
+  .t-right .h{color:#fff; font-size:11px; font-weight:700;}
+  .t-right .d{color:#BFD2E6; font-size:10px; margin-top:1px;}
+  /* banner */
+  .banner{position:absolute; left:29px; right:29px; top:102px; height:58px;
+    background:var(--banner); border:1px solid var(--line); border-radius:11px;
+    display:flex; align-items:center; padding:0 20px; font-size:12px; color:var(--mute); gap:6px;}
+  .banner b{color:var(--ink);}
+  .banner .nm{color:var(--navy); font-size:16px; font-weight:700; margin-right:14px;}
+  .banner .lbl{font-weight:700; margin-left:14px;}
+  .banner .val{color:var(--ink); font-weight:700; font-size:13px;}
+  .banner .dx{color:var(--ink); font-weight:700; font-size:13px;}
+  .banner .prior{color:var(--mute); font-weight:400; font-size:11px;}
+  /* columns */
+  .cols{position:absolute; left:29px; right:29px; top:184px; height:452px;
+    display:grid; grid-template-columns:1fr 1fr 1fr; gap:17px;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:9px;
+    overflow:hidden; display:flex; flex-direction:column;}
+  .chead{padding:9px 14px; color:#fff;}
+  .chead.rad{background:var(--rad);} .chead.nuc{background:var(--nuc);}
+  .chead .tt{font-size:14.5px; font-weight:700;}
+  .chead .tt .tag{color:#FFE9B0; margin-right:5px;}
+  .chead .meta{font-size:9.5px; color:#DDE9F2; margin-top:2px;}
+  .body{padding:9px 13px 6px; flex:1; display:flex; flex-direction:column;}
+  .find{font-size:11px; color:var(--ink); line-height:1.28; margin-bottom:5px; display:flex; gap:5px;}
+  .find .dot{color:var(--rad); font-weight:700;}
+  .card.nuccol .find .dot{color:var(--nuc);}
+  .flag{color:var(--red); font-weight:700; white-space:nowrap;}
+  .concl{margin-top:auto; background:var(--concl); border:1px solid var(--conclln);
+    border-radius:8px; padding:7px 11px;}
+  .concl .k{font-size:9px; font-weight:700; color:#B17A1E; letter-spacing:.5px;}
+  .concl .txt{font-size:11px; color:var(--ink); font-weight:700; line-height:1.22; margin-top:2px;}
+  /* focus bar */
+  .focus{position:absolute; left:29px; right:29px; top:648px; height:50px;
+    background:var(--navy); border-radius:9px; display:flex; align-items:center;
+    padding:0 20px; gap:16px;}
+  .focus .lbl{color:var(--gold); font-size:10px; font-weight:700; letter-spacing:.6px; white-space:nowrap;}
+  .focus .q{color:#fff; font-size:11.5px; font-weight:700; flex:1;}
+  .focus .ca{text-align:right; white-space:nowrap;}
+  .focus .ca .v{color:#FFC5C5; font-weight:700; font-size:13px;}
+  .focus .ca .u{color:#FFC5C5; font-size:9px; font-weight:700;}
+  .focus .ca .n{color:#BFD2E6; font-size:8px; display:block;}
+  .focus .ca .k{color:#BFD2E6; font-size:10px; font-weight:700;}
+  .pageno{position:absolute; right:20px; bottom:6px; font-size:9px; color:var(--mute);}
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="titlebar">
+    <div class="t-left">
+      <h1>Colorectal Cancer Multidisciplinary Team Conference</h1>
+      <div class="sub">Case introduction · Imaging &amp; Nuclear Medicine review</div>
+    </div>
+    <div class="t-right">
+      <div class="h">Taipei Veterans General Hospital</div>
+      <div class="d">MDT conference · 2026/07/16</div>
+    </div>
+    <div class="accent"></div>
+  </div>
+
+  <div class="banner">
+    <span class="nm">Wu, Cheng-Han&nbsp;&nbsp;吳承翰</span>
+    <span class="lbl">Chart No.</span> <span class="val">3706695-8</span>
+    <span class="lbl">Age/Sex</span> <span class="val">76 y/o, Male</span>
+    <span class="lbl">Dx</span> <span class="dx">Rectal cancer, s/p LAR (2024/07/04)</span>
+    <span class="prior">·&nbsp; Prostate cancer, s/p prostatectomy (2010)</span>
+  </div>
+
+  <div class="cols">
+    <!-- ABD CT -->
+    <div class="card">
+      <div class="chead rad">
+        <div class="tt"><span class="tag">①</span>Abdominal CT</div>
+        <div class="meta">Radiology · 2026/04/17 · CT urography ± IV contrast · vs 2025/09/16</div>
+      </div>
+      <div class="body">
+        <div class="find"><span class="dot">▪</span><span>S/p LAR — surgical wire at anastomosis; pelvic fascia &amp; perirectal thickening <span class="flag">no interval change</span></span></div>
+        <div class="find"><span class="dot">▪</span><span>S/p bilateral percutaneous nephrostomy (PCN)</span></div>
+        <div class="find"><span class="dot">▪</span><span>Fat stranding / soft tissue around left PCN, left renal pelvis (3/31) <span class="flag">⚠ nature TBD</span></span></div>
+        <div class="find"><span class="dot">▪</span><span>Right hydronephrosis — obstruction at right mid-ureter, no stone <span class="flag">⚠ cause TBD</span></span></div>
+        <div class="find"><span class="dot">▪</span><span>Diffuse bladder wall thickening + internal air — DDx cystitis</span></div>
+        <div class="find"><span class="dot">▪</span><span>Left adrenal nodule 1.3 cm (stable); bilateral renal &amp; hepatic cysts</span></div>
+        <div class="concl">
+          <div class="k">IMPRESSION</div>
+          <div class="txt">Rectal cancer post-Tx. Left-PCN soft tissue &amp; right hydronephrosis — further evaluation.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHEST CT -->
+    <div class="card">
+      <div class="chead rad">
+        <div class="tt"><span class="tag">②</span>Chest CT</div>
+        <div class="meta">Radiology · 2026/04/17 · post-contrast · vs 2025/04/12</div>
+      </div>
+      <div class="body">
+        <div class="find"><span class="dot">▪</span><span>Ill-defined ground-glass opacities in RLL &amp; LLL <span class="flag">inflammatory first</span></span></div>
+        <div class="find"><span class="dot">▪</span><span>Solid nodules &lt;3 mm in RLL / RUL (stable) <span class="flag">f/u</span></span></div>
+        <div class="find"><span class="dot">▪</span><span>Calcification in RLL</span></div>
+        <div class="find"><span class="dot">▪</span><span>Small–borderline nodes at mediastinum &amp; right hilum (stable) <span class="flag">⚠ TBD</span></span></div>
+        <div class="find"><span class="dot">▪</span><span>Small–borderline nodes at bilateral supraclavicular fossa <span class="flag">⚠ significance unknown</span></span></div>
+        <div class="find"><span class="dot">▪</span><span>Hypodense left thyroid nodule — sonography correlation</span></div>
+        <div class="concl">
+          <div class="k">IMPRESSION</div>
+          <div class="txt">GGOs — inflammatory. Supraclavicular &amp; mediastinal nodes of unknown significance — correlate &amp; f/u.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PET -->
+    <div class="card nuccol">
+      <div class="chead nuc">
+        <div class="tt"><span class="tag">③</span>Whole-Body FDG PET/CT</div>
+        <div class="meta">Nuclear Medicine · 2026/07/01 · GE Discovery MI Gen 2</div>
+      </div>
+      <div class="body">
+        <div class="find"><span class="dot">▪</span><span>F-18 FDG 7.02 mCi · glucose 124 · correlated w/ 2026/04/17 CTs</span></div>
+        <div class="find"><span class="dot">▪</span><span>Nodes: R supraclavicular, R infraclavicular, R upper paratracheal, R prevascular <span class="flag">⚠ DDx mets vs reactive</span></span></div>
+        <div class="find"><span class="dot">▪</span><span>Borderline nodes: bilat. interlobar, subcarina, precarina, AP window, paratracheal <span class="flag">DDx reactive vs mets</span></span></div>
+        <div class="find"><span class="dot">▪</span><span>Hypermetabolic nodule at omentum / anterior abd. wall (1251/248) <span class="flag">⚠ DDx seeding tumor vs granuloma</span></span></div>
+        <div class="find"><span class="dot">▪</span><span>Calcified granuloma over RLL · no other hypermetabolic lesion in whole body</span></div>
+        <div class="concl">
+          <div class="k">IMPRESSION</div>
+          <div class="txt">Right neck / thoracic nodes &amp; omental nodule — DDx nodal / peritoneal metastases vs reactive/granuloma.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="focus">
+    <span class="lbl">FOCUS FOR DISCUSSION</span>
+    <span class="q">Right neck / mediastinal nodes &amp; omental nodule — reactive vs metastatic recurrence?&nbsp;&nbsp;Right hydronephrosis — benign vs malignant obstruction?</span>
+    <span class="ca"><span class="k">CA 19-9 </span><span class="v">74.33</span> <span class="u">U/mL ↑</span><span class="n">(normal &lt;27 · 2026/04/20)</span></span>
+  </div>
+  <div class="pageno">1 / 1</div>
+</div>
+</body>
+</html>
