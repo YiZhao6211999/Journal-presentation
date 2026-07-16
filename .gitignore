@@ -7,6 +7,11 @@
 **/*.pptx
 **/*.pdf
 
+# Clinical / patient report outputs (contain PHI — never version-control)
+**/*.docx
+Mortality_report_*
+*_report_*.docx
+
 # Agent artifacts
 .agent/
 
@@ -18,3 +23,7 @@
 *.env
 *api_key*
 *credentials*
+
+# Python
+__pycache__/
+*.pyc

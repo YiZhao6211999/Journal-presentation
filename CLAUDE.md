@@ -21,9 +21,12 @@ Journal reading/
 │       ├── case-report/               ← Clinical records → PPTX + HTML
 │       │   ├── skill.md
 │       │   └── scripts/               ← case-report-specific helpers
-│       └── notebooklm-to-editable-pptx/  ← NotebookLM image PPTX → editable PPTX
+│       ├── notebooklm-to-editable-pptx/  ← NotebookLM image PPTX → editable PPTX
+│       │   ├── skill.md
+│       │   └── scripts/
+│       └── color-summary-slide/          ← Color-coded summary slides (PPTX)
 │           ├── skill.md
-│           └── scripts/
+│           └── scripts/               ← reusable Deck helper library
 └── {date} JR/                 ← per-session folders (e.g., "0319 JR")
     ├── {Paper}.pdf            ← main paper
     ├── *.pdf                  ← supplement PDFs
@@ -64,6 +67,12 @@ Journal reading/
 ### `/notebooklm-to-editable-pptx` — Image PPTX → Editable PPTX
 - Converts NotebookLM-generated image-based slides into fully editable PowerPoint
 - Uses macOS native Vision OCR (Swift)
+
+### `/color-summary-slide` — Color-Coded Summary Slides
+- Builds compact 1–4 slide PPTX summaries where **color encodes information type** (clinical / imaging / lab-CSF / infection-negative / tumor-positive / diagnosis)
+- Components: legend, step-card **timeline**, key-value **data panel** with flag chips (e.g. CSF analysis), interpretation **cards**, navy **takeaway** bar, de-identified **image panel** with annotations
+- **Reusable library:** `scripts/colorsummary.py` (`Deck` class); worked example in `scripts/example_diagnostic_process.py`
+- **De-identification required** before placing any PACS/EMR screenshot (crop out PHI, don't just cover)
 
 ## Dependencies
 
