@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大腸直腸癌 MDT — 引言</title>
+<style>
+  :root{
+    --navy:#0F2A4A; --navy2:#1B3E66; --steel:#2E5C8A;
+    --ink:#1F2A37; --grey:#5B6B7B; --light:#F2F5F9; --line:#D8E0EA;
+    --red:#C02A2A; --gold:#C89B3C;
+    --rad:#1E6F8E; --rad2:#2482A6; --nuc:#7A3E8E; --nuc2:#9A5CB0;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{background:#334; font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Segoe UI",Calibri,sans-serif; color:var(--ink);}
+  .stage{display:flex; align-items:center; justify-content:center; min-height:100vh; padding:24px;}
+  .slide{
+    position:relative; width:1280px; height:720px; background:#fff;
+    box-shadow:0 18px 50px rgba(0,0,0,.35); overflow:hidden; border-radius:6px;
+  }
+  /* header */
+  .header{background:var(--navy); height:123px; padding:16px 52px 0; position:relative;}
+  .header::after{content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background:var(--gold);}
+  .hosp{color:#C9D6E6; font-size:13px; letter-spacing:.3px;}
+  .title-cn{color:#fff; font-size:29px; font-weight:800; margin-top:6px;}
+  .title-en{color:#B9CBE0; font-size:14.5px; font-style:italic; margin-top:5px;}
+  .pill{position:absolute; top:38px; right:52px; background:var(--steel); color:#fff;
+        font-size:13px; font-weight:700; padding:9px 16px; border-radius:20px;}
+  /* case summary */
+  .content{padding:20px 52px 0;}
+  .case{background:var(--light); border-radius:10px; padding:14px 20px 14px 26px; position:relative;}
+  .case::before{content:""; position:absolute; left:0; top:0; bottom:0; width:8px; background:var(--navy); border-radius:10px 0 0 10px;}
+  .case h3{color:var(--navy); font-size:14px; margin-bottom:8px; letter-spacing:.2px;}
+  .case-grid{display:grid; grid-template-columns:1fr 1fr; gap:2px 34px;}
+  .case li{list-style:none; font-size:13px; line-height:1.5; color:var(--ink);}
+  .case li b{color:var(--ink);}
+  .en{color:var(--grey); font-style:italic; font-size:11px;}
+  .hi{color:var(--red); font-weight:800;}
+  /* section label */
+  .seclabel{color:var(--navy); font-size:14px; font-weight:800; margin:16px 0 8px;}
+  /* panels */
+  .panels{display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px;}
+  .panel{border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff; display:flex; flex-direction:column; height:270px;}
+  .p-head{padding:11px 16px;}
+  .p-head .dept{color:#fff; font-size:16px; font-weight:800;}
+  .p-head .dept span{font-size:11.5px; font-weight:500; font-style:italic; opacity:.9; margin-left:6px;}
+  .p-head .study{color:#fff; font-size:13px; font-weight:700; margin-top:4px;}
+  .p-head .study .date{font-weight:500; font-size:11px; opacity:.85; margin-left:6px;}
+  .rad .p-head{background:var(--rad);} .nuc .p-head{background:var(--nuc);}
+  .p-body{padding:12px 16px 0; flex:1;}
+  .p-body ul{list-style:none;}
+  .p-body li{font-size:12px; line-height:1.42; margin-bottom:8px; padding-left:16px; position:relative;}
+  .p-body li::before{content:"▸"; position:absolute; left:0; top:0; font-weight:800;}
+  .rad .p-body li::before{color:var(--rad2);} .nuc .p-body li::before{color:var(--nuc2);}
+  .qbox{margin:0 14px 14px; background:var(--light); border-radius:8px; padding:9px 12px 10px; position:relative;}
+  .qbox::before{content:""; position:absolute; left:0; top:0; bottom:0; width:5px; border-radius:8px 0 0 8px;}
+  .rad .qbox::before{background:var(--rad);} .nuc .qbox::before{background:var(--nuc);}
+  .qbox .qlab{font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.4px;}
+  .rad .qbox .qlab{color:var(--rad);} .nuc .qbox .qlab{color:var(--nuc);}
+  .qbox .qtext{font-size:12.5px; font-weight:800; color:var(--ink); margin-top:2px;}
+  /* footer */
+  .footer{position:absolute; left:52px; right:52px; bottom:14px; display:flex; justify-content:space-between; color:var(--grey); font-size:11px;}
+  @media print{
+    html,body{background:#fff;}
+    .stage{min-height:auto; padding:0;}
+    .slide{box-shadow:none; border-radius:0;}
+    @page{size:1280px 720px; margin:0;}
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="slide">
+    <!-- HEADER -->
+    <div class="header">
+      <div class="hosp">臺北榮民總醫院　Taipei Veterans General Hospital</div>
+      <div class="title-cn">大腸直腸癌 多專科團隊會議</div>
+      <div class="title-en">Colorectal Cancer Multidisciplinary Team (MDT) Conference</div>
+      <div class="pill">引言 Introduction</div>
+    </div>
+
+    <div class="content">
+      <!-- CASE SUMMARY -->
+      <div class="case">
+        <h3>個案摘要　Case Summary</h3>
+        <div class="case-grid">
+          <ul>
+            <li>• <b>76 歲 男性</b> <span class="en">(76 y/o Male)</span></li>
+            <li>• 直腸癌 Rectal cancer, s/p <b>LAR (2024/07/04)</b></li>
+            <li>• 攝護腺癌 s/p prostatectomy (2010/01/15)</li>
+          </ul>
+          <ul>
+            <li>• PMH：s/p bilateral PCN；right hydronephrosis</li>
+            <li>• 腫瘤標記 CA19-9 <span class="hi">74.33 U/ml ↑</span> <span class="en">(2026/04/20, normal &lt;27)</span></li>
+            <li>• 影像 Imaging：Abd CT + Chest CT (2026/04/17)、Whole-body FDG PET/CT</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="seclabel">本次討論重點 · Requests to Specialists</div>
+
+      <!-- PANELS -->
+      <div class="panels">
+        <!-- Radiology Abd CT -->
+        <div class="panel rad">
+          <div class="p-head">
+            <div class="dept">放射科 <span>Radiology</span></div>
+            <div class="study">Abdomen CT<span class="date">2026/04/17</span></div>
+          </div>
+          <div class="p-body">
+            <ul>
+              <li>S/p LAR，anastomotic wire；pelvic fascia / perirectal 組織增厚</li>
+              <li>Left renal pelvis (PCN) 旁 <span class="hi">fat stranding / soft tissue</span>，nature TBD</li>
+              <li>Right <span class="hi">hydronephrosis</span>，obstruction 於 right mid-ureter，no stone</li>
+            </ul>
+          </div>
+          <div class="qbox">
+            <div class="qlab">請教問題 Question</div>
+            <div class="qtext">局部復發 vs. 良性？輸尿管阻塞原因？</div>
+          </div>
+        </div>
+
+        <!-- Radiology Chest CT -->
+        <div class="panel rad">
+          <div class="p-head">
+            <div class="dept">放射科 <span>Radiology</span></div>
+            <div class="study">Chest CT<span class="date">2026/04/17</span></div>
+          </div>
+          <div class="p-body">
+            <ul>
+              <li>Ill-defined <span class="hi">GGOs</span> RLL / LLL，inflammatory first considered</li>
+              <li>Solid nodules <b>&lt;3 mm</b> (RLL, RUL)，suggest f/u</li>
+              <li>Borderline <span class="hi">lymph nodes</span>：mediastinum、right hilum、bil. supraclavicular</li>
+            </ul>
+          </div>
+          <div class="qbox">
+            <div class="qlab">請教問題 Question</div>
+            <div class="qtext">肺部 / 淋巴結轉移可能？</div>
+          </div>
+        </div>
+
+        <!-- Nuclear Medicine PET -->
+        <div class="panel nuc">
+          <div class="p-head">
+            <div class="dept">核醫科 <span>Nuclear Med.</span></div>
+            <div class="study">FDG PET/CT<span class="date">corr. 2026/04/17</span></div>
+          </div>
+          <div class="p-body">
+            <ul>
+              <li>Small <span class="hi">hypermetabolic nodes</span>：R supraclavicular / infraclavicular / paratracheal / prevascular</li>
+              <li>Omentum / ant. abd. wall <span class="hi">hypermetabolic nodule</span>，DDx seeding tumor vs. granuloma</li>
+              <li>DDx：nodal metastases vs. reactive nodes</li>
+            </ul>
+          </div>
+          <div class="qbox">
+            <div class="qlab">請教問題 Question</div>
+            <div class="qtext">遠端轉移 / 腹膜腔散播？</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>報告者 Presenter：PGY2 趙毅 (Chao Yi)　|　影像判讀請放射科、核醫科協助</div>
+      <div>1 / 1</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
