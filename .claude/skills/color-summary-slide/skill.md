@@ -23,7 +23,24 @@ question ("summarise how we diagnosed X", "make a 2-page slide on the workup",
 
 Triggers: "色彩總結 / 顏色分類 slide", "diagnostic process slide", "summarise the
 workup", "differential diagnosis slide", "compact summary slide", "add the
-imaging screenshot with findings".
+imaging screenshot with findings", "一頁型 / 引言 slide", "MDT / tumor-board 引言".
+
+## Selectable styles
+
+Both styles share the same design system (colour = information type) and the same
+`Deck` library; pick the layout that fits the ask. Each has a runnable worked
+example — copy it and swap the content.
+
+| Style | When to use | Signature layout | Example |
+|-------|-------------|------------------|---------|
+| **Diagnostic process** | Teaching walkthrough of how a diagnosis was reached | `header` → `legend` → `banner` → `timeline` / `kv_panel` + `card` stack → `takeaway`; 1–3 slides | `scripts/example_diagnostic_process.py` |
+| **Conference intro** (MDT / tumor-board 引言, "一頁型") | The **opening slide** that hands a case to another specialty with a sharp question | `id_header` (masked name · demographics · chart # / full diagnosis) → framed `question` subtitle → left `milestones` (住院大事記) + right stacked imaging `card`s (影像摘錄) → navy `takeaway` "Ask" bar; **single slide** | `scripts/example_conference_intro.py` |
+
+The **conference-intro** style deliberately puts a partly-masked patient identifier
+in the title (`id_header`) because that is the norm for an *internal* tumor board.
+Mask the middle character(s) of the name (e.g. "王O明"); only include a real chart
+number for an in-hospital conference where local convention allows it, and never
+for a slide that leaves the hospital (see "De-identification" / "Output").
 
 ## Prerequisites
 
@@ -56,9 +73,15 @@ pip3 install python-pptx pillow pymupdf
 
 4. **Components** (all in `scripts/colorsummary.py`):
    - `header(title, sub, page)` — navy bar + accent underline + page number.
+   - `id_header(name, demo, diagnosis, chart, page)` — conference-intro variant:
+     two lines (masked patient ID / full diagnosis). `name` must be de-identified.
    - `legend(keys)` — color→type key.
    - `banner(kind, runs)` — one accented strip (e.g. the clinical "trigger").
+   - `question(lead, body)` — framed one-line decision question (the intro subtitle,
+     e.g. "resection vs neoadjuvant first?").
    - `timeline(steps)` — step cards with colored headers + arrows between them.
+   - `milestones(title, kind, rows, foot)` — vertical dated list (住院大事記 /
+     hospital course); use instead of `timeline` when events exceed ~4–5.
    - `kv_panel(title, kind, rows)` — key/value data table with **flag chips**
      (e.g. ↑, ↑↑, normal, "malig (–)"); ideal for CSF/lab panels.
    - `card(kind, title, body, solid=False)` — an interpretation card; `solid`
@@ -110,6 +133,9 @@ Typical shapes (mix as needed):
   `card`s on the right (supports-Dx / against-alternative / final diagnosis).
 - **Image slide** — de-identified `image` on the left; findings + conclusion
   `card`s on the right.
+- **Conference intro slide** — `id_header` + `question` on top; `milestones`
+  (hospital course) on the left; imaging-excerpt `card`s on the right; navy
+  `takeaway` "Ask" bar. Single slide; see the *Conference intro* style above.
 
 ### 3. Generate
 Copy the example and adapt the content dicts:
@@ -159,6 +185,8 @@ text or enlarge the card (compactness comes from fewer words, not smaller font).
 ## Files
 
 - `scripts/colorsummary.py` — the helper library (Deck + components + palette).
-- `scripts/example_diagnostic_process.py` — runnable 3-slide worked example
-  (timeline → CSF panel + differential → image). Run it to see the output, then
-  copy and adapt.
+- `scripts/example_diagnostic_process.py` — *Diagnostic process* style: runnable
+  3-slide worked example (timeline → CSF panel + differential → image).
+- `scripts/example_conference_intro.py` — *Conference intro* style: runnable
+  single-slide MDT / tumor-board intro (id_header + question + milestones +
+  imaging excerpts + Ask bar). Copy and adapt either one.

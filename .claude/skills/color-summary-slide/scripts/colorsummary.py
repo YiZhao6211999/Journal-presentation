@@ -198,6 +198,45 @@ class Deck:
                  [[(page, 12, False, "grey")]], align=PP_ALIGN.RIGHT)
         return s
 
+    # -- id_header (conference / tumor-board intro) ------------------------
+    def id_header(self, name, demo="", diagnosis="", chart="", page="",
+                  accent_key="imaging", id_size=21, dx_size=15):
+        """Two-line patient-identifier header for a conference / tumor-board
+        *intro* slide. Line 1 = masked name · demographics · chart #; line 2 =
+        the full diagnosis. `name` MUST already be de-identified — mask the
+        middle character(s), e.g. "王O明" — and only use a real chart number
+        for an internal conference where local convention allows it (never for
+        anything that leaves the hospital). Returns the slide.
+        """
+        s = self.prs.slides.add_slide(self.blank)
+        box(s, 0, 0, self.W, self.H, fill="white")
+        box(s, 0, 0, self.W, 1.30, fill=self.header_color)
+        box(s, 0, 1.30, self.W, 0.08, fill=accent(accent_key))
+        idline = name
+        if demo:
+            idline += "    ·    " + demo
+        if chart:
+            idline += "    ·    " + chart
+        text(s, 0.5, 0.12, self.W - 1.0, 0.5, [[(idline, id_size, True, "white")]],
+             anchor=MSO_ANCHOR.MIDDLE)
+        if diagnosis:
+            text(s, 0.5, 0.68, self.W - 1.0, 0.48,
+                 [[(diagnosis, dx_size, True, "sub")]], anchor=MSO_ANCHOR.MIDDLE)
+        if page:
+            text(s, self.W - 1.0, self.H - 0.36, 0.8, 0.3,
+                 [[(page, 12, False, "grey")]], align=PP_ALIGN.RIGHT)
+        return s
+
+    # -- question banner (framed decision / ask) ---------------------------
+    def question(self, s, lead, body, x=0.5, y=1.86, w=None, h=0.54,
+                 kind="diagnosis"):
+        """Framed one-line decision question — the "subtitle" of a conference
+        intro slide (e.g. "Surgical resection vs neoadjuvant first?"). `lead`
+        is the bold clause, `body` the rest."""
+        w = w if w is not None else (self.W - 1.0)
+        self.banner(s, x, y, w, h, kind,
+                    [[(lead, 15, True, kind), (body, 12.5, False, "dark")]])
+
     # -- legend (colour -> information type) -------------------------------
     def legend(self, s, keys, x=0.5, y=1.22):
         cx = x
@@ -239,6 +278,23 @@ class Deck:
                  [[seg] for seg in st["lines"]], space=5)
             if i < n - 1:
                 arrow(s, xx + cw + 0.02, top + height / 2 - 0.15, gap - 0.04, acc)
+
+    # -- milestones (vertical dated list, e.g. hospital course) ------------
+    def milestones(self, s, x, y, w, h, title, kind, rows, foot=None,
+                   date_size=12.5, body_size=11.5):
+        """Vertical dated milestone card — the "住院大事記 / hospital course"
+        block, and a compact alternative to `timeline` when there are more
+        events than fit horizontally. `rows`: list of (date, text). Optional
+        `foot`: (label, text) rendered as a small grey footer line (e.g.
+        molecular / tumor markers)."""
+        body = []
+        for d, t in rows:
+            body.append([(d + "  ", date_size, True, kind),
+                         (t, body_size, False, "dark")])
+        if foot:
+            body.append([(foot[0] + "  ", body_size, True, "grey"),
+                         (foot[1], body_size - 0.5, False, "grey")])
+        self.card(s, x, y, w, h, kind, title, body)
 
     # -- key-value data panel with flag chips ------------------------------
     def kv_panel(self, s, x, y, w, h, title, kind, rows,
